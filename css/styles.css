@@ -18,7 +18,7 @@
 
 /* Global focus-visible for keyboard navigation */
 *:focus-visible {
-  outline: 2px solid var(--color-brand-teal);
+  outline: 2px solid var(--color-teal);
   outline-offset: 2px;
 }
 
@@ -30,32 +30,27 @@
 /* Buttons: Enhanced focus ring */
 button:focus-visible {
   outline: none;
-  box-shadow: var(--focus-ring-teal), 0 0 0 1px var(--color-brand-teal);
+  box-shadow: var(--focus-ring-teal), 0 0 0 1px var(--color-teal);
 }
 
 /* Select elements: Visible focus ring */
 select:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring-teal);
-  border-color: var(--color-brand-teal);
+  border-color: var(--color-teal);
 }
 
 /* Accordion buttons: Special handling */
 button[data-accordion-target]:focus-visible {
-  outline: 3px solid var(--color-brand-teal);
+  outline: 3px solid var(--color-teal);
   outline-offset: -3px;
   box-shadow: var(--focus-ring-teal);
-}
-
-/* Close buttons (×): Amber focus for destructive actions */
-button[onclick*="close"]:focus-visible {
-  box-shadow: var(--focus-ring-amber), 0 0 0 1px var(--color-brand-amber);
 }
 
 /* Inputs: Already handled by .calc-input:focus, but ensure consistency */
 input[type="number"]:focus-visible {
   outline: none;
-  border-color: var(--color-brand-teal);
+  border-color: var(--color-teal);
   box-shadow: var(--focus-ring-teal);
 }
 
@@ -63,13 +58,13 @@ input[type="number"]:focus-visible {
 #max-investment:focus-visible,
 #time-horizon:focus-visible {
   outline: none;
-  border-color: var(--color-brand-teal);
+  border-color: var(--color-teal);
   box-shadow: var(--focus-ring-teal);
 }
 
 /* Links */
 a:focus-visible {
-  outline: 2px solid var(--color-brand-teal);
+  outline: 2px solid var(--color-teal);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -87,13 +82,16 @@ a:focus-visible {
 /* Base Styles */
 body {
     font-family: var(--font-body);
-    background-color: var(--color-surface);
-    color: var(--color-text-primary);
+    background-color: var(--surface-2);
+    color: var(--ink);
 }
 
 /* Input Styles */
 input[type="number"] {
     -moz-appearance: textfield;
+}
+
+input[type="number"]:not(.input) {
     width: 70px;
 }
 
@@ -103,17 +101,15 @@ input::-webkit-inner-spin-button {
     margin: 0;
 }
 
-/* Table Styles */
-.table-header {
-    background-color: var(--color-brand-teal-50);
-    color: var(--color-brand-teal-dark);
-    font-weight: var(--weight-semibold);
-    font-family: var(--font-heading);
+/* Placeholders must stay readable (4.5:1) */
+input::placeholder {
+    color: var(--ink-meta);
 }
 
 /* Calculator Input Styles */
 .calc-input {
-    border: 1px solid var(--color-border-mid);
+    border: 1px solid var(--border-control);
+    height: 36px;
     border-radius: var(--radius-md);
     padding: var(--space-2);
     text-align: center;
@@ -123,26 +119,26 @@ input::-webkit-inner-spin-button {
 
 .calc-input:focus {
     outline: none;
-    border-color: var(--color-brand-teal);
+    border-color: var(--color-teal);
     box-shadow: var(--focus-ring-teal);
 }
 
 .calc-input:disabled {
-    background-color: var(--color-border-light);
+    background-color: var(--surface-3);
+    color: var(--ink-meta);
     cursor: not-allowed;
-    opacity: 0.7;
 }
 
 /* Result Cells */
 .result-cell {
     font-weight: var(--weight-medium);
-    color: var(--color-text-primary);
+    color: var(--ink);
     font-variant-numeric: tabular-nums;
 }
 
 /* Section Title */
 .section-title {
-    color: var(--color-brand-navy);
+    color: var(--ink);
     font-family: var(--font-heading);
     font-weight: var(--weight-bold);
 }
@@ -154,7 +150,7 @@ input::-webkit-inner-spin-button {
 
 /* Funded Cell */
 .funded-cell {
-    color: var(--color-text-secondary);
+    color: var(--ink-muted);
     font-size: var(--text-body-sm);
 }
 
@@ -186,12 +182,12 @@ input::-webkit-inner-spin-button {
 
 .alert-warning {
     background-color: var(--color-warning-bg);
-    border: 1px solid var(--color-brand-amber-light);
-    color: var(--color-brand-amber-dark);
+    border: 1px solid var(--color-amber-light);
+    color: var(--color-amber-dark);
 }
 
 .alert-warning strong {
-    color: var(--color-brand-amber-dark);
+    color: var(--color-amber-dark);
     font-weight: var(--weight-bold);
 }
 
@@ -206,7 +202,6 @@ input::-webkit-inner-spin-button {
 
 /* Utility Classes */
 .font-heading { font-family: var(--font-heading); }
-.font-worker { font-family: var(--font-worker); }
 .tabular-nums { font-variant-numeric: tabular-nums; }
 
 /* Text Truncation for Long Service Names */
@@ -289,17 +284,28 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Touch target sizing (44x44px minimum) */
-button,
-[role="button"],
-input[type="button"],
-input[type="submit"],
-a {
-  min-height: 44px;
+/* Touch target sizing (44px on touch screens) */
+@media (pointer: coarse) {
+  button,
+  [role="button"],
+  input[type="button"],
+  input[type="submit"],
+  input[type="number"],
+  select,
+  a {
+    min-height: 44px;
+  }
+
+  .cursor-help {
+    display: inline-block;
+    min-width: 44px;
+    min-height: 44px;
+    line-height: 28px;
+  }
 }
 
-/* Mobile Tables: Card-based layout */
-@media (max-width: 768px) {
+/* Stacked tables: phones and tablets */
+@media (max-width: 1199px) {
   /* Hide traditional table headers */
   thead {
     display: none;
@@ -307,7 +313,6 @@ a {
 
   /* Make table behave like a block container */
   table,
-  thead,
   tbody,
   th,
   td,
@@ -315,21 +320,31 @@ a {
     display: block;
   }
 
-  /* Each row becomes a card */
+  /* Each row stacks as a labelled block */
   tbody tr {
-    margin-bottom: 16px;
-    padding: 16px;
-    background-color: var(--color-white);
-    border: 1px solid var(--color-border-light);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
+    padding: 12px 0;
+    border-bottom: 1px solid var(--hairline-strong);
+  }
+
+  /* Column headings held in a body row repeat the field labels */
+  tr.column-labels-row {
+    display: none;
+  }
+
+  .result-cell[data-label]:not(td) {
+    text-align: left;
+  }
+
+  .result-cell[data-label]:not(td):not(:empty)::before {
+    content: attr(data-label) ": ";
+    font-size: var(--text-label);
+    color: var(--ink-muted);
   }
 
   /* Category header rows */
-  td[colspan="6"] {
+  td.category-cell {
     padding: 12px 16px !important;
-    margin: -16px -16px 16px -16px;
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    border-radius: var(--radius-md);
   }
 
   /* Table cells stack vertically */
@@ -348,7 +363,7 @@ a {
   td::before {
     content: attr(data-label);
     font-weight: var(--weight-semibold);
-    color: var(--color-text-secondary);
+    color: var(--ink-muted);
     font-size: var(--text-label);
     margin-right: 12px;
     flex-shrink: 0;
@@ -384,12 +399,17 @@ a {
     gap: 16px !important;
   }
 
+  td.font-semibold,
+  td.font-bold {
+    max-width: none;
+  }
+
   /* Service name rows */
   td.font-semibold.text-brand-navy {
     flex-direction: column;
     align-items: flex-start;
     padding-bottom: 12px;
-    border-bottom: 1px solid var(--color-border-lighter);
+    border-bottom: 1px solid var(--hairline);
     margin-bottom: 8px;
   }
 
@@ -403,7 +423,10 @@ a {
   .result-cell {
     padding: 8px 0 !important;
   }
+}
 
+/* Phone layout */
+@media (max-width: 768px) {
   /* Accordion padding adjustments */
   #parts-accordion button[type="button"] {
     padding: 16px;
@@ -460,8 +483,8 @@ a {
   }
 }
 
-/* Desktop: 1024px+ */
-@media (min-width: 1024px) {
+/* Desktop tables: 1200px+ */
+@media (min-width: 1200px) {
   /* Show table headers only on desktop */
   thead {
     display: table-header-group;
@@ -622,58 +645,30 @@ a {
    ======================================== */
 
 /* Background Colors */
-.bg-surface { background-color: var(--color-surface); }
-.bg-surface-alt { background-color: var(--color-surface-alt); }
-.bg-surface-hover { background-color: var(--color-surface-hover); }
-.bg-white { background-color: var(--color-white); }
-.bg-brand-navy { background-color: var(--color-brand-navy); }
-.bg-brand-teal { background-color: var(--color-brand-teal); }
-.bg-brand-amber { background-color: var(--color-brand-amber); }
-.bg-teal-50 { background-color: var(--color-brand-teal-50); }
-.bg-amber-50 { background-color: var(--color-brand-amber-50); }
-.bg-overlay { background-color: var(--color-overlay); }
+.bg-surface { background-color: var(--surface-2); }
+.bg-surface-alt { background-color: var(--surface-3); }
+.bg-white { background-color: var(--canvas); }
+.bg-brand-navy { background-color: var(--ink); }
+.bg-brand-teal { background-color: var(--color-teal); }
+.bg-overlay, .bg-scrim { background-color: rgba(15, 23, 42, 0.5); }
 
 /* Text Colors */
-.text-primary { color: var(--color-text-primary); }
-.text-secondary { color: var(--color-text-secondary); }
-.text-muted { color: var(--color-text-muted); }
-.text-label { color: var(--color-text-label); }
-.text-brand-navy { color: var(--color-brand-navy); }
-.text-brand-teal { color: var(--color-brand-teal); }
-.text-brand-amber { color: var(--color-brand-amber); }
-.text-teal-700 { color: var(--color-brand-teal-dark); }
-.text-teal-900 { color: var(--color-brand-teal-dark); }
-.text-amber-700 { color: var(--color-brand-amber-dark); }
-.text-amber-900 { color: var(--color-brand-amber-dark); }
-.text-teal-400 { color: var(--color-brand-teal-light); }
-.text-white { color: var(--color-white); }
+.text-primary { color: var(--ink); }
+.text-secondary { color: var(--ink-muted); }
+.text-muted { color: var(--ink-meta); }
+.text-label { color: var(--ink-muted); }
+.text-brand-navy { color: var(--ink); }
+.text-brand-teal { color: var(--color-teal-text); }
+.text-brand-amber,
+.text-amber-700 { color: var(--color-warning-text); }
+.text-white { color: var(--canvas); }
+.text-on-dark-muted { color: var(--ink-on-dark-muted); }
 
 /* Border Colors */
-.border-lighter { border-color: var(--color-border-lighter); }
-.border-light { border-color: var(--color-border-light); }
-.border-mid { border-color: var(--color-border-mid); }
-.border-brand-teal { border-color: var(--color-brand-teal); }
-.border-teal-100 { border-color: var(--color-brand-teal-100); }
-.border-amber-100 { border-color: var(--color-brand-amber-light); }
-.border-slate-100 { border-color: var(--color-border-lighter); }
-.border-slate-200 { border-color: var(--color-border-light); }
+.border-light { border-color: var(--hairline-strong); }
+.border-brand-teal { border-color: var(--color-teal); }
 
 /* Hover State Colors */
-.hover-bg-surface-alt:hover { background-color: var(--color-surface-alt); }
-.hover-bg-slate-100:hover { background-color: var(--color-border-lighter); }
-.hover-bg-slate-200:hover { background-color: var(--color-border-light); }
-.hover-bg-slate-800:hover { background-color: var(--color-brand-navy-mid); }
-.hover-bg-teal-700:hover { background-color: var(--color-brand-teal-dark); }
-.hover-text-secondary:hover { color: var(--color-text-secondary); }
-.hover-border-teal:hover { border-color: rgba(15, 118, 110, 0.3); }
-.hover\:border-brand-amber\/30:hover { border-color: rgba(234, 139, 40, 0.3); }
-
-/* Transition utilities for hover states */
-.hover\:shadow-md:hover { box-shadow: var(--shadow-md); }
-.hover\:shadow-lg:hover { box-shadow: var(--shadow-lg); }
-.hover\:shadow-xl:hover { box-shadow: var(--shadow-lg); }
-
-/* Shadow Utilities */
-.shadow-sm { box-shadow: var(--shadow-sm); }
-.shadow-md { box-shadow: var(--shadow-md); }
-.shadow-lg { box-shadow: var(--shadow-lg); }
+.hover-bg-surface-alt:hover { background-color: var(--surface-3); }
+.hover-text-secondary:hover { color: var(--ink-muted); }
+.hover-border-teal:hover { border-color: var(--color-teal); }

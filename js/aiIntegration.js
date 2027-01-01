@@ -1,3 +1,4 @@
+import { icon } from "./icons.js";
 // AI Integration Functions
 // This file contains all AI-related functionality for generating action plans
 /* eslint no-unused-vars: "off" */
@@ -388,7 +389,7 @@ export async function testWithRealData() {
         const fallbackMessage = document.createElement("div");
         fallbackMessage.className = "alert alert-warning mb-3";
         fallbackMessage.innerHTML = `
-          <strong>⚠️ AI Service Temporarily Unavailable</strong><br>
+          <strong>${icon("triangle-alert", "w-4 h-4")} AI Service Temporarily Unavailable</strong><br>
           The AI service is experiencing temporary issues. We're showing you a standard growth plan instead.<br>
           <small>You can try again in a few minutes for a customized plan based on your specific data.</small>
         `;

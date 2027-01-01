@@ -46,7 +46,7 @@ Enterprise-grade opportunity analysis exists only for large pharmacy chains; ind
 ## Evidence on Hand
 
 - Real, encoded program economics in `js/serviceData.js` (the service catalogue and fee structure the calculator runs on).
-- Brand assets and guidelines in `brand-identity/` (logos, tokens, typography, mockups, Brand Style Guide v2.0).
+- Brand assets and guidelines in `brand-identity/` (logos, tokens, typography, Brand Style Guide v2.0).
 - No customer testimonials, usage benchmarks, pricing, or deployment/scale claims are established in this repo; future work must not fabricate them.
 
 ## Product Principles

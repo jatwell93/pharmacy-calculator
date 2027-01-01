@@ -1,3 +1,4 @@
+import { icon } from "./icons.js";
 // Network & Connectivity
 // Offline detection banner and resilient fetch wrapper with retry logic
 
@@ -16,14 +17,14 @@ function createBanner(isOnline) {
 
   if (isOnline) {
     banner.className =
-      "fixed top-0 left-0 right-0 z-50 bg-green-600 text-white text-center py-2 text-sm font-medium shadow-md transition-all duration-300";
+      "fixed top-0 left-0 right-0 z-50 bg-success text-white text-center py-2 text-sm font-medium transition-all duration-300";
     banner.innerHTML =
-      '<span class="inline-block mr-1">✓</span> Connection restored';
+      `${icon("check", "w-4 h-4 mr-1")} Connection restored`;
   } else {
     banner.className =
-      "fixed top-0 left-0 right-0 z-50 bg-red-600 text-white text-center py-2 text-sm font-medium shadow-md transition-all duration-300";
+      "fixed top-0 left-0 right-0 z-50 bg-critical text-white text-center py-2 text-sm font-medium transition-all duration-300";
     banner.innerHTML =
-      '<span class="inline-block mr-1">⚠</span> You are offline — AI features and cloud services are unavailable';
+      `${icon("triangle-alert", "w-4 h-4 mr-1")} You are offline — AI features and cloud services are unavailable`;
   }
 
   return banner;
@@ -170,12 +171,12 @@ export function showRetryUI(container, message, onRetry) {
   const isOnline = navigator.onLine;
 
   container.innerHTML = `
-    <div class="p-6 bg-amber-50 border border-amber-200 rounded-2xl text-center">
-      <div class="text-amber-600 text-4xl mb-3">${isOnline ? "⚠️" : "📡"}</div>
-      <p class="text-amber-800 font-medium mb-1">${isOnline ? message : "You are currently offline"}</p>
-      <p class="text-amber-600 text-sm mb-4">${isOnline ? "A temporary network issue occurred." : "Check your connection and try again."}</p>
+    <div class="alert alert-warning text-center">
+      <div class="mb-3">${icon(isOnline ? "triangle-alert" : "wifi-off", "w-8 h-8")}</div>
+      <p class="font-medium mb-1">${isOnline ? message : "You are currently offline"}</p>
+      <p class="text-sm mb-4">${isOnline ? "A temporary network issue occurred." : "Check your connection and try again."}</p>
       <button
-        class="px-6 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-lg font-medium transition-colors"
+        class="btn btn--ghost"
         data-retry-btn
       >
         ${isOnline ? "Try Again" : "Check Connection"}
@@ -187,9 +188,9 @@ export function showRetryUI(container, message, onRetry) {
   if (retryBtn) {
     retryBtn.addEventListener("click", () => {
       container.innerHTML = `
-        <div class="p-6 bg-slate-50 border border-slate-200 rounded-2xl text-center">
+        <div class="p-6 bg-surface-2 border border-hairline rounded-lg text-center">
           <div class="animate-spin inline-block w-6 h-6 border-2 border-brand-teal border-t-transparent rounded-full"></div>
-          <p class="text-slate-600 text-sm mt-2">Retrying...</p>
+          <p class="text-ink-muted text-sm mt-2">Retrying...</p>
         </div>
       `;
       onRetry();

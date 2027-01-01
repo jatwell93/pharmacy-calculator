@@ -98,6 +98,7 @@ function generatePlanHTML(plan, calculatorData) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PharmIQ | Implementation Plan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
   <style>
     * {
       margin: 0;
@@ -106,10 +107,10 @@ function generatePlanHTML(plan, calculatorData) {
     }
     
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Atkinson Hyperlegible Next', -apple-system, 'Segoe UI', sans-serif;
       color: #0F172A;
       line-height: 1.6;
-      background: #F8FAFC;
+      background: #FAFAF9;
     }
     
     .container {
@@ -132,7 +133,7 @@ function generatePlanHTML(plan, calculatorData) {
       font-size: 36px;
       color: #0F766E;
       margin-bottom: 5px;
-      font-family: 'Outfit', 'DM Sans', sans-serif;
+      font-family: 'Atkinson Hyperlegible Next', -apple-system, 'Segoe UI', sans-serif;
       letter-spacing: -0.02em;
     }
     
@@ -145,7 +146,7 @@ function generatePlanHTML(plan, calculatorData) {
     
     .subtitle {
       font-size: 13px;
-      color: #64748B;
+      color: #716B66;
       text-transform: uppercase;
       letter-spacing: 0.1em;
       font-weight: 700;
@@ -156,7 +157,7 @@ function generatePlanHTML(plan, calculatorData) {
       color: #0F172A;
       margin-top: 40px;
       margin-bottom: 20px;
-      font-family: 'Outfit', 'DM Sans', sans-serif;
+      font-family: 'Atkinson Hyperlegible Next', -apple-system, 'Segoe UI', sans-serif;
       letter-spacing: -0.01em;
     }
     
@@ -181,26 +182,25 @@ function generatePlanHTML(plan, calculatorData) {
     
     .card {
       background: white;
-      border: 1px solid #E2E8F0;
+      border: 1px solid #E7E5E4;
       padding: 20px;
-      border-radius: 16px;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      border-radius: 12px;
     }
     
-    .card-teal { background: #F0FDFA; border-color: #CCFBF1; }
-    .card-amber { background: #FFFBEB; border-color: #FDE68A; }
+    .card-teal,
+    .card-amber { background: #FFFFFF; }
     .card-navy { background: #0F172A; color: white; }
     
     .card-label {
       font-size: 10px;
-      color: #64748B;
+      color: #716B66;
       text-transform: uppercase;
       letter-spacing: 0.1em;
       font-weight: 800;
       margin-bottom: 8px;
     }
     
-    .card-navy .card-label { color: #94A3B8; }
+    .card-navy .card-label { color: rgba(241,245,249,0.72); }
     
     .card-value {
       font-size: 24px;
@@ -211,8 +211,8 @@ function generatePlanHTML(plan, calculatorData) {
     .card-navy .card-value { color: white; }
     
     .executive-summary {
-      background: #F0FDFA;
-      border-left: 6px solid #0F766E;
+      background: #FFFFFF;
+      border: 1px solid #E7E5E4;
       padding: 25px;
       margin-bottom: 30px;
       border-radius: 12px;
@@ -224,12 +224,11 @@ function generatePlanHTML(plan, calculatorData) {
     }
     
     .initiative {
-      border: 1px solid #E2E8F0;
+      border: 1px solid #E7E5E4;
       background: white;
       padding: 25px;
       margin-bottom: 20px;
-      border-radius: 16px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      border-radius: 12px;
     }
     
     .initiative-header {
@@ -238,7 +237,7 @@ function generatePlanHTML(plan, calculatorData) {
       align-items: center;
       margin-bottom: 20px;
       padding-bottom: 15px;
-      border-bottom: 1px solid #F1F5F9;
+      border-bottom: 1px solid #F5F5F4;
     }
     
     .initiative-title {
@@ -266,14 +265,14 @@ function generatePlanHTML(plan, calculatorData) {
     }
     
     .detail-item {
-      background: #F8FAFC;
+      background: #FAFAF9;
       padding: 12px;
       border-radius: 8px;
-      border: 1px solid #F1F5F9;
+      border: 1px solid #F5F5F4;
     }
     
     .detail-label {
-      color: #94A3B8;
+      color: #716B66;
       font-size: 9px;
       text-transform: uppercase;
       font-weight: 800;
@@ -289,7 +288,7 @@ function generatePlanHTML(plan, calculatorData) {
     
     .task-list {
       margin-top: 20px;
-      background: #F8FAFC;
+      background: #FAFAF9;
       padding: 15px;
       border-radius: 8px;
     }
@@ -302,7 +301,7 @@ function generatePlanHTML(plan, calculatorData) {
     
     .task-list li {
       margin-bottom: 8px;
-      color: #475569;
+      color: #57534E;
       display: flex;
       gap: 10px;
     }
@@ -319,26 +318,26 @@ function generatePlanHTML(plan, calculatorData) {
       border-spacing: 0;
       margin-bottom: 20px;
       font-size: 13px;
-      border: 1px solid #E2E8F0;
+      border: 1px solid #E7E5E4;
       border-radius: 12px;
       overflow: hidden;
     }
     
     th {
-      background: #F8FAFC;
-      color: #64748B;
+      background: #FAFAF9;
+      color: #716B66;
       padding: 12px 15px;
       text-align: left;
       font-weight: 700;
       text-transform: uppercase;
       font-size: 10px;
       letter-spacing: 0.05em;
-      border-bottom: 1px solid #E2E8F0;
+      border-bottom: 1px solid #E7E5E4;
     }
     
     td {
       padding: 12px 15px;
-      border-bottom: 1px solid #F1F5F9;
+      border-bottom: 1px solid #F5F5F4;
       background: white;
     }
     
@@ -354,8 +353,7 @@ function generatePlanHTML(plan, calculatorData) {
       color: white;
       padding: 30px;
       margin-bottom: 30px;
-      border-radius: 20px;
-      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      border-radius: 12px;
     }
     
     .financial-grid {
@@ -372,7 +370,7 @@ function generatePlanHTML(plan, calculatorData) {
     }
     
     .financial-label {
-      color: #94A3B8;
+      color: #716B66;
       font-size: 10px;
       text-transform: uppercase;
       font-weight: 800;
@@ -385,11 +383,11 @@ function generatePlanHTML(plan, calculatorData) {
       font-size: 20px;
     }
     
-    .roi-value { color: #F59E0B; }
+    .roi-value { color: #F1F5F9; }
     
     .validation-box {
       background: #FFFBEB;
-      border-left: 6px solid #D97706;
+      border: 1px solid #D97706;
       padding: 20px;
       margin-bottom: 30px;
       border-radius: 12px;
@@ -409,10 +407,10 @@ function generatePlanHTML(plan, calculatorData) {
     .footer {
       margin-top: 60px;
       padding-top: 30px;
-      border-top: 1px solid #E2E8F0;
+      border-top: 1px solid #E7E5E4;
       text-align: center;
       font-size: 11px;
-      color: #94A3B8;
+      color: #716B66;
     }
     
     .brand-accent { color: #0F766E; font-weight: 800; }
@@ -435,8 +433,8 @@ function generatePlanHTML(plan, calculatorData) {
         <p class="subtitle">Implementation Action Plan</p>
       </div>
       <div style="text-align: right;">
-        <p style="font-size: 12px; color: #64748B; font-weight: 700;">DOCUMENT ID: PIQ-${Math.random().toString(36).substr(2, 9).toUpperCase()}</p>
-        <p style="font-size: 12px; color: #64748B;">GENERATED: ${currentDate}</p>
+        <p style="font-size: 12px; color: #716B66; font-weight: 700;">DOCUMENT ID: PIQ-${Math.random().toString(36).substr(2, 9).toUpperCase()}</p>
+        <p style="font-size: 12px; color: #716B66;">GENERATED: ${currentDate}</p>
       </div>
     </div>
     
@@ -506,7 +504,7 @@ function generatePlanHTML(plan, calculatorData) {
           <div class="initiative-details">
             <div class="detail-item">
               <div class="detail-label">Projected ROI</div>
-              <div class="detail-value" style="color: #D97706;">${initiative.ROI || "TBD"}</div>
+              <div class="detail-value" style="color: #0F172A;">${initiative.ROI || "TBD"}</div>
             </div>
             <div class="detail-item">
               <div class="detail-label">Required Investment</div>
@@ -527,7 +525,7 @@ function generatePlanHTML(plan, calculatorData) {
                 ${initiative.tasks
                   .map(
                     (task) => `
-                  <li><strong>${task.title || "Task"}</strong> <span style="color: #94A3B8; font-size: 11px;">(${task.owner || "TBD"}, ${task.est_hours || "0"}h)</span></li>
+                  <li><strong>${task.title || "Task"}</strong> <span style="color: #716B66; font-size: 11px;">(${task.owner || "TBD"}, ${task.est_hours || "0"}h)</span></li>
                 `,
                   )
                   .join("")}
@@ -539,7 +537,7 @@ function generatePlanHTML(plan, calculatorData) {
           
           ${
             initiative.mitigations && initiative.mitigations.length > 0
-              ? `<p style="margin-top: 15px; font-size: 11px; color: #64748B;"><strong>RISK MITIGATIONS:</strong> ${initiative.mitigations.join(", ")}</p>`
+              ? `<p style="margin-top: 15px; font-size: 11px; color: #716B66;"><strong>RISK MITIGATIONS:</strong> ${initiative.mitigations.join(", ")}</p>`
               : ""
           }
         </div>
@@ -593,7 +591,7 @@ function generatePlanHTML(plan, calculatorData) {
         ${
           plan.financial_breakdown && plan.financial_breakdown.arithmetic
             ? `
-          <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-family: monospace; font-size: 10px; color: #94A3B8; white-space: pre-wrap;">
+          <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-family: 'Source Code Pro', Consolas, monospace; font-size: 10px; color: #716B66; white-space: pre-wrap;">
 PROJECTION BASIS:
 ${plan.financial_breakdown.arithmetic}
           </div>
@@ -624,14 +622,14 @@ ${plan.financial_breakdown.arithmetic}
     <!-- Calculator Data Appendix -->
     <div class="section calculator-section">
       <h2>Appendix: Opportunity Analysis Data</h2>
-      <p style="font-size: 12px; color: #64748B; margin-bottom: 20px;">
+      <p style="font-size: 12px; color: #716B66; margin-bottom: 20px;">
         The following data was provided by the operator and used as the mathematical basis for this PharmIQ Strategic Action Plan.
       </p>
       
       ${Object.entries(calculatorData.sections)
         .map(
           ([key, section]) => `
-        <h3 style="font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; color: #64748B;">${section.name}</h3>
+        <h3 style="font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; color: #716B66;">${section.name}</h3>
         <div class="calculator-data">
           <table>
             <thead>
@@ -667,7 +665,7 @@ ${plan.financial_breakdown.arithmetic}
     <div class="footer">
       <p>This professional assurance plan was generated by <span class="brand-accent">PharmIQ</span> — Infrastructure for Choice. Clarity for Growth.</p>
       <p style="margin-top: 5px;">&copy; 2026 PharmIQ Operations. All rights reserved.</p>
-      <p style="margin-top: 15px; font-size: 9px; color: #CBD5E1;">PRIVACY NOTICE: This document contains confidential operational data. Ensure secure distribution. No data is stored on PharmIQ servers.</p>
+      <p style="margin-top: 15px; font-size: 9px; color: #716B66;">PRIVACY NOTICE: This document contains confidential operational data. Ensure secure distribution. No data is stored on PharmIQ servers.</p>
     </div>
   </div>
 </body>

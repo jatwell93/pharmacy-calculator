@@ -1,227 +1,243 @@
 ---
-name: PharmIQ Opportunity Analysis Calculator
-description: Infrastructure for Choice. Clarity for Growth.
+name: PharmIQ
+description: "Infrastructure for Choice. Clarity for Growth."
 colors:
-  brand-teal: "#0F766E"
-  brand-teal-light: "#14B8A6"
-  brand-teal-dark: "#0D5D5A"
-  brand-amber: "#D97706"
-  brand-navy: "#0F172A"
-  brand-sky: "#0EA5E9"
+  teal: "#0F766E"
+  teal-hover: "#115E59"
+  teal-active: "#134E4A"
+  teal-wash: "#F0FDFA"
+  teal-muted: "#CCFBF1"
+  amber: "#D97706"
+  warning-text: "#92400E"
   success: "#10B981"
-  warning: "#D97706"
-  critical: "#EF4444"
+  success-text: "#047857"
+  critical: "#DC2626"
+  critical-text: "#B91C1C"
+  info: "#0EA5E9"
+  info-text: "#0369A1"
   dead-stock: "#8B5CF6"
+  dead-stock-text: "#6D28D9"
+  border-control: "#8A837E"
+  ink: "#0F172A"
+  ink-muted: "#57534E"
+  ink-meta: "#716B66"
+  ink-subtle: "#A8A29E"
   surface-1: "#FFFFFF"
-  surface-2: "#F8FAFC"
-  surface-3: "#F1F5F9"
-  surface-4: "#E2E8F0"
-  border-light: "#E2E8F0"
-  border-mid: "#CBD5E1"
-  text-primary: "#0F172A"
-  text-secondary: "#475569"
-  text-muted: "#94A3B8"
+  surface-2: "#FAFAF9"
+  surface-3: "#F5F5F4"
+  surface-4: "#E7E5E4"
+  canvas-dark: "#070E1A"
+  dark-surface-1: "#0F172A"
+  dark-surface-2: "#1E293B"
+  ink-on-dark: "#F1F5F9"
 typography:
   display:
-    fontFamily: "Fraunces, Georgia, 'Times New Roman', serif"
-    fontSize: "clamp(2.5rem, 5vw, 4rem)"
+    fontFamily: "Fraunces, Georgia, serif"
+    fontSize: "clamp(36px, 5vw, 64px)"
     fontWeight: 600
     lineHeight: 1.05
-    letterSpacing: "-0.02em"
+    letterSpacing: "-0.015em"
   headline:
-    fontFamily: "Outfit, 'DM Sans', system-ui, sans-serif"
-    fontSize: "40px"
-    fontWeight: 700
-    lineHeight: 1.15
-    letterSpacing: "-0.01em"
-  title:
-    fontFamily: "Outfit, 'DM Sans', system-ui, sans-serif"
-    fontSize: "24px"
+    fontFamily: "'Atkinson Hyperlegible Next', sans-serif"
+    fontSize: "28px"
     fontWeight: 700
     lineHeight: 1.25
+    letterSpacing: "0"
+  title:
+    fontFamily: "'Atkinson Hyperlegible Next', sans-serif"
+    fontSize: "18px"
+    fontWeight: 600
+    lineHeight: 1.35
   body:
-    fontFamily: "Inter, system-ui, -apple-system, sans-serif"
+    fontFamily: "'Atkinson Hyperlegible Next', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.6
   label:
-    fontFamily: "Outfit, 'DM Sans', system-ui, sans-serif"
-    fontSize: "12px"
-    fontWeight: 600
-    lineHeight: 1.4
-    letterSpacing: "0.08em"
+    fontFamily: "'Atkinson Hyperlegible Next', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    fontSize: "14px"
+    fontWeight: 500
+    lineHeight: 1.3
+  mono:
+    fontFamily: "'Source Code Pro', Menlo, Monaco, Consolas, monospace"
+    fontSize: "13px"
+    fontWeight: 400
 rounded:
   sm: "4px"
-  md: "8px"
+  md: "6px"
   lg: "12px"
   xl: "16px"
-  2xl: "16px"
-  3xl: "24px"
   full: "9999px"
 spacing:
-  1: "4px"
-  2: "8px"
-  3: "12px"
-  4: "16px"
-  5: "20px"
-  6: "24px"
-  8: "32px"
+  xs: "4px"
+  sm: "8px"
+  md: "16px"
+  lg: "24px"
+  xl: "32px"
+  section: "96px"
 components:
   button-primary:
-    backgroundColor: "{colors.brand-teal}"
+    backgroundColor: "{colors.teal}"
     textColor: "{colors.surface-1}"
-    typography: "{typography.label}"
-    rounded: "{rounded.lg}"
-    padding: "16px 24px"
+    rounded: "{rounded.md}"
+    height: "36px"
+    padding: "0 16px"
   button-primary-hover:
-    backgroundColor: "{colors.brand-teal-dark}"
-    textColor: "{colors.surface-1}"
-    rounded: "{rounded.lg}"
-    padding: "16px 24px"
-  button-secondary:
-    backgroundColor: "{colors.surface-1}"
-    textColor: "{colors.brand-navy}"
-    typography: "{typography.label}"
-    rounded: "{rounded.xl}"
-    padding: "16px 24px"
-  card:
-    backgroundColor: "{colors.surface-1}"
-    textColor: "{colors.text-primary}"
-    rounded: "{rounded.3xl}"
-    padding: "24px"
-  total-card:
-    backgroundColor: "{colors.brand-navy}"
-    textColor: "{colors.surface-1}"
-    rounded: "{rounded.2xl}"
-    padding: "24px"
+    backgroundColor: "{colors.teal-hover}"
   input:
     backgroundColor: "{colors.surface-1}"
-    textColor: "{colors.text-primary}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.md}"
-    padding: "8px 12px"
+    height: "36px"
+    padding: "0 12px"
+  card:
+    backgroundColor: "{colors.surface-1}"
+    rounded: "{rounded.lg}"
+    padding: "24px"
+  badge:
+    rounded: "{rounded.full}"
+    padding: "2px 10px"
 ---
 
-# Design System: PharmIQ Opportunity Analysis Calculator
+<!-- pharmiq-kit:generated
+Written by brand-identity/setup.mjs. Re-running setup replaces everything except
+the block between app:start and app:end. Change shared brand rules in the kit.
+-->
+
+# Design System: PharmIQ
 
 ## Overview
 
-**Creative North Star: "The Command Center"**
+PharmIQ builds free and paid tools for Australian community pharmacy. They should feel like one family of expert pharmacy infrastructure: calm, authoritative, precise, reliable and commercially aware. Never playful, sterile, over-decorated, or an undifferentiated blue healthcare dashboard.
 
-This surface is operational infrastructure, not a brochure. A pharmacist opens it to quantify missed professional-services revenue and leave with a plan, often between dispensing tasks. Every decision serves that job: dense-but-calm data tables, one unmistakable primary action per moment, and a single hero figure that reads as the instrument's output. The register is "Operate" — scanability, consistency, and trustworthy numbers outrank expression, and the brand lives in precise details rather than decoration.
+Sources, in order of authority:
 
-The system pairs an editorial serif (Fraunces) reserved strictly for the headline moment with a geometric sans (Outfit) doing all the operational heavy lifting, over a restrained slate-neutral canvas. Teal is the one voice of action and focus; amber is scarce and means "attention/opportunity." Depth comes from an adjacent-surface ladder and hairline borders before any heavy shadow. It should never feel playful, sterile, over-decorated, or like an undifferentiated blue healthcare dashboard.
+1. `brand-identity/brand-guidelines.md`: voice, logo, imagery, full rationale.
+2. `brand-identity/design-tokens.css` and `design-tokens.json`: exact values.
+3. This file: the summary design tools load.
 
-**Key Characteristics:**
-- Operational density with a calm, uncluttered rhythm.
-- One hero number, one primary action, one accent voice per viewport.
-- Neutral slate surfaces; color earns its place by carrying status.
-- Editorial serif for the headline moment only; geometric sans everywhere else.
-- Depth via surface ladder + hairline borders, not shadow stacks.
+Pick the register for the surface being designed:
+
+| Register | For | Character |
+|---|---|---|
+| Owner product UI | Dashboards, stock and reporting tools used by owners, pharmacists and dispensary staff | Light first, dense enough for repeated work, familiar patterns |
+| Worker tools | Mobile-first tools for staff, such as Pay Checker | Light, single column, warm plain language, on the worker's side |
+| Marketing | Website, landing pages, launch and social material | Mint and white bands, Fraunces headlines; dark canvas only for launches |
+
+All three share one palette and one type stack.
+
+### This app
+
+<!-- app:start -->
+**PharmIQ Opportunity Analysis Calculator.** Register: **Owner product UI**. It is often a pharmacist's first contact with PharmIQ, but it is a working tool, not a marketing page.
+
+#### Core jobs
+
+1. Enter current and potential service volumes and patient fees.
+2. See the yearly current, additional and total value update live.
+3. Get an AI action plan from those figures, or copy the prompt, then download the plan.
+
+Used between dispensing tasks, on desktop or mobile.
+
+#### Layout
+
+One public page with no sidebar or top bar: a centred column up to 1280px. Order: header, value summary, the four service parts, plan builder, plan result, FAQ, disclaimer. Dense inside tables, clear separation between sections.
+
+#### App components
+
+- **Value summary:** current, additional and total yearly value. Current and additional are neutral cards (no amber); the total is the headline figure.
+- **Service accordion:** Government-Funded Programs; Vaccinations; Pharmacy Programs & Services; Biologics Dispensary Opportunity. Chevron shows open state; headers carry `aria-expanded` and `aria-controls`.
+- **Calculator table:** one row per service with funded value, patient fees, current and potential volume, and yearly estimates. Up to 1199px (phones, tablets and narrow windows) each row stacks as a labelled block.
+- **Plan builder:** plan preferences, data preview, copy prompt, quick and full plan generation, loading state.
+- **Plan result:** generated plan and download.
+- **FAQ accordion** and **disclaimer**.
+
+#### Approved deviations
+
+- **Navy total card:** the total yearly value sits on a solid `#0F172A` card with light text, although product UI is otherwise light. It is the only dark surface.
+<!-- app:end -->
 
 ## Colors
 
-A restrained slate-neutral canvas carrying a single teal action voice, with status colors admitted only where they communicate state.
+Use semantic tokens in code, not raw hex.
 
 ### Primary
-- **PharmIQ Teal** (`#0F766E`): Primary actions, active navigation, focus, selection, links, accordion icons, and the first data series. The signal that means "act here." Hover deepens to **Teal Dark** (`#0D5D5A`).
+
+Teal `#0F766E` carries primary actions, links, focus, active navigation, selection and the first chart series. Hover `#115E59`, pressed `#134E4A`, selected fills `#F0FDFA` or `#CCFBF1`.
 
 ### Secondary
-- **Opportunity Amber** (`#D97706`): Opportunity highlights, warnings, pending states, and genuine urgency only. Scarce by doctrine.
-- **Sky Blue** (`#0EA5E9`): Informational highlights and secondary data roles.
 
-### Tertiary (status)
-- **Success Green** (`#10B981`): Confirmation and positive deltas.
-- **Critical Red** (`#EF4444`): Errors and destructive actions.
-- **Dead-Stock Violet** (`#8B5CF6`): The domain-specific dead-stock category.
+Amber `#D97706` means real urgency only: expiry warnings, dead-stock flags, discrepancies, pending states.
+
+### State colours
+
+Success `#10B981`, critical `#DC2626`, info `#0EA5E9`, dead stock `#8B5CF6`. As text on a tint use success `#047857`, warning `#92400E`, critical `#B91C1C`, info `#0369A1`, dead stock `#6D28D9`. For a warning fill behind white text use `#B45309`. In dark mode, teal fills stay as they are and text lightens (see the tokens).
 
 ### Neutral
-- **Brand Navy** (`#0F172A`): Core text, the total/hero card surface, modal overlays.
-- **Surface ladder**: `#FFFFFF` (surface-1, cards), `#F8FAFC` (surface-2, page/base), `#F1F5F9` (surface-3, table headers / hover), `#E2E8F0` (surface-4 / border-light).
-- **Text**: primary `#0F172A`, secondary `#475569`, muted `#94A3B8` (decorative/meta only — never informational body text).
+
+Navy ink `#0F172A`; warm greys: secondary `#57534E`; readable meta `#716B66`; `#A8A29E` is decorative only. Light surfaces run `#FFFFFF`, `#FAFAF9`, `#F5F5F4`, `#E7E5E4`. Marketing alternates white with mint `#F0FDFA` and closes on `#CCFBF1`; launch moments may use canvas `#070E1A` with surfaces `#0F172A` and `#1E293B`. Product dark mode, where an app offers it, uses `#0F172A` as the base.
 
 ### Named Rules
-**The One Voice Rule.** Teal is the only action color. If two elements compete for "click me" in a viewport, one of them is wrong.
-**The Scarce Amber Rule.** If more than one amber element appears at rest in a single viewport, reassess the hierarchy — amber means attention, and attention doesn't scale.
+
+- **Scarce amber.** More than one amber element at rest in a viewport means the hierarchy is wrong.
+- **Teal is an action.** Do not use it for section backgrounds or decoration.
+- **Never colour alone.** Pair every state colour with a label, icon or structure.
 
 ## Typography
 
-**Display Font:** Fraunces (with Georgia, serif fallback)
-**Heading/UI Font:** Outfit (with DM Sans, system-ui fallback)
-**Body Font:** Inter (with system-ui fallback)
-**Mono Font:** JetBrains Mono (for PBS codes, batch numbers, inline references)
-
-**Character:** An editorial variable serif reserved for a single authoritative headline moment, paired with a clean geometric sans that does all operational work. The pairing signals "expert infrastructure" — warm authority up top, precise machinery underneath.
+Atkinson Hyperlegible Next for headings, body, data and forms; it keeps look-alike characters apart. Fraunces for marketing headlines and worker-tool titles only. Source Code Pro for codes and batch numbers. Load them with `brand-identity/fonts.css` or self-host.
 
 ### Hierarchy
-- **Display** (Fraunces 600, `clamp(2.5rem, 5vw, 4rem)`, 1.05, -0.02em): The hero opportunity figure and page-defining headline. One per view.
-- **Headline** (Outfit 700, 40px, -0.01em): Page title.
-- **Title** (Outfit 700, 24px): Section and card headings ("AI-Powered Implementation Plan").
-- **Body** (Inter 400, 16px, 1.6): All descriptions, form values, table cells. 16px minimum to prevent iOS input zoom.
-- **Label** (Outfit 600, 12px, uppercase, 0.08em): Table column headers, eyebrows, button labels, plan-preference labels.
 
-### Named Rules
-**The Serif-Once Rule.** Fraunces appears exactly once per view — the hero number or headline. Everywhere else is Outfit or Inter. The serif's rarity is what makes it read as authority instead of decoration.
-**The Tabular Numbers Rule.** All currency and volume figures use tabular/lining numerals (`tabular-nums`) so columns align and totals don't jitter as values change.
+- **Display** (Fraunces 600, 28 to 64px): marketing headlines and worker-tool titles. Not for controls or dense product screens.
+- **Headline** (Atkinson 700, 28px): page and section headings.
+- **Title** (Atkinson 600, 18px): card and panel headings.
+- **Body** (Atkinson 400, 16px): never below 16px on mobile. Tables may use 14 to 15px on desktop.
+- **Label** (Atkinson 500, 14px): buttons, form labels, navigation.
+- **Eyebrow** (Atkinson 600, 12px, uppercase, +0.1em): the only positive tracking.
+
+Use `font-variant-numeric: tabular-nums` on every data value.
 
 ## Layout
 
-Single-column, centered document capped at `max-w-screen-xl` on a `#F8FAFC` base, with the working surface as a white `rounded-3xl` card (padding 24px mobile / 40px desktop). The four service categories are an accordion stack; each open panel holds a horizontally scrollable data table (`overflow-x-auto`) so dense fee/volume grids reflow on mobile instead of breaking the page. Spacing follows a 4px-based rhythm (4/8/12/16/20/24/32). Density is deliberately high inside tables and calm between sections — generous vertical separation between the four Parts, tight rhythm within a row.
+4px spacing grid. Product UI: sidebar (240px, collapsed 60px) and top bar (60px) on desktop, compact navigation on tablet, single column with drawer or bottom bar on phones and handhelds; content max width 1280px. Cards pad 20 to 24px. Marketing sections pad 96px vertically (64px on mobile).
+
+Touch targets are at least 44px, and 48px on barcode scanner flows, including small pharmacy PDT screens.
+
+Motion communicates state: 150 to 250ms, no choreographed page loads, respect reduced motion.
 
 ## Elevation & Depth
 
-Primarily tonal: depth is built from the adjacent-surface ladder (surface-2 base → surface-1 cards → surface-3 table headers) and hairline `#E2E8F0` borders before any shadow. Shadows are soft, navy-tinted, and reserved for the top-level working card and hover feedback.
-
-### Shadow Vocabulary
-- **sm** (`0 1px 3px rgba(15,23,42,0.10), 0 1px 2px rgba(15,23,42,0.06)`): Small buttons and inline controls at rest.
-- **md** (`0 4px 6px rgba(15,23,42,0.07), 0 2px 4px rgba(15,23,42,0.06)`): Hover feedback.
-- **lg** (`0 10px 15px rgba(15,23,42,0.10), 0 4px 6px rgba(15,23,42,0.05)`): The total/hero card and the main working card.
-
-### Named Rules
-**The Ladder-First Rule.** Reach for the next surface step and a hairline border before adding a shadow. Do not nest cards to fake depth.
+Depth comes from adjacent surfaces and 1px hairlines (`rgba(28,25,23,0.09)` rows, `rgba(28,25,23,0.15)` cards). Shadows are a last resort, for dropdowns, dialogs and hover lift. Marketing sections are separated by full-width mint and white bands, not cards or shadows. On the dark canvas use surface lift and at most one teal or amber radial glow per section.
 
 ## Shapes
 
-A soft, consistently rounded language. Radii climb by role: `4px` (sm, inline), `8px` (md, inputs), `12px` (lg, primary buttons), `16px` (xl/2xl, secondary buttons and the total card), `24px` (3xl, the main working card), `9999px` (pills/badges). Borders are hairline (1px, `#E2E8F0`) and do structural work; heavier strokes are avoided.
+4px tags, 6px buttons and inputs, 12px cards, panels and dialogs, 16px large screenshot frames, full for badges and avatars. Never pill-round a primary button.
 
 ## Components
 
-### Buttons
-- **Shape:** Rounded (primary `12px`; secondary `16px`).
-- **Primary:** Teal (`#0F766E`) fill, white text, Outfit label, padding `16px 24px`, `shadow-sm`.
-- **Hover / Focus:** Deepen to Teal Dark (`#0D5D5A`), lift to `shadow-md`; visible focus ring required.
-- **Secondary:** White fill, navy text, `1px` `#E2E8F0` border, `16px` radius — used for lower-emphasis actions like "Review Plan Data."
-
-### Cards / Containers
-- **Working card:** White, `rounded-3xl` (24px), `1px` light border, `shadow-xl`, padding 24–40px. The page's single frame.
-- **Total / hero card:** Navy (`#0F172A`) fill, white text, `rounded-2xl` (16px), `shadow-lg` — carries the headline opportunity figure in Display type.
-- **Border:** Hairline `#E2E8F0`. Do not nest cards.
-
-### Inputs / Fields
-- **Style:** White fill, `1px` `#CBD5E1` border, `8px` radius, Inter 16px value text.
-- **Focus:** Teal border shift + focus ring. Numeric current/potential-volume fields use tabular numerals.
-
-### Data Tables
-- **Header:** `#F1F5F9` background, Outfit 12px uppercase labels (`0.08em`), muted text, hairline bottom divider.
-- **Body:** Inter, tabular numerals for all fee/volume/currency columns, row dividers in `#E2E8F0`.
-- **Responsive:** Wrapped in `overflow-x-auto`; the page body never scrolls horizontally.
-
-### Accordion (signature)
-The four service categories (Government-Funded Programs, Vaccinations, Pharmacy Programs & Services, Biologics) are accordion sections. Header buttons carry Outfit `font-heading` labels, a teal chevron that rotates on expand, and full `aria-expanded` / `aria-controls` wiring.
+- **Buttons:** 36px high, 44px on touch. Primary is teal with white Atkinson 600. One primary action per view. Disabled is grey, never a faded or unchanged teal.
+- **Inputs:** 36px high, 44px on touch, 16px text, `#8A837E` outline, teal focus ring.
+- **Cards:** white on a hairline. Do not nest cards.
+- **Tables on handhelds:** stack each row as a labelled block.
+- **Badges:** pill with a text label.
+- **Navigation:** active item is a teal wash with teal text and icon.
+- **States:** every interactive element has default, hover, focus, active, disabled, loading and error states. Prefer skeletons to spinners inside content. Empty states say what to do next.
+- **Icons:** Lucide, 1.5px stroke.
+- **Logo:** files in `brand-identity/logo/`. Do not redraw or retype it.
 
 ## Do's and Don'ts
 
-### Do:
-- **Do** keep exactly one primary (teal) action per moment and one Fraunces headline per view.
-- **Do** use tabular numerals for every currency and volume figure so columns stay aligned.
-- **Do** build depth with the surface ladder and hairline borders first; add shadow only for the working card and hover.
-- **Do** wrap dense tables in `overflow-x-auto` and keep 16px minimum input font size on mobile.
-- **Do** reserve amber for opportunity/warning and keep it scarce.
-- **Do** target WCAG AA, pair color states with text/icon cues, and keep visible focus states.
+Do:
 
-### Don't:
-- **Don't** introduce a second action color or use teal for decoration.
-- **Don't** set Fraunces on body, labels, or more than one headline — it's the serif-once voice.
-- **Don't** nest cards or stack shadows to fake hierarchy.
-- **Don't** let more than one amber element sit at rest in a viewport.
-- **Don't** use muted `#94A3B8` for informational body text on light surfaces (fails AA alone), and **don't** put white text on amber.
-- **Don't** make the tool feel like a generic blue healthcare dashboard — the brand lives in restraint and precise detail.
+- Lead with the next action and the business outcome.
+- Use familiar tables, forms, tabs and filters before inventing controls.
+- Show sync, scan and error states clearly.
+- Meet WCAG AA, with visible focus and keyboard access.
+
+Don't:
+
+- Use gradient text, decorative glassmorphism, side-stripe accent borders, nested cards or rows of identical cards.
+- Put marketing hero patterns or vanity metrics inside authenticated workflows.
+- Use true black, white text on `#D97706`, or muted grey for information.
+- Add typefaces or accent colours for a single app.

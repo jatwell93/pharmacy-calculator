@@ -194,8 +194,8 @@ export function setupInputValidation() {
     // Reset NaN values to 0
     if (isNaN(num) || !isFinite(num)) {
       input.value = 0;
-      input.classList.add("border-red-400");
-      setTimeout(() => input.classList.remove("border-red-400"), 2000);
+      input.classList.add("border-critical");
+      setTimeout(() => input.classList.remove("border-critical"), 2000);
     }
   }, true); // Use capture phase
 }
