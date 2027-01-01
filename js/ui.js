@@ -299,7 +299,7 @@ export function setupEventListeners(state, storage) {
 }
 
 /** Get debug info for support */
-export function getDebugInfo(state) {
+function getDebugInfo(state) {
   return {
     version: "2.0",
     timestamp: new Date().toISOString(),

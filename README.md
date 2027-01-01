@@ -98,7 +98,6 @@ All styles are in `css/styles.css`:
 - Input field styling
 - Table layouts
 - Result display formatting
-- Animation keyframes
 
 Utility classes come from **Tailwind CSS** 3.4, compiled into `dist/css/tailwind.css` by `npm run build`. The theme is in `tailwind.config.js`. Only class names written out in `index.html` or `js/` are generated.
 

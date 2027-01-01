@@ -44,19 +44,4 @@ function appendDisclaimerTo(selector) {
   }
 }
 
-/**
- * React Component version (if using React).
- * Uncomment and adapt if your project uses React.
- */
-/*
-import React from 'react';
-
-export const Disclaimer = () => (
-  <div className="disclaimer" style={{ padding: '10px', border: '1px solid #ccc', backgroundColor: '#f9f9f9', fontSize: '0.9em', lineHeight: '1.4' }}>
-    <strong>Important Disclaimer:</strong> This calculator provides estimates only and is not financial or professional advice. All projections are based on assumed revenue rates from CPA guidelines and may not reflect actual pharmacy performance. Actual results can vary due to market conditions, competition, patient demand, and implementation quality. Consult CPA guidelines, your business advisor, and legal professionals before implementing any changes. This tool is for informational purposes only and does not guarantee outcomes.
-  </div>
-);
-*/
-
-// Export for ES modules
-export { renderDisclaimer, appendDisclaimerTo };
+export { appendDisclaimerTo };
