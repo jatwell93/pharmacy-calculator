@@ -158,10 +158,10 @@ function updateEmptyState(hasInput) {
     if (!emptyStateEl) {
       emptyStateEl = document.createElement("div");
       emptyStateEl.id = "empty-state-message";
-      emptyStateEl.className = "p-6 bg-blue-50 border border-blue-200 rounded-2xl text-center mb-6";
+      emptyStateEl.className = "p-6 bg-white border border-hairline rounded-md text-center mb-6";
       emptyStateEl.innerHTML = `
-        <div class="text-blue-600 font-semibold text-lg mb-2">Enter your pharmacy data to see results</div>
-        <p class="text-slate-600 text-sm">Fill in patient fees and service volumes in the tables below. Your estimated yearly opportunity will appear here automatically.</p>
+        <div class="text-brand-navy font-semibold text-lg mb-2">Enter your pharmacy data to see results</div>
+        <p class="text-ink-muted text-sm">Fill in patient fees and service volumes in the tables below. Your estimated yearly opportunity will appear here automatically.</p>
       `;
       
       // Insert after the totals section

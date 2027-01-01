@@ -1,3 +1,4 @@
+import { icon } from "./icons.js";
 /**
  * Disclaimer Module for Pharmacy Calculator
  * Provides a standardized disclaimer component for UI rendering.
@@ -10,9 +11,9 @@
  */
 function renderDisclaimer() {
   const disclaimerHTML = `
-    <div class="disclaimer p-6 bg-slate-50 border border-slate-200 rounded-2xl text-slate-500 text-sm leading-relaxed">
+    <div class="disclaimer p-6 bg-white border border-hairline rounded-md text-ink-meta text-sm leading-relaxed">
       <div class="flex items-start gap-3 mb-4">
-        <span class="text-brand-amber font-bold text-lg">⚠️</span>
+        <span class="text-ink-meta">${icon("triangle-alert")}</span>
         <p>
           <strong class="text-brand-navy font-bold">Professional Assurance Disclaimer:</strong> This calculator provides mathematical estimates only and does not constitute financial, professional, or regulatory advice. All projections are based on assumed revenue rates from 8CPA guidelines and may not reflect your specific pharmacy performance.
         </p>
@@ -20,9 +21,9 @@ function renderDisclaimer() {
       <p class="mb-4">
         Actual results vary based on local market conditions, patient demand, and clinical implementation quality. We strongly recommend consulting official 8CPA documentation and your professional business advisors before executing operational changes.
       </p>
-      <div class="pt-4 border-t border-slate-200">
-        <p class="font-medium text-slate-600 italic">
-          <span class="text-brand-teal not-italic font-bold">Data Privacy:</span> No pharmacy data is stored or retained. Your inputs are processed in-memory to generate analysis and are never saved to a database.
+      <div class="pt-4 border-t border-hairline">
+        <p class="font-medium text-ink-muted italic">
+          <span class="text-brand-navy not-italic font-bold">Data Privacy:</span> No pharmacy data is stored or retained. Your inputs are processed in-memory to generate analysis and are never saved to a database.
         </p>
       </div>
     </div>
