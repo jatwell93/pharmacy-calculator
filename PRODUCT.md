@@ -35,7 +35,7 @@ Enterprise-grade opportunity analysis exists only for large pharmacy chains; ind
 
 - Confirmed capabilities: multi-category service input, live opportunity calculation and currency formatting, prompt preview and copy.
 - Technical shape: static front end (HTML and vanilla JS modules) deployed on Netlify, with no backend. A built-in AI integration was removed deliberately, because users already have their own assistants.
-- Constraint: remuneration figures and program definitions in `serviceData.js` reflect the Australian pharmacy programs landscape at a point in time and must be kept current as fees and eligibility change — stale figures undermine the tool's core credibility.
+- Constraint: remuneration figures in `js/rates.js` and program definitions in `js/services.js` reflect the Australian pharmacy programs landscape at a point in time and must be kept current as fees and eligibility change — stale figures undermine the tool's core credibility.
 - Constraint: results are an estimate for opportunity-sizing, not financial or regulatory advice.
 
 ## Brand Commitments
@@ -45,7 +45,8 @@ Enterprise-grade opportunity analysis exists only for large pharmacy chains; ind
 
 ## Evidence on Hand
 
-- Real, encoded program economics in `js/serviceData.js` (the service catalogue and fee structure the calculator runs on).
+- Real, encoded program economics in `js/rates.js` (dated, sourced rates) and `js/services.js` (the service catalogue).
+- National program averages for pharmacies that claimed, in `js/benchmarks.js` (8CPA dataset, to November 2026).
 - Brand assets and guidelines in `brand-identity/` (logos, tokens, typography, Brand Style Guide v2.0).
 - No customer testimonials, usage benchmarks, pricing, or deployment/scale claims are established in this repo; future work must not fabricate them.
 

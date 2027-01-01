@@ -12,9 +12,13 @@ pharmacy-calculator/
 ├── css/styles.css           # Custom styles
 ├── js/
 │   ├── main.js              # Entry point and initialisation
-│   ├── serviceData.js       # Service definitions
-│   ├── calculations.js      # Calculation logic
-│   ├── ui.js                # Table generation and DOM updates
+│   ├── rates.js             # Dated rate register with sources
+│   ├── services.js          # Service definitions, caps and calculations
+│   ├── calculations.js      # Values services at a date; prompt data
+│   ├── planning.js          # Forecast, opportunities, comparisons, targets
+│   ├── benchmarks.js        # National averages
+│   ├── state.js             # Entries, remembered in the browser
+│   ├── ui.js                # DOM rendering
 │   └── prompt.js            # Copyable action-plan prompt
 ├── brand-identity/          # Logos, fonts and design tokens
 ├── build.js                 # Copies the site files into dist/
@@ -36,7 +40,7 @@ pharmacy-calculator/
   - Take Home Naloxone (THN)
 
 - **Part 2: Vaccinations**
-  - COVID-19, Flu, NIPVIP programs
+  - NIPVIP (including under 5s and COVID-19) and flu programs
   - Private vaccinations (MMR, dTpa, HPV, etc.)
   - Shingles, RSV, and other specialty vaccines
 
@@ -52,6 +56,11 @@ pharmacy-calculator/
   - Adalimumab and Etanercept programs
   - Additional margin calculations
   - Pharmacy program remuneration
+
+- **Sponsor programs**, **aged care on-site pharmacist** and the **Regional Pharmacy Maintenance Allowance**
+- **Planning:** 2027 monthly forecast, ranked next actions, yearly goal, national comparison
+
+Covers national programs and Victoria. Entries are saved in the browser only.
 
 ## Get Started
 
@@ -81,38 +90,6 @@ Netlify runs `npm run build` and publishes `dist/`, as set in `netlify.toml`. No
 
 A new file that the site needs must be added to `SITE_FILES` in `build.js`, unless it is inside `js/`, `css/` or `brand-identity/logo/`.
 
-## Code Organization
-
-### `js/serviceData.js`
-Contains all service definitions organized by category (part1-4). Each service includes:
-- Unique ID
-- Display name
-- Funded rate information
-- Patient fee structures
-- Volume defaults
-- Custom calculation functions
-
-### `js/calculations.js`
-Core calculation logic:
-- `formatCurrency()` - Australian dollar formatting
-- `calculateAll()` - Recalculates all service values
-- `collectCurrentAnalysisData()` - Gathers data for the prompt
-
-### `js/ui.js`
-User interface management:
-- `generateTables()` - Dynamically creates service tables
-- `setupEventListeners()` - Attaches input change handlers
-
-### `js/prompt.js`
-- `previewPlan()` - Shows the prompt before copying
-- `copyPrompt()` - Copies the prompt to the clipboard
-
-### `js/main.js`
-Application initialization:
-- Module imports
-- DOM ready event handling
-- Global function exposure for inline handlers
-
 ## Styling
 
 All styles are in `css/styles.css`:
@@ -140,30 +117,17 @@ Click **Copy Prompt for Claude or ChatGPT** and paste the result into your prefe
 
 ## Customisation
 
-### Adding a New Service
+### Changing a rate
 
-1. Open `js/serviceData.js`
-2. Add service to appropriate part array (part1, part2, part3, or part4)
-3. Include all required fields:
-   ```javascript
-   {
-       id: "unique-service-id",
-       name: "Service Display Name",
-       fundedRateDesc: "$X.XX description",
-       fundedRate: 0.00,
-       patientFeeCurrent: 0,
-       patientFeePotential: 0,
-       unit: "per month",
-       timeFactor: 12,
-       currentVol: 0,
-       potentialVol: 0,
-       calc: standardCalc,
-   }
-   ```
+Add a period to the rate in `js/rates.js` with its dates, source and status, and update `CHECKED`. Only `confirmed` rates count in totals.
 
-### Modifying Calculations
+### Adding a service
 
-Edit the calculation functions in `js/calculations.js` or create custom calc functions in `js/serviceData.js` for specific services.
+Add it to `SERVICES` in `js/services.js` with its part, inputs, rate ids and `calc` function. The page builds itself from that list.
+
+### Testing
+
+`npm test`
 
 ## License
 

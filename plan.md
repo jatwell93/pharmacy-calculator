@@ -1,6 +1,6 @@
 # Plan: 2026–27 funding update for the pharmacy calculator
 
-**Status:** planned, not started. Do not build until the owner says to.
+**Status:** built 1 January 2027 on `feat/funding-update-2026-27`. See [the evidence report](.github/tdd/funding-update-2026-27.tdd.md). COVID-19 was $20.55 (not $28.35) from 1 July 2026.
 **Researched:** 1 January 2027
 **Size:** large. Phases 1–3 can ship on their own before 4–6.
 
