@@ -2,8 +2,6 @@
 // This module provides a central source of truth for all service data
 
 import { servicesData } from "./serviceData.js";
-import { calculateAll } from "./calculations.js";
-import { validateNumericInput } from "./validation.js";
 
 /**
  * The central state object containing all user inputs and application data.
@@ -76,52 +74,4 @@ export function initializeState() {
   
   state.lastUpdate = Date.now();
   console.log("✓ Application state initialized");
-}
-
-/**
- * Update a specific value in the state and trigger re-calculation
- * @param {string} path - Dot-separated path to the value (e.g., 'services.daa-eligible.currentVol')
- * @param {any} value - The new value
- */
-export function updateState(path, value) {
-  const parts = path.split(".");
-  let current = state;
-
-  // Validate numeric values before storing
-  const isNumericPath = [
-    "currentVol",
-    "potentialVol",
-    "patientFeeCurrent",
-    "patientFeePotential",
-    "thirdPartyPercent",
-    "originator",
-    "biosimilar",
-    "program",
-    "beds",
-  ];
-
-  const lastKey = parts[parts.length - 1];
-  if (isNumericPath.includes(lastKey) && typeof value === "string") {
-    value = validateNumericInput(value);
-  }
-
-  for (let i = 0; i < parts.length - 1; i++) {
-    if (!current[parts[i]]) current[parts[i]] = {};
-    current = current[parts[i]];
-  }
-
-  current[parts[parts.length - 1]] = value;
-  state.lastUpdate = Date.now();
-
-  // Trigger calculation using the new state
-  calculateAll();
-}
-
-/**
- * Get a value from the state by path
- * @param {string} path - Dot-separated path
- * @returns {any} The value at the path
- */
-export function getState(path) {
-  return path.split(".").reduce((prev, curr) => prev && prev[curr], state);
 }

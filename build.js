@@ -20,6 +20,8 @@ fs.rmSync(outDir, { recursive: true, force: true });
 for (const file of SITE_FILES) {
   fs.cpSync(path.join(__dirname, file), path.join(outDir, file), {
     recursive: true,
+    // brand-identity/logo holds React sources (Logo.tsx) next to the SVGs;
+    // only the SVGs belong on the site.
     filter: (source) => !source.endsWith(".tsx"),
   });
 }

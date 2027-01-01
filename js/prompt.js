@@ -7,13 +7,17 @@ import { generatePayload } from "./calculations.js";
 const NO_OPPORTUNITIES =
   'No growth opportunities found. Please increase some "Potential Volume" numbers in the calculator first.';
 
+// Fallbacks match the default values of the inputs in index.html.
 function readPreferences() {
+  const investment = parseFloat(
+    document.getElementById("max-investment")?.value,
+  );
+  const months = parseInt(document.getElementById("time-horizon")?.value, 10);
   return {
-    maxInvestment:
-      parseFloat(document.getElementById("max-investment").value) || 150000,
-    timeHorizonMonths:
-      parseInt(document.getElementById("time-horizon").value, 10) || 12,
-    preferredDepth: document.getElementById("detail-level").value || "detailed",
+    maxInvestment: investment > 0 ? investment : 15000,
+    timeHorizonMonths: months > 0 ? months : 12,
+    preferredDepth:
+      document.getElementById("detail-level")?.value || "detailed",
   };
 }
 
@@ -39,6 +43,10 @@ ${JSON.stringify(payload, null, 2)}
 function copyWithTextArea(text) {
   const textArea = document.createElement("textarea");
   textArea.value = text;
+  // Off-screen and read-only, so it does not flash or open a mobile keyboard.
+  textArea.setAttribute("readonly", "");
+  textArea.style.position = "fixed";
+  textArea.style.left = "-9999px";
   document.body.appendChild(textArea);
   textArea.select();
   const copied = document.execCommand("copy");
@@ -76,10 +84,14 @@ export function previewPlan() {
     return;
   }
 
-  document.getElementById("prompt-preview").textContent = buildPrompt(payload);
-  document.getElementById("plan-preview").classList.remove("hidden");
+  const preview = document.getElementById("prompt-preview");
+  const modal = document.getElementById("plan-preview");
+  if (!preview || !modal) return;
+
+  preview.textContent = buildPrompt(payload);
+  modal.classList.remove("hidden");
 }
 
 export function closePreview() {
-  document.getElementById("plan-preview").classList.add("hidden");
+  document.getElementById("plan-preview")?.classList.add("hidden");
 }
