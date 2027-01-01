@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>PharmIQ | Opportunity Analysis Calculator</title>
+
+        <!-- Preconnect to external domains for faster DNS resolution -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+        <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+
+        <!-- DNS prefetch for external resources -->
+        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+        <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+        <link rel="dns-prefetch" href="https://www.gstatic.com" />
+
+        <!-- External Libraries -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link
+            href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css"
+            rel="stylesheet"
+            media="print"
+            onload="this.media='all'"
+        />
+        <noscript>
+            <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+        </noscript>
+
+        <!-- PharmIQ brand kit: fonts, then tokens -->
+        <link rel="icon" type="image/svg+xml" href="brand-identity/logo/pharmiq-icon.svg" />
+        <link rel="stylesheet" href="brand-identity/fonts.css" />
+        <link rel="stylesheet" href="brand-identity/design-tokens.css" />
+
+        <!-- Custom Styles -->
+        <link rel="stylesheet" href="css/styles.css" />
+
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        // Values come from brand-identity/design-tokens.css
+                        colors: {
+                            brand: { teal: 'var(--color-teal)', amber: 'var(--color-amber)', navy: 'var(--ink)' },
+                            ink: { muted: 'var(--ink-muted)', meta: 'var(--ink-meta)', subtle: 'var(--ink-subtle)' },
+                            surface: { 2: 'var(--surface-2)', 3: 'var(--surface-3)' },
+                            hairline: 'var(--hairline-strong)',
+                            success: 'var(--color-success-strong)',
+                            critical: 'var(--color-critical)',
+                        },
+                        borderRadius: { md: 'var(--radius-md)', lg: 'var(--radius-lg)' },
+                        fontFamily: {
+                            sans: ['var(--font-body)'],
+                            display: ['var(--font-display)'],
+                            heading: ['var(--font-heading)'],
+                            mono: ['var(--font-mono)'],
+                        },
+                    },
+                },
+            };
+        </script>
+
+        <!-- Load environment configuration (deferred) -->
+        <script src="/env-config.js" defer></script>
+    </head>
+
+    <body class="p-4 md:p-8 bg-surface font-sans text-primary">
+        <div class="max-w-screen-xl mx-auto">
+            <header class="mb-12 border-b border-light pb-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="flex items-center gap-4">
+                        <div>
+                            <h1>
+                                <img src="brand-identity/logo/pharmiq-logo-full.svg" alt="PharmIQ" width="168" height="48" class="h-12 w-auto">
+                            </h1>
+                            <p class="text-brand-navy font-medium mt-1">
+                                Infrastructure for Choice. Clarity for Growth.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="bg-white px-4 py-2 rounded-full border border-light self-start md:self-center">
+                        <span class="text-secondary font-semibold text-sm">Opportunity Analysis Calculator</span>
+                    </div>
+                </div>
+                <p class="text-secondary mt-8 max-w-2xl text-lg">
+                    Enter your pharmacy's patient fees and service volumes to
+                    see the estimated yearly financial opportunity.
+                </p>
+            </header>
+        </div>
+
+        <main class="max-w-screen-xl mx-auto">
+
+            <!-- Totals Section -->
+            <section
+                id="projected-opportunity"
+                class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                <div class="total-card p-6 rounded-md bg-white border border-light">
+                    <h2 class="text-sm font-semibold text-secondary uppercase tracking-wider">
+                        Estimated Current Value (Yearly)
+                    </h2>
+                    <p
+                        id="total-current-value"
+                        class="text-4xl font-bold text-brand-navy mt-3 font-heading tabular-nums"
+                    >
+                        $0.00
+                    </p>
+                </div>
+                <div class="total-card p-6 rounded-md bg-white border border-light">
+                    <h2 class="text-sm font-semibold text-secondary uppercase tracking-wider">
+                        Estimated Additional Value (Yearly)
+                    </h2>
+                    <p
+                        id="total-additional-value"
+                        class="text-4xl font-bold text-brand-navy mt-3 font-heading tabular-nums"
+                    >
+                        $0.00
+                    </p>
+                </div>
+                <div class="total-card p-6 rounded-lg bg-brand-navy text-white">
+                    <h2 class="text-sm font-semibold text-on-dark-muted uppercase tracking-wider">
+                        Estimated Total Value (Yearly)
+                    </h2>
+                    <p
+                        id="total-potential-value"
+                        class="text-4xl font-bold text-white mt-3 font-heading tabular-nums"
+                    >
+                        $0.00
+                    </p>
+                </div>
+            </section>
+
+            <!-- Service Parts Accordion -->
+            <div id="parts-accordion" data-accordion="open" data-active-classes="bg-white text-brand-navy" data-inactive-classes="text-brand-navy" class="space-y-4">
+                <!-- Part 1: Government-Funded Programs -->
+                <div class="bg-white border border-light rounded-md overflow-hidden">
+                    <h2 id="part1-heading">
+                        <button
+                            type="button"
+                            class="flex items-center justify-between w-full p-6 text-lg font-semibold text-brand-navy bg-white hover-bg-surface-alt border-b border-light gap-3 font-heading transition-all"
+                            data-accordion-target="#part1-body"
+                            aria-expanded="true"
+                            aria-controls="part1-body"
+                        >
+                            Part 1: Government-Funded Programs
+                            <svg
+                                data-accordion-icon
+                                class="w-5 h-5 shrink-0 text-brand-teal"
+                                style="transform: rotate(180deg)"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="1.5"
+                                    d="m18 15-6-6-6 6"
+                                />
+                            </svg>
+                        </button>
+                    </h2>
+                    <div
+                        id="part1-body"
+                        class="p-3 md:p-6 bg-white"
+                        aria-labelledby="part1-heading"
+                    >
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-hairline">
+                                <thead class="bg-surface-alt">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left text-xs font-bold text-muted uppercase tracking-wider font-heading">Program</th>
+                                        <th class="px-4 py-3 text-left text-xs font-bold text-muted uppercase tracking-wider font-heading">Funded Per Service</th>
+                                        <th class="px-4 py-3 text-center text-xs font-bold text-muted uppercase tracking-wider font-heading">Patient Fee (Current / Potential)</th>
+                                        <th class="px-4 py-3 text-center text-xs font-bold text-muted uppercase tracking-wider font-heading">Current Volume</th>
+                                        <th class="px-4 py-3 text-center text-xs font-bold text-muted uppercase tracking-wider font-heading">Potential Volume</th>
+                                        <th class="px-4 py-3 text-right text-xs font-bold text-muted uppercase tracking-wider font-heading">Est. Current (Yearly)</th>
+                                        <th class="px-4 py-3 text-right text-xs font-bold text-muted uppercase tracking-wider font-heading">Est. Additional (Yearly)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-hairline" id="part1-rows"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part 2: Vaccinations -->
+                <div class="bg-white border border-light rounded-md overflow-hidden">
+                    <h2 id="part2-heading">
+                        <button
+                            type="button"
+                            class="flex items-center justify-between w-full p-6 text-lg font-semibold text-brand-navy bg-white hover-bg-surface-alt border-b border-light gap-3 font-heading transition-all"
+                            data-accordion-target="#part2-body"
+                            aria-expanded="false"
+                            aria-controls="part2-body"
+                        >
+                            Part 2: Vaccinations
+                            <svg data-accordion-icon class="w-5 h-5 shrink-0 text-brand-teal" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m18 15-6-6-6 6" />
+                            </svg>
+                        </button>
+                    </h2>
+                    <div id="part2-body" class="hidden p-3 md:p-6 bg-white" aria-labelledby="part2-heading">
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-hairline">
+                                <thead class="bg-surface-alt">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left text-xs font-bold text-muted uppercase tracking-wider font-heading">Program</th>
+                                        <th class="px-4 py-3 text-left text-xs font-bold text-muted uppercase tracking-wider font-heading">Funded Per Service</th>
+                                        <th class="px-4 py-3 text-center text-xs font-bold text-muted uppercase tracking-wider font-heading">Patient Fee (Current / Potential)</th>
+                                        <th class="px-4 py-3 text-center text-xs font-bold text-muted uppercase tracking-wider font-heading">Current Volume</th>
+                                        <th class="px-4 py-3 text-center text-xs font-bold text-muted uppercase tracking-wider font-heading">Potential Volume</th>
+                                        <th class="px-4 py-3 text-right text-xs font-bold text-muted uppercase tracking-wider font-heading">Est. Current (Yearly)</th>
+                                        <th class="px-4 py-3 text-right text-xs font-bold text-muted uppercase tracking-wider font-heading">Est. Additional (Yearly)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-hairline" id="part2-rows"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part 3: Pharmacy Programs & Services -->
+                <div class="bg-white border border-light rounded-md overflow-hidden">
+                    <h2 id="part3-heading">
+                        <button
+                            type="button"
+                            class="flex items-center justify-between w-full p-6 text-lg font-semibold text-brand-navy bg-white hover-bg-surface-alt border-b border-light gap-3 font-heading transition-all"
+                            data-accordion-target="#part3-body"
+                            aria-expanded="false"
+                            aria-controls="part3-body"
+                        >
+                            Part 3: Pharmacy Programs & Services
+                            <svg data-accordion-icon class="w-5 h-5 shrink-0 text-brand-teal" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m18 15-6-6-6 6" />
+                            </svg>
+                        </button>
+                    </h2>
+                    <div id="part3-body" class="hidden p-3 md:p-6 bg-white" aria-labelledby="part3-heading">
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-hairline">
+                                <thead class="bg-surface-alt">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left text-xs font-bold text-muted uppercase tracking-wider font-heading">Service</th>
+                                        <th class="px-4 py-3 text-left text-xs font-bold text-muted uppercase tracking-wider font-heading">Funded / Other Value</th>
+                                        <th class="px-4 py-3 text-center text-xs font-bold text-muted uppercase tracking-wider font-heading">Patient Fee (Current / Potential)</th>
+                                        <th class="px-4 py-3 text-center text-xs font-bold text-muted uppercase tracking-wider font-heading">Current Volume</th>
+                                        <th class="px-4 py-3 text-center text-xs font-bold text-muted uppercase tracking-wider font-heading">Potential Volume</th>
+                                        <th class="px-4 py-3 text-right text-xs font-bold text-muted uppercase tracking-wider font-heading">Est. Current (Yearly)</th>
+                                        <th class="px-4 py-3 text-right text-xs font-bold text-muted uppercase tracking-wider font-heading">Est. Additional (Yearly)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-hairline" id="part3-rows"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part 4: Biologics Dispensary Opportunity -->
+                <div class="bg-white border border-light rounded-md overflow-hidden">
+                    <h2 id="part4-heading">
+                        <button
+                            type="button"
+                            class="flex items-center justify-between w-full p-6 text-lg font-semibold text-brand-navy bg-white hover-bg-surface-alt border-b border-light gap-3 font-heading transition-all"
+                            data-accordion-target="#part4-body"
+                            aria-expanded="false"
+                            aria-controls="part4-body"
+                        >
+                            Part 4: Biologics Dispensary Opportunity
+                            <svg data-accordion-icon class="w-5 h-5 shrink-0 text-brand-teal" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m18 15-6-6-6 6" />
+                            </svg>
+                        </button>
+                    </h2>
+                    <div id="part4-body" class="hidden p-3 md:p-6 bg-white" aria-labelledby="part4-heading">
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-hairline">
+                                <thead class="bg-surface-alt">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left text-xs font-bold text-muted uppercase tracking-wider font-heading">Molecule</th>
+                                        <th class="px-4 py-3 text-left text-xs font-bold text-muted uppercase tracking-wider font-heading">Additional Margin / Remuneration</th>
+                                        <th class="px-4 py-3 text-center text-xs font-bold text-muted uppercase tracking-wider font-heading">Current Volume (Biosimilar)</th>
+                                        <th class="px-4 py-3 text-center text-xs font-bold text-muted uppercase tracking-wider font-heading">Potential Volume (Biosimilar)</th>
+                                        <th class="px-4 py-3 text-right text-xs font-bold text-muted uppercase tracking-wider font-heading">Est. Current (Yearly)</th>
+                                        <th class="px-4 py-3 text-right text-xs font-bold text-muted uppercase tracking-wider font-heading">Est. Additional (Yearly)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-hairline" id="part4-rows"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Definitions Section -->
+            <section id="definitions" class="mt-8 p-6 bg-white rounded-md border border-light"></section>
+
+            <!-- AI Implementation Plan Section -->
+            <div class="mt-12 pt-8 border-t border-light">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="text-brand-navy">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-bold font-heading text-brand-navy">AI-Powered Implementation Plan</h2>
+                </div>
+
+                <div class="mb-8 p-6 bg-white rounded-lg border border-light">
+                    <h3 class="font-bold mb-4 text-brand-navy font-heading uppercase text-xs tracking-widest">Plan Preferences</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <label for="max-investment" class="block text-sm font-semibold text-label mb-2">Max Investment (AUD)</label>
+                            <input type="number" id="max-investment" value="15000" class="input w-full" placeholder="15000" />
+                        </div>
+                        <div>
+                            <label for="time-horizon" class="block text-sm font-semibold text-label mb-2">Time Horizon (Months)</label>
+                            <input type="number" id="time-horizon" value="12" class="input w-full" placeholder="12" />
+                        </div>
+                        <div>
+                            <label for="detail-level" class="block text-sm font-semibold text-label mb-2">Detail Level</label>
+                            <select id="detail-level" class="input w-full">
+                                <option value="detailed">Detailed</option>
+                                <option value="high-level">High Level</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <button id="preview-plan-btn" onclick="previewPlan()" class="btn btn--ghost gap-2">Review Plan Data</button>
+                    <button id="copy-payload-btn" onclick="copyPayloadForChatGPT()" class="btn btn--ghost gap-2">Copy Data for ChatGPT</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button id="generate-quick-plan-btn" onclick="generatePlan('quick')" class="btn btn--ghost gap-2">Quick Plan — Top 6 Opportunities</button>
+                    <button id="generate-full-plan-btn" onclick="generatePlan('detailed')" class="btn btn--primary gap-2">Full Plan — All Opportunities</button>
+                </div>
+
+                <div id="plan-preview" role="dialog" aria-modal="true" aria-labelledby="plan-preview-title" class="hidden fixed inset-0 bg-overlay flex items-center justify-center z-50">
+                    <div class="bg-white rounded-lg max-w-4xl w-full mx-4 max-h-[80vh] overflow-y-auto shadow-lg">
+                        <div class="p-8">
+                            <div class="flex justify-between items-center mb-6">
+                                <h2 id="plan-preview-title" class="text-2xl font-bold font-heading text-brand-navy">Plan Data Preview</h2>
+                                <button onclick="closePreview()" aria-label="Close" class="inline-flex items-center justify-center min-w-[44px] min-h-[36px] text-muted hover-text-secondary"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                            </div>
+                            <div class="mb-6">
+                                <h3 class="font-bold mb-3 text-label uppercase text-xs tracking-widest">Top Drivers Summary:</h3>
+                                <div id="drivers-preview" class="bg-surface-alt p-4 rounded-md text-sm font-mono max-h-60 overflow-y-auto border border-light text-secondary"></div>
+                            </div>
+                            <div class="mb-8">
+                                <h3 class="font-bold mb-3 text-label uppercase text-xs tracking-widest">User Preferences:</h3>
+                                <div id="preferences-preview" class="bg-surface-alt p-4 rounded-md text-sm border border-light text-secondary"></div>
+                            </div>
+                            <div class="flex justify-end gap-3">
+                                <button onclick="closePreview()" class="btn btn--ghost">Cancel</button>
+                                <button onclick="proceedWithGeneration()" class="btn btn--primary">Generate Plan</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="plan-loading" class="hidden text-center py-12 mt-6 bg-white rounded-lg border border-light" role="status" aria-live="polite">
+                    <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-brand-teal mb-4"></div>
+                    <p class="text-brand-teal font-bold text-lg">Building your action plan…</p>
+                    <p class="text-muted text-sm mt-2">This takes about 15–30 seconds. We're analysing your data and generating tailored recommendations.</p>
+                </div>
+            </div>
+
+        <!-- AI Plan Display Section -->
+        <section id="ai-plan-section" class="mt-12">
+            <div id="plan-result" class="hidden" role="region" aria-live="polite" aria-label="AI-generated pharmacy action plan"></div>
+            <div class="flex gap-4 mt-8 flex-wrap">
+                <button id="download-plan-btn" class="hidden btn btn--ghost gap-2" onclick="downloadPlan()">Download Plan as HTML</button>
+            </div>
+
+            <div class="mt-16">
+                <h2 class="text-3xl font-bold mb-8 font-heading text-brand-navy text-center tracking-tight">Frequently Asked Questions</h2>
+                <div id="faq-accordion" data-accordion="collapse" data-active-classes="bg-white text-brand-navy" data-inactive-classes="text-secondary" class="w-full max-w-4xl mx-auto space-y-4">
+                    <div class="bg-white border border-light rounded-md overflow-hidden transition-all hover-border-teal">
+                        <h2 id="faq-heading-1">
+                            <button type="button" class="flex items-center justify-between w-full p-6 font-semibold text-secondary bg-white hover-bg-surface-alt gap-3 text-left transition-all font-heading" data-accordion-target="#faq-body-1" aria-expanded="false" aria-controls="faq-body-1">
+                                How do I use the calculator?
+                                <svg data-accordion-icon class="w-5 h-5 shrink-0 text-brand-teal" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m18 15-6-6-6 6" />
+                                </svg>
+                            </button>
+                        </h2>
+                        <div id="faq-body-1" class="hidden p-6 border-t border-light text-secondary leading-relaxed bg-surface-alt" aria-labelledby="faq-heading-1">
+                            <p>Enter your pharmacy's current service volumes in the <span class="font-semibold text-brand-navy">"Current Volume"</span> fields. Set your growth targets in the <span class="font-semibold text-brand-navy">"Potential Volume"</span> fields. Adjust patient fees where applicable.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-light rounded-md overflow-hidden transition-all hover-border-teal">
+                        <h2 id="faq-heading-2">
+                            <button type="button" class="flex items-center justify-between w-full p-6 font-semibold text-secondary bg-white hover-bg-surface-alt gap-3 text-left transition-all font-heading" data-accordion-target="#faq-body-2" aria-expanded="false" aria-controls="faq-body-2">
+                                What kind of services are included?
+                                <svg data-accordion-icon class="w-5 h-5 shrink-0 text-brand-teal" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m18 15-6-6-6 6" />
+                                </svg>
+                            </button>
+                        </h2>
+                        <div id="faq-body-2" class="hidden p-6 border-t border-light text-secondary leading-relaxed bg-surface-alt" aria-labelledby="faq-heading-2">
+                            <p>The calculator covers four main categories: <span class="font-semibold text-brand-navy">Government-Funded Programs, Vaccinations, Pharmacy Program Services, and Biologics Dispensary Services.</span></p>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-light rounded-md overflow-hidden transition-all hover-border-teal">
+                        <h2 id="faq-heading-3">
+                            <button type="button" class="flex items-center justify-between w-full p-6 font-semibold text-secondary bg-white hover-bg-surface-alt gap-3 text-left transition-all font-heading" data-accordion-target="#faq-body-3" aria-expanded="false" aria-controls="faq-body-3">
+                                Is it suitable for pharmacies outside Australia?
+                                <svg data-accordion-icon class="w-5 h-5 shrink-0 text-brand-teal" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m18 15-6-6-6 6" />
+                                </svg>
+                            </button>
+                        </h2>
+                        <div id="faq-body-3" class="hidden p-6 border-t border-light text-secondary leading-relaxed bg-surface-alt" aria-labelledby="faq-heading-3">
+                            <p>The calculator uses Australian program rates from the <span class="font-semibold text-brand-navy">Eighth Community Pharmacy Agreement (8CPA)</span>. Results may not be accurate for other countries.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section id="disclaimer" class="disclaimer mt-12 text-muted text-sm italic"></section>
+        </section>
+        </main>
+
+        <!-- JavaScript Modules -->
+        <script type="module" src="js/main.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+    </body>
+</html>
