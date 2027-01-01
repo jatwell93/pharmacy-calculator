@@ -4,9 +4,10 @@
 import { SERVICES, PARTS, serviceById } from "./services.js";
 import { RATES, SOURCES, CHECKED, rateOn } from "./rates.js";
 import { evaluateAll, formatCurrency, today } from "./calculations.js";
-import { forecast, rankOpportunities, compareBenchmarks, targets } from "./planning.js";
+import { forecast, rankOpportunities, compareBenchmarks, targets, totalsAnnouncement } from "./planning.js";
 import { BENCHMARK_LABEL } from "./benchmarks.js";
 import { setValue, setSetting, saveState, clearState } from "./state.js";
+import { clampNotice, readPreference } from "./validation.js";
 
 /** Simple HTML escaping for text placed in markup and attributes. */
 function escapeHTML(value) {
@@ -170,11 +171,11 @@ function renderForecast(state) {
   const peak = Math.max(...months.map((m) => m.value), 1);
   body.innerHTML = months
     .map(
-      (m) => `<tr>
-        <td data-label="Month">${m.label}</td>
-        <td data-label="Estimated value" class="tabular-nums">${formatCurrency(m.value)}</td>
-        <td><progress class="bar" max="${peak}" value="${m.value}" aria-hidden="true"></progress></td>
-      </tr>${m.marker ? `<tr><td colspan="3" class="marker-cell">${escapeHTML(m.marker)}</td></tr>` : ""}`,
+      (m) => `<tr role="row">
+        <td role="cell" data-label="Month">${m.label}</td>
+        <td role="cell" data-label="Estimated value" class="tabular-nums">${formatCurrency(m.value)}</td>
+        <td role="cell"><progress class="bar" max="${peak}" value="${m.value}" aria-hidden="true"></progress></td>
+      </tr>${m.marker ? `<tr role="row"><td role="cell" colspan="3" class="marker-cell">${escapeHTML(m.marker)}</td></tr>` : ""}`,
     )
     .join("");
   setText("forecast-total", formatCurrency(total));
@@ -186,11 +187,11 @@ function renderBenchmarks(result) {
   setText("benchmark-label", `${BENCHMARK_LABEL}. Program funding only, without patient fees.`);
   body.innerHTML = compareBenchmarks(result)
     .map(
-      (b) => `<tr>
-        <td data-label="Program">${b.name}</td>
-        <td data-label="Your store a month" class="tabular-nums font-bold">${formatCurrency(b.store)}</td>
-        <td data-label="November 2026" class="tabular-nums">${formatCurrency(b.month)} (${b.services} services)</td>
-        <td data-label="12-month average" class="tabular-nums">${formatCurrency(b.year)}</td>
+      (b) => `<tr role="row">
+        <td role="cell" data-label="Program">${b.name}</td>
+        <td role="cell" data-label="Your store a month" class="tabular-nums font-bold">${formatCurrency(b.store)}</td>
+        <td role="cell" data-label="November 2026" class="tabular-nums">${formatCurrency(b.month)} (${b.services} services)</td>
+        <td role="cell" data-label="12-month average" class="tabular-nums">${formatCurrency(b.year)}</td>
       </tr>`,
     )
     .join("");
@@ -208,19 +209,92 @@ export function renderResults(state) {
   renderBenchmarks(result);
 }
 
+/** Announce the totals once typing pauses, and only if they changed. */
+function totalsAnnouncer(state) {
+  let spoken = totalsAnnouncement(evaluateAll(state));
+  let timer;
+  return () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const next = totalsAnnouncement(evaluateAll(state));
+      if (next === spoken) return;
+      spoken = next;
+      setText("totals-status", next);
+    }, 1000);
+  };
+}
+
+/** The number in use for a field, and what to say if it is not the one typed. */
+function numberInUse(state, input, commit) {
+  const { service, key, setting, preference } = input.dataset;
+  const { value: raw, validity } = input;
+  const { badInput } = validity;
+  if (preference !== undefined) {
+    // Reported while typing, even when empty: a note that first appeared on blur
+    // would move the prompt buttons out from under the click.
+    return readPreference(raw, Number(input.defaultValue), { whole: preference === "whole", badInput });
+  }
+  const value = service ? state.services[service][key] : state[setting];
+  // An empty field may just be mid-edit, so it is only reported on commit.
+  const message = raw === "" && !commit ? null : clampNotice(raw, value, { badInput });
+  return { value, message };
+}
+
+/**
+ * Say so when the number in use differs from the one in the field. While the
+ * user types only the note appears; on commit the field is corrected too.
+ */
+function showClamp(state, input, commit) {
+  const { service, setting, preference } = input.dataset;
+  if (input.type !== "number" || !(service || setting || preference !== undefined)) return;
+  const { value, message } = numberInUse(state, input, commit);
+  const noteId = `${input.id}-note`;
+  let note = byId(noteId);
+
+  if (!message) {
+    // A corrected field keeps its note until the user edits it again.
+    if (commit) return;
+    note?.remove();
+    input.removeAttribute("aria-describedby");
+    setText("field-status", "");
+    return;
+  }
+
+  if (commit) input.value = value;
+  if (!note) {
+    note = document.createElement("p");
+    note.id = noteId;
+    note.className = "field-note";
+    input.after(note);
+    input.setAttribute("aria-describedby", noteId);
+  }
+  if (note.textContent === message) return;
+  note.textContent = message;
+  const serviceName = service ? `${serviceById[service].name}, ` : "";
+  setText("field-status", `${serviceName}${input.labels[0]?.textContent}: ${message}`);
+}
+
 /** Update state as the user types, remember it, and refresh the results. */
 export function setupEventListeners(state, storage) {
+  const announceTotals = totalsAnnouncer(state);
   const onEdit = ({ target }) => {
     const { service, key, setting } = target.dataset;
     const value = target.type === "checkbox" ? target.checked : target.value;
     if (service) setValue(state, service, key, value);
     else if (setting) setSetting(state, setting, value);
-    else return;
+    // Plan preferences are not saved; they only need their note.
+    else return showClamp(state, target, false);
     saveState(state, storage);
     renderResults(state);
+    showClamp(state, target, false);
+    announceTotals();
   };
   // "input" covers number, select and checkbox edits; "change" would repeat the work.
   document.addEventListener("input", onEdit);
+  // Enter fires "change"; "focusout" also catches unreadable input, which does not.
+  const onCommit = ({ target }) => showClamp(state, target, true);
+  document.addEventListener("change", onCommit);
+  document.addEventListener("focusout", onCommit);
 
   byId("clear-data")?.addEventListener("click", () => {
     if (!window.confirm("Clear the entries saved in this browser?")) return;
@@ -237,7 +311,7 @@ export function setupEventListeners(state, storage) {
 }
 
 /** Get debug info for support */
-export function getDebugInfo(state) {
+function getDebugInfo(state) {
   return {
     version: "2.0",
     timestamp: new Date().toISOString(),
@@ -277,12 +351,12 @@ export function displayProvenance() {
         if (Array.isArray(period.amount)) amount = "By prescription volume and category";
         else if (period.amount === null) amount = "Not published";
         else amount = formatCurrency(period.amount);
-        return `<tr>
-          <td data-label="Rate">${escapeHTML(rate.label)}</td>
-          <td data-label="Amount" class="tabular-nums">${amount}</td>
-          <td data-label="Applies">${applies(period)}</td>
-          <td data-label="Status">${STATUS[period.status]}</td>
-          <td data-label="Source">${sourceLink(rate.source)}</td>
+        return `<tr role="row">
+          <td role="cell" data-label="Rate">${escapeHTML(rate.label)}</td>
+          <td role="cell" data-label="Amount" class="tabular-nums">${amount}</td>
+          <td role="cell" data-label="Applies">${applies(period)}</td>
+          <td role="cell" data-label="Status">${STATUS[period.status]}</td>
+          <td role="cell" data-label="Source">${sourceLink(rate.source)}</td>
         </tr>`;
       }),
     )
@@ -292,9 +366,9 @@ export function displayProvenance() {
     <details>
       <summary class="text-xl font-bold font-heading text-brand-navy">Rates and sources</summary>
       <p class="service-meta">Checked ${longDate(CHECKED)}. Amounts are ex GST where the source says so.</p>
-      <table class="data-table">
-        <thead><tr><th>Rate</th><th>Amount</th><th>Applies</th><th>Status</th><th>Source</th></tr></thead>
-        <tbody>${rows}</tbody>
+      <table class="data-table" role="table">
+        <thead role="rowgroup"><tr role="row">${["Rate", "Amount", "Applies", "Status", "Source"].map((h) => `<th role="columnheader">${h}</th>`).join("")}</tr></thead>
+        <tbody role="rowgroup">${rows}</tbody>
       </table>
       <button type="button" id="copy-debug" class="btn btn--ghost">Copy Debug Information</button>
     </details>`;

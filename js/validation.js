@@ -47,155 +47,54 @@ export function validateNumericInput(value, options = {}) {
 }
 
 /**
- * Validate a percentage value (0-100)
- * @param {any} value - Raw input value
- * @returns {number} Validated percentage
+ * What to tell the user when the stored number is not what their field holds.
+ * @param {string} raw - The field's value as typed
+ * @param {number} stored - The number the calculator is using
+ * @returns {string|null} A message, or null when the two agree
  */
-export function validatePercentage(value) {
-  return validateNumericInput(value, {
-    min: 0,
-    max: 100,
-    allowZero: true,
-    allowNegative: false,
-  });
+export function clampNotice(raw, stored, { badInput = false } = {}) {
+  const typed = raw === "" ? 0 : Number(raw);
+  if (!badInput && typed === stored) return null;
+
+  const used = stored.toLocaleString("en-AU");
+  if (badInput) return `Not a number, so ${used} is used.`;
+  if (raw === "") return `Left empty, so ${used} is used.`;
+  const limit = typed < stored ? "Lowest" : "Highest";
+  return `${limit} allowed is ${used}, so ${used} is used.`;
 }
 
 /**
- * Validate a volume/patient count input
- * @param {any} value - Raw input value
- * @returns {number} Validated volume
+ * A plan preference as used in the prompt. It must be positive (at least 1 when
+ * only whole numbers count), otherwise the field's default stands in.
+ * @returns {{ value: number, message: string|null }}
  */
-export function validateVolume(value) {
-  return validateNumericInput(value, {
-    min: 0,
-    max: 100000,
-    allowZero: true,
-    allowNegative: false,
-  });
+export function readPreference(raw, fallback, { whole = false, badInput = false } = {}) {
+  const typed = Number(raw);
+  const number = whole ? Math.floor(typed) : typed;
+  const value = !badInput && number > 0 && isFinite(number) ? number : fallback;
+  const used = value.toLocaleString("en-AU");
+
+  let reason = null;
+  if (badInput) reason = "Not a number";
+  else if (raw === "") reason = "Left empty";
+  else if (value !== number) reason = whole ? "Must be at least 1" : "Must be more than 0";
+  else if (value !== typed) reason = "Whole numbers only";
+  return { value, message: reason && `${reason}, so ${used} is used.` };
 }
 
 /**
- * Validate a currency amount
- * @param {any} value - Raw input value
- * @returns {number} Validated currency amount
- */
-export function validateCurrencyAmount(value) {
-  return validateNumericInput(value, {
-    min: 0,
-    max: 1000000,
-    allowZero: true,
-    allowNegative: false,
-  });
-}
-
-/**
- * Sanitize a string to prevent XSS
- * @param {string} str - Raw string input
- * @returns {string} Sanitized string
- */
-export function sanitizeString(str) {
-  if (typeof str !== "string") {
-    return String(str);
-  }
-  return str
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#x27;")
-    .replace(/\//g, "&#x2F;");
-}
-
-/**
- * Validate an investment preference value
- * @param {any} value - Raw input value
- * @returns {number} Validated investment amount
- */
-export function validateInvestment(value) {
-  return validateNumericInput(value, {
-    min: 0,
-    max: 10000000,
-    allowZero: true,
-    allowNegative: false,
-  });
-}
-
-/**
- * Validate a time horizon value (in months)
- * @param {any} value - Raw input value
- * @returns {number} Validated time horizon
- */
-export function validateTimeHorizon(value) {
-  return validateNumericInput(value, {
-    min: 1,
-    max: 60,
-    allowZero: false,
-    allowNegative: false,
-  });
-}
-
-/**
- * Check if an input element has valid value
- * @param {HTMLInputElement} input - Input element to validate
- * @returns {boolean} True if valid
- */
-export function isInputValid(input) {
-  if (!input || !input.value) return true; // Empty is valid (will default to 0)
-
-  const value = parseFloat(input.value);
-  return !isNaN(value) && isFinite(value);
-}
-
-/**
- * Add validation event listeners to all calc-input elements
- * Prevents invalid values from being entered
+ * Scientific notation can describe huge numbers (1e7): cap the field as soon as
+ * one is typed. Applies to all calc-input elements.
  */
 export function setupInputValidation() {
-  // Use event delegation for better performance
   document.addEventListener("input", (e) => {
     if (!e.target.classList.contains("calc-input")) return;
 
     const input = e.target;
-    const value = input.value;
+    if (!/e/i.test(input.value)) return;
 
-    // Allow empty string (user is still typing)
-    if (value === "" || value === "-") return;
-
-    // Check for obviously invalid patterns
-    if (value.includes("e") || value.includes("E")) {
-      // Scientific notation could lead to huge numbers
-      const num = parseFloat(value);
-      if (isFinite(num) && Math.abs(num) <= 1000000) return;
-      input.value = Math.min(Math.max(0, num), 1000000);
-      return;
-    }
-
-    // Check for multiple decimal points
-    if ((value.match(/\./g) || []).length > 1) {
-      input.value = value.slice(0, -1);
-      return;
-    }
+    const num = parseFloat(input.value);
+    if (isFinite(num) && Math.abs(num) <= 1000000) return;
+    input.value = Math.min(Math.max(0, num), 1000000);
   });
-
-  // Validate on blur
-  document.addEventListener("blur", (e) => {
-    // blur bubbles in capture phase from non-element targets (document, window),
-    // which have no classList — bail before touching it.
-    if (!(e.target instanceof Element)) return;
-    if (!e.target.classList.contains("calc-input")) return;
-
-    const input = e.target;
-    const value = input.value;
-
-    // Don't validate empty values (they default to 0)
-    if (value === "" || value === "-") return;
-
-    const num = parseFloat(value);
-
-    // Reset NaN values to 0
-    if (isNaN(num) || !isFinite(num)) {
-      input.value = 0;
-      input.classList.add("border-critical");
-      setTimeout(() => input.classList.remove("border-critical"), 2000);
-    }
-  }, true); // Use capture phase
 }

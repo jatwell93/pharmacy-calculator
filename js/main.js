@@ -1,5 +1,5 @@
 // Main Application Entry Point
-// This file initializes the application and sets up global functions
+// This file initializes the application and wires up the buttons
 
 import { state, loadState } from "./state.js";
 import {
@@ -25,19 +25,44 @@ function browserStorage() {
 /**
  * Initialize accordion functionality for parts
  */
+function setExpanded(button, expanded) {
+  const target = document.querySelector(button.getAttribute("data-accordion-target"));
+  if (!target) return;
+
+  target.classList.toggle("hidden", !expanded);
+  button.setAttribute("aria-expanded", String(expanded));
+
+  const icon = button.querySelector("[data-accordion-icon]");
+  if (icon) icon.style.transform = expanded ? "rotate(180deg)" : "rotate(0deg)";
+}
+
+/** In a data-accordion="collapse" group (the FAQ) only one item is open at a time. */
 function initializePartsAccordion() {
   document.querySelectorAll("[data-accordion-target]").forEach((button) => {
     button.addEventListener("click", (e) => {
       e.preventDefault();
-      const target = document.querySelector(button.getAttribute("data-accordion-target"));
-      if (!target) return;
+      const expand = button.getAttribute("aria-expanded") !== "true";
+      const group = button.closest('[data-accordion="collapse"]');
+      if (expand && group) {
+        group.querySelectorAll('[aria-expanded="true"]').forEach((open) => setExpanded(open, false));
+      }
+      setExpanded(button, expand);
+    });
+  });
+}
 
-      const isExpanded = button.getAttribute("aria-expanded") === "true";
-      target.classList.toggle("hidden", isExpanded);
-      button.setAttribute("aria-expanded", String(!isExpanded));
-
-      const icon = button.querySelector("[data-accordion-icon]");
-      if (icon) icon.style.transform = isExpanded ? "rotate(0deg)" : "rotate(180deg)";
+/** Print the closed disclosures too, then put them back as they were. */
+function openDisclosuresForPrint() {
+  window.addEventListener("beforeprint", () => {
+    document.querySelectorAll("details:not([open])").forEach((details) => {
+      details.open = true;
+      details.dataset.printOpened = "";
+    });
+  });
+  window.addEventListener("afterprint", () => {
+    document.querySelectorAll("details[data-print-opened]").forEach((details) => {
+      details.open = false;
+      delete details.dataset.printOpened;
     });
   });
 }
@@ -57,14 +82,15 @@ function initializeApp() {
   setupEventListeners(state, storage);
   setupInputValidation();
   initializePartsAccordion();
+  openDisclosuresForPrint();
 
   document.getElementById("copy-debug")?.addEventListener("click", () => copyDebugInfo(state));
+
+  const actions = { preview: previewPlan, copy: copyPrompt, close: closePreview };
+  document.querySelectorAll("[data-action]").forEach((button) => {
+    button.addEventListener("click", () => actions[button.dataset.action]());
+  });
 }
 
 // Initialize when DOM is ready
 document.addEventListener("DOMContentLoaded", initializeApp);
-
-// Expose functions to global scope for inline event handlers
-window.previewPlan = previewPlan;
-window.closePreview = closePreview;
-window.copyPrompt = copyPrompt;

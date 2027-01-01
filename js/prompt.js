@@ -4,20 +4,25 @@
 
 import { generatePayload } from "./calculations.js";
 import { state } from "./state.js";
+import { readPreference } from "./validation.js";
 import { QSPP_FROM } from "./services.js";
 
 const NO_OPPORTUNITIES =
   "No growth opportunities found. Please set some target volumes above your current ones first.";
 
-// Fallbacks match the default values of the inputs in index.html.
+// An unusable number falls back to the field's default; ui.js tells the user.
+function preference(id) {
+  const input = document.getElementById(id);
+  return readPreference(input.value, Number(input.defaultValue), {
+    whole: input.dataset.preference === "whole",
+    badInput: input.validity.badInput,
+  }).value;
+}
+
 function readPreferences() {
-  const investment = parseFloat(
-    document.getElementById("max-investment")?.value,
-  );
-  const months = parseInt(document.getElementById("time-horizon")?.value, 10);
   return {
-    maxInvestment: investment > 0 ? investment : 15000,
-    timeHorizonMonths: months > 0 ? months : 12,
+    maxInvestment: preference("max-investment"),
+    timeHorizonMonths: preference("time-horizon"),
     preferredDepth:
       document.getElementById("detail-level")?.value || "detailed",
   };
@@ -55,10 +60,14 @@ function copyWithTextArea(text) {
   textArea.setAttribute("readonly", "");
   textArea.style.position = "fixed";
   textArea.style.left = "-9999px";
-  document.body.appendChild(textArea);
+  // Outside an open modal dialog the page is inert and nothing can be selected.
+  const host = document.querySelector("dialog[open]") ?? document.body;
+  const focused = document.activeElement;
+  host.appendChild(textArea);
   textArea.select();
   const copied = document.execCommand("copy");
-  document.body.removeChild(textArea);
+  host.removeChild(textArea);
+  focused?.focus();
   return copied;
 }
 
@@ -97,9 +106,16 @@ export function previewPlan() {
   if (!preview || !modal) return;
 
   preview.textContent = buildPrompt(payload);
-  modal.classList.remove("hidden");
+  // Not every browser focuses a clicked button, so name the opener.
+  modal.addEventListener(
+    "close",
+    () => document.getElementById("preview-plan-btn")?.focus(),
+    { once: true },
+  );
+  modal.showModal();
+  preview.scrollTop = 0;
 }
 
 export function closePreview() {
-  document.getElementById("plan-preview")?.classList.add("hidden");
+  document.getElementById("plan-preview")?.close();
 }
