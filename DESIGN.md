@@ -147,8 +147,8 @@ One public page with no sidebar or top bar: a centred column up to 1280px. Order
 
 - **Value summary:** current, additional and total yearly value. Current and additional are neutral cards (no amber); the total is the headline figure.
 - **Service accordion:** Government-Funded Programs; Vaccinations; Pharmacy Programs & Services; Biologics Dispensary Opportunity. Chevron shows open state; headers carry `aria-expanded` and `aria-controls`.
-- **Service rows:** one hairline-separated row per service with name, yearly current and extra value, dated rate with source link, labelled inputs and notes. Inputs wrap into as many columns as fit.
-- **Data tables** (forecast, comparison, rates): up to 1199px each row stacks as a labelled block.
+- **Service rows:** one hairline-separated row per service with name, yearly current and extra value, dated rate with source link, labelled inputs and notes. Inputs wrap into as many columns as fit; below 480px they sit two a row, with dropdowns, checkboxes and the cost price on a full row.
+- **Data tables** (forecast, comparison, rates): on screen up to 1199px each row stacks as a labelled block, keeping table semantics; print keeps real tables.
 - **Plan builder:** plan preferences, data preview, copy prompt, quick and full plan generation, loading state.
 - **Plan result:** generated plan and download.
 - **FAQ accordion** and **disclaimer**.

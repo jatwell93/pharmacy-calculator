@@ -4,20 +4,25 @@
 
 import { generatePayload } from "./calculations.js";
 import { state } from "./state.js";
+import { readPreference } from "./validation.js";
 import { QSPP_FROM } from "./services.js";
 
 const NO_OPPORTUNITIES =
   "No growth opportunities found. Please set some target volumes above your current ones first.";
 
-// Fallbacks match the default values of the inputs in index.html.
+// An unusable number falls back to the field's default; ui.js tells the user.
+function preference(id) {
+  const input = document.getElementById(id);
+  return readPreference(input.value, Number(input.defaultValue), {
+    whole: input.dataset.preference === "whole",
+    badInput: input.validity.badInput,
+  }).value;
+}
+
 function readPreferences() {
-  const investment = parseFloat(
-    document.getElementById("max-investment")?.value,
-  );
-  const months = parseInt(document.getElementById("time-horizon")?.value, 10);
   return {
-    maxInvestment: investment > 0 ? investment : 15000,
-    timeHorizonMonths: months > 0 ? months : 12,
+    maxInvestment: preference("max-investment"),
+    timeHorizonMonths: preference("time-horizon"),
     preferredDepth:
       document.getElementById("detail-level")?.value || "detailed",
   };

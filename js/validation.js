@@ -64,6 +64,25 @@ export function clampNotice(raw, stored, { badInput = false } = {}) {
 }
 
 /**
+ * A plan preference as used in the prompt. It must be positive (at least 1 when
+ * only whole numbers count), otherwise the field's default stands in.
+ * @returns {{ value: number, message: string|null }}
+ */
+export function readPreference(raw, fallback, { whole = false, badInput = false } = {}) {
+  const typed = Number(raw);
+  const number = whole ? Math.floor(typed) : typed;
+  const value = !badInput && number > 0 && isFinite(number) ? number : fallback;
+  const used = value.toLocaleString("en-AU");
+
+  let reason = null;
+  if (badInput) reason = "Not a number";
+  else if (raw === "") reason = "Left empty";
+  else if (value !== number) reason = whole ? "Must be at least 1" : "Must be more than 0";
+  else if (value !== typed) reason = "Whole numbers only";
+  return { value, message: reason && `${reason}, so ${used} is used.` };
+}
+
+/**
  * Scientific notation can describe huge numbers (1e7): cap the field as soon as
  * one is typed. Applies to all calc-input elements.
  */

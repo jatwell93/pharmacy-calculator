@@ -7,7 +7,7 @@ import { evaluateAll, formatCurrency, today } from "./calculations.js";
 import { forecast, rankOpportunities, compareBenchmarks, targets, totalsAnnouncement } from "./planning.js";
 import { BENCHMARK_LABEL } from "./benchmarks.js";
 import { setValue, setSetting, saveState, clearState } from "./state.js";
-import { clampNotice } from "./validation.js";
+import { clampNotice, readPreference } from "./validation.js";
 
 /** Simple HTML escaping for text placed in markup and attributes. */
 function escapeHTML(value) {
@@ -224,21 +224,32 @@ function totalsAnnouncer(state) {
   };
 }
 
+/** The number in use for a field, and what to say if it is not the one typed. */
+function numberInUse(state, input, commit) {
+  const { service, key, setting, preference } = input.dataset;
+  const { value: raw, validity } = input;
+  const { badInput } = validity;
+  if (preference !== undefined) {
+    // Reported while typing, even when empty: a note that first appeared on blur
+    // would move the prompt buttons out from under the click.
+    return readPreference(raw, Number(input.defaultValue), { whole: preference === "whole", badInput });
+  }
+  const value = service ? state.services[service][key] : state[setting];
+  // An empty field may just be mid-edit, so it is only reported on commit.
+  const message = raw === "" && !commit ? null : clampNotice(raw, value, { badInput });
+  return { value, message };
+}
+
 /**
  * Say so when the number in use differs from the one in the field. While the
  * user types only the note appears; on commit the field is corrected too.
  */
 function showClamp(state, input, commit) {
-  const { service, key, setting } = input.dataset;
-  if (input.type !== "number" || !(service || setting)) return;
-  const stored = service ? state.services[service][key] : state[setting];
-  const { value: raw, validity } = input;
+  const { service, setting, preference } = input.dataset;
+  if (input.type !== "number" || !(service || setting || preference !== undefined)) return;
+  const { value, message } = numberInUse(state, input, commit);
   const noteId = `${input.id}-note`;
   let note = byId(noteId);
-
-  // An empty field may just be mid-edit, so it is only reported on commit.
-  const message =
-    raw === "" && !commit ? null : clampNotice(raw, stored, { badInput: validity.badInput });
 
   if (!message) {
     // A corrected field keeps its note until the user edits it again.
@@ -249,7 +260,7 @@ function showClamp(state, input, commit) {
     return;
   }
 
-  if (commit) input.value = stored;
+  if (commit) input.value = value;
   if (!note) {
     note = document.createElement("p");
     note.id = noteId;
@@ -271,7 +282,8 @@ export function setupEventListeners(state, storage) {
     const value = target.type === "checkbox" ? target.checked : target.value;
     if (service) setValue(state, service, key, value);
     else if (setting) setSetting(state, setting, value);
-    else return;
+    // Plan preferences are not saved; they only need their note.
+    else return showClamp(state, target, false);
     saveState(state, storage);
     renderResults(state);
     showClamp(state, target, false);

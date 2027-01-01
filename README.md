@@ -93,7 +93,7 @@ A new file that the site needs must be added to `SITE_FILES` in `build.js`, unle
 
 ## Styling
 
-All styles are in `css/styles.css`:
+Custom styles are in `css/styles.css` (brand tokens and shared components come from `brand-identity/design-tokens.css`):
 - Base styles and typography
 - Input field styling
 - Table layouts
