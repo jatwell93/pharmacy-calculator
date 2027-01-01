@@ -15,7 +15,7 @@ function renderDisclaimer() {
       <div class="flex items-start gap-3 mb-4">
         <span class="text-ink-meta">${icon("triangle-alert")}</span>
         <p>
-          <strong class="text-brand-navy font-bold">Professional Assurance Disclaimer:</strong> This calculator provides mathematical estimates only and does not constitute financial, professional, or regulatory advice. All projections are based on assumed revenue rates from 8CPA guidelines and may not reflect your specific pharmacy performance.
+          <strong class="text-brand-navy font-bold">Professional Assurance Disclaimer:</strong> This calculator provides mathematical estimates only and does not constitute financial, professional, or regulatory advice. Projections use the rates listed under Rates and sources and the volumes you enter, and may not reflect your specific pharmacy performance.
         </p>
       </div>
       <p class="mb-4">
@@ -23,7 +23,7 @@ function renderDisclaimer() {
       </p>
       <div class="pt-4 border-t border-hairline">
         <p class="font-medium text-ink-muted italic">
-          <span class="text-brand-navy not-italic font-bold">Data Privacy:</span> No pharmacy data is stored or retained. Your inputs are processed in-memory to generate analysis and are never saved to a database.
+          <span class="text-brand-navy not-italic font-bold">Data Privacy:</span> Your entries are saved in this browser only (when the browser allows saving), so you can come back to them. They are not sent to us. Use "Clear saved entries" to remove them, and do not enter patient details.
         </p>
       </div>
     </div>

@@ -1,77 +1,80 @@
-// State Management for Pharmacy Calculator
-// This module provides a central source of truth for all service data
+// The store's entries: one flat object of input values per service.
 
-import { servicesData } from "./serviceData.js";
+import { SERVICES, serviceById } from "./services.js";
+import { validateNumericInput } from "./validation.js";
 
-/**
- * The central state object containing all user inputs and application data.
- * Initialized with default values from servicesData.
- */
-export const state = {
-  services: {},
-  preferences: {
-    maxInvestment: 15000,
-    timeHorizon: 12,
-    detailLevel: "detailed",
-  },
-  lastUpdate: null,
-};
+const STORAGE_KEY = "pharmiq:store:v1";
 
-/**
- * Initialize the state from the default servicesData
- */
-export function initializeState() {
-  Object.keys(servicesData).forEach((partKey) => {
-    servicesData[partKey].forEach((service) => {
-      if (service.isCombined) {
-        state.services[service.id] = {
-          fields: {},
-        };
-        service.fields.forEach((field) => {
-          state.services[service.id].fields[field.id] = {
-            currentVol: field.currentVol,
-            potentialVol: field.potentialVol,
-          };
-        });
-      } else if (service.id === "staged-supply") {
-        state.services[service.id] = {
-          patientPickups: Array(15).fill(0),
-        };
-      } else if (service.id === "hmr") {
-        state.services[service.id] = {
-          currentVol: service.currentVol,
-          potentialVol: service.potentialVol,
-          thirdPartyPercent: 0,
-        };
-      } else if (service.id === "adalimumab" || service.id === "etanercept") {
-        state.services[service.id] = {
-          originator: 0,
-          biosimilar: 0,
-          program: 0,
-        };
-      } else if (service.id === "rmmr") {
-        state.services[service.id] = {
-            eligible: "No",
-            beds: 0,
-            currentVol: service.currentVol,
-            potentialVol: service.potentialVol,
-        };
-      } else if (service.id === "qum") {
-          state.services[service.id] = {
-              eligible: "No",
-              beds: 0,
-          };
-      } else {
-        state.services[service.id] = {
-          currentVol: service.currentVol,
-          potentialVol: service.potentialVol,
-          patientFeeCurrent: service.patientFeeCurrent,
-          patientFeePotential: service.patientFeePotential,
-        };
-      }
-    });
-  });
-  
-  state.lastUpdate = Date.now();
-  console.log("✓ Application state initialized");
+const defaults = (service) =>
+  Object.fromEntries(service.inputs.map((input) => [input.key, input.def]));
+
+export function createState() {
+  return {
+    services: Object.fromEntries(SERVICES.map((s) => [s.id, defaults(s)])),
+    goal: 0,
+    rampMonths: 6,
+  };
 }
+
+/** Store one input value, ignoring unknown inputs and clamping numbers. */
+export function setValue(state, serviceId, key, value) {
+  if (!Object.hasOwn(serviceById, serviceId)) return;
+  const input = serviceById[serviceId].inputs.find((i) => i.key === key);
+  if (!input) return;
+
+  let next;
+  if (input.type === "checkbox") {
+    next = value === true;
+  } else if (input.type === "select") {
+    if (!input.options.some(([option]) => option === value)) return;
+    next = value;
+  } else {
+    next = validateNumericInput(value, { max: input.max });
+  }
+  state.services[serviceId][key] = next;
+}
+
+export function setSetting(state, key, value) {
+  if (key === "goal") state.goal = validateNumericInput(value, { max: 100000000 });
+  if (key === "rampMonths") state.rampMonths = validateNumericInput(value, { min: 1, max: 12 }) || 1;
+}
+
+/** Saving is best effort: storage can be full or blocked by the browser. */
+export function saveState(state, storage) {
+  try {
+    storage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // The calculator still works, the entries just are not remembered.
+  }
+}
+
+/** Defaults overlaid with any saved entries that are still valid. */
+export function loadState(storage) {
+  const state = createState();
+  let saved;
+  try {
+    saved = JSON.parse(storage.getItem(STORAGE_KEY));
+  } catch {
+    return state;
+  }
+  if (!saved || typeof saved !== "object") return state;
+
+  for (const [serviceId, values] of Object.entries(saved.services ?? {})) {
+    for (const [key, value] of Object.entries(values ?? {})) {
+      setValue(state, serviceId, key, value);
+    }
+  }
+  if (saved.goal !== undefined) setSetting(state, "goal", saved.goal);
+  if (saved.rampMonths !== undefined) setSetting(state, "rampMonths", saved.rampMonths);
+  return state;
+}
+
+export function clearState(storage) {
+  try {
+    storage.removeItem(STORAGE_KEY);
+  } catch {
+    // Nothing was stored if storage is blocked.
+  }
+}
+
+export const state = createState();

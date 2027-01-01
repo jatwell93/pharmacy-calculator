@@ -1,9 +1,9 @@
 // Calculation Functions
-// This file contains all calculation logic for the pharmacy calculator
+// Pure functions: no DOM access, so they can be tested directly.
 
-import { servicesData } from "./serviceData.js";
-import { state } from "./state.js";
-import { validateNumericInput } from "./validation.js";
+import { SERVICES, serviceById } from "./services.js";
+import { rateOn } from "./rates.js";
+import { state as storeState } from "./state.js";
 
 const audFormatter = new Intl.NumberFormat("en-AU", {
   style: "currency",
@@ -16,246 +16,79 @@ const audFormatter = new Intl.NumberFormat("en-AU", {
  * @returns {string} Formatted currency string
  */
 export const formatCurrency = (value) => {
-  // Handle edge cases
-  if (value === null || value === undefined) {
-    return "$0.00";
-  }
-  
-  // Handle NaN and Infinity
   if (typeof value !== "number" || !isFinite(value)) {
     return "$0.00";
   }
-  
+
   // Handle extremely large numbers (prevent overflow display)
   if (Math.abs(value) > 999999999) {
     return "$999,999,999.99+";
   }
-  
+
   return audFormatter.format(value);
 };
 
+/** Today in the user's own time zone, as "YYYY-MM-DD". */
+export const today = () => new Date().toLocaleDateString("en-CA");
+
 /**
- * Calculate all service values based on the central state object
+ * Value one service for the rates in force on `date`. Anything that relies on an
+ * unconfirmed rate or estimate is left out and listed in `excluded`.
  */
-export function calculateAll() {
-  let totalCurrent = 0;
-  let totalAdditional = 0;
-  let hasAnyInput = false;
-
-  Object.values(servicesData)
-    .flat()
-    .forEach((service) => {
-      let currentVal = 0;
-      let additionalVal = 0;
-      const serviceState = state.services[service.id];
-
-      if (!serviceState) return;
-
-      if (service.isCombined) {
-        // Handle combined services (e.g., MedsChecks)
-        const vols = {};
-        service.fields.forEach((field) => {
-          const fieldState = serviceState.fields[field.id];
-          vols[field.id] = {
-            c: fieldState.currentVol || 0,
-            p: fieldState.potentialVol || 0,
-            fr: field.fundedRate,
-          };
-          
-          // Check if there's any input
-          if (vols[field.id].c > 0 || vols[field.id].p > 0) {
-            hasAnyInput = true;
-          }
-        });
-        [currentVal, additionalVal] = service.calc(vols, service.timeFactor);
-      } else if (service.customLayout) {
-        // Handle custom layout services
-        if (service.id === "staged-supply") {
-          const pickups = serviceState.patientPickups || [];
-          if (pickups.some(p => p > 0)) hasAnyInput = true;
-          [currentVal, additionalVal] = service.calc(pickups);
-        } else if (service.id === "hmr") {
-          if (serviceState.currentVol > 0) hasAnyInput = true;
-          [currentVal, additionalVal] = service.calc(
-            serviceState.currentVol || 0,
-            serviceState.thirdPartyPercent || 0
-          );
-        } else if (service.id === "adalimumab" || service.id === "etanercept") {
-          // Pass specific values for biologics
-          if (serviceState.originator > 0 || serviceState.biosimilar > 0) hasAnyInput = true;
-          [currentVal, additionalVal] = service.calc(
-            serviceState.originator || 0,
-            serviceState.biosimilar || 0,
-            serviceState.program || 0
-          );
-        } else if (service.id === "rmmr") {
-            if (serviceState.currentVol > 0 || serviceState.potentialVol > 0) hasAnyInput = true;
-            [currentVal, additionalVal] = service.calc(
-                serviceState.currentVol || 0,
-                serviceState.potentialVol || 0,
-                0, 0, // pfc, pfp
-                service.fundedRate,
-                service.timeFactor
-            );
-        } else if (service.id === "qum") {
-            if (serviceState.beds > 0) hasAnyInput = true;
-            [currentVal, additionalVal] = service.calc(
-                serviceState.beds || 0,
-                serviceState.beds || 0, // Assume same beds for potential for now unless we add a potential beds field
-                0, 0,
-                service.fundedRate,
-                service.timeFactor
-            );
-        }
-      } else {
-        // Handle regular services
-        if (serviceState.currentVol > 0 || serviceState.potentialVol > 0) {
-          hasAnyInput = true;
-        }
-        [currentVal, additionalVal] = service.calc(
-          serviceState.currentVol || 0,
-          serviceState.potentialVol || 0,
-          serviceState.patientFeeCurrent || 0,
-          serviceState.patientFeePotential || 0,
-          service.fundedRate,
-          service.timeFactor
-        );
-      }
-
-      // Ensure additional value is not negative
-      additionalVal = Math.max(0, additionalVal);
-
-      // Update the UI with calculated values
-      const currentEl = document.getElementById(`current-val-${service.id}`);
-      const additionalEl = document.getElementById(`additional-val-${service.id}`);
-
-      if (currentEl) currentEl.textContent = formatCurrency(currentVal);
-      if (additionalEl) additionalEl.textContent = formatCurrency(additionalVal);
-
-      totalCurrent += currentVal;
-      totalAdditional += additionalVal;
-    });
-
-  // Update total values in the UI
-  const totalCurrentEl = document.getElementById("total-current-value");
-  const totalAdditionalEl = document.getElementById("total-additional-value");
-  const totalPotentialEl = document.getElementById("total-potential-value");
-
-  if (totalCurrentEl) totalCurrentEl.textContent = formatCurrency(totalCurrent);
-  if (totalAdditionalEl) totalAdditionalEl.textContent = formatCurrency(totalAdditional);
-  if (totalPotentialEl) totalPotentialEl.textContent = formatCurrency(totalCurrent + totalAdditional);
-
-  // Show/hide empty state message
-  updateEmptyState(hasAnyInput);
+export function evaluateService(id, values, date = today()) {
+  const excluded = new Set();
+  const rate = (rateId) => {
+    const period = rateOn(rateId, date);
+    if (!period) return 0;
+    if (period.status !== "confirmed") {
+      excluded.add(rateId);
+      return 0;
+    }
+    return period.amount;
+  };
+  const result = serviceById[id].calc(values, rate, (rateId) => excluded.add(rateId));
+  return {
+    ...result,
+    additional: Math.max(0, result.additional),
+    excluded: [...excluded],
+  };
 }
 
-/**
- * Show or hide empty state message
- * @param {boolean} hasInput - Whether any input has been filled
- */
-function updateEmptyState(hasInput) {
-  let emptyStateEl = document.getElementById("empty-state-message");
-  
-  if (!hasInput) {
-    if (!emptyStateEl) {
-      emptyStateEl = document.createElement("div");
-      emptyStateEl.id = "empty-state-message";
-      emptyStateEl.className = "p-6 bg-white border border-hairline rounded-md text-center mb-6";
-      emptyStateEl.innerHTML = `
-        <div class="text-brand-navy font-semibold text-lg mb-2">Enter your pharmacy data to see results</div>
-        <p class="text-ink-muted text-sm">Fill in patient fees and service volumes in the tables below. Your estimated yearly opportunity will appear here automatically.</p>
-      `;
-      
-      // Insert after the totals section
-      const totalsSection = document.getElementById("projected-opportunity");
-      if (totalsSection) {
-        totalsSection.insertAdjacentElement("afterend", emptyStateEl);
-      }
-    }
-  } else {
-    if (emptyStateEl) {
-      emptyStateEl.remove();
-    }
+export function evaluateAll(state, date = today()) {
+  const items = SERVICES.map((service) => ({
+    id: service.id,
+    name: service.name,
+    part: service.part,
+    ...evaluateService(service.id, state.services[service.id], date),
+  }));
+  return {
+    items,
+    totalCurrent: items.reduce((sum, item) => sum + item.current, 0),
+    totalAdditional: items.reduce((sum, item) => sum + item.additional, 0),
+  };
+}
+
+/** The services with room to grow, as rows for the copyable prompt. */
+export function collectCurrentAnalysisData(state = storeState, date = today()) {
+  return evaluateAll(state, date)
+    .items.filter((item) => item.additional > 0)
+    .map((item) => ({
+      id: item.id,
+      name: item.name,
+      currentValue: Math.round(item.current),
+      potentialValue: Math.round(item.current + item.additional),
+      additionalValue: Math.round(item.additional),
+      growthPercentage:
+        item.current > 0 ? Math.round((item.additional / item.current) * 100) : 100,
+    }));
+}
+
+function fnv1a32(text) {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
   }
-}
-
-/**
- * Collect current analysis data for AI processing from state
- * @returns {Array} Array of service analysis data objects
- */
-export function collectCurrentAnalysisData() {
-  const analysisData = [];
-
-  Object.values(servicesData)
-    .flat()
-    .forEach((service) => {
-      const serviceState = state.services[service.id];
-      if (!serviceState) return;
-
-      if (service.isCombined) {
-        service.fields.forEach((field) => {
-          const fieldState = serviceState.fields[field.id];
-          const currentVol = fieldState.currentVol || 0;
-          const potentialVol = fieldState.potentialVol || 0;
-
-          if (potentialVol > currentVol && currentVol >= 0 && potentialVol >= 0) {
-            const currentVal = field.fundedRate * currentVol * service.timeFactor;
-            const potentialVal = field.fundedRate * potentialVol * service.timeFactor;
-            const additionalVal = potentialVal - currentVal;
-
-            analysisData.push({
-              id: `${service.id}-${field.id}`,
-              name: field.name,
-              currentValue: Math.round(currentVal),
-              potentialValue: Math.round(potentialVal),
-              additionalValue: Math.round(additionalVal),
-              growthPercentage: currentVol > 0 ? Math.round(((potentialVol - currentVol) / currentVol) * 100) : 100,
-            });
-          }
-        });
-      } else {
-        // For custom layouts like biologics, we might need special handling
-        // but for now we follow the same logic as the original implementation
-        // but reading from state instead of DOM.
-        
-        let currentVal = 0;
-        let additionalVal = 0;
-        
-        // Re-calculate values for the payload to ensure accuracy
-        if (service.id === "staged-supply") {
-          [currentVal, additionalVal] = service.calc(serviceState.patientPickups || []);
-        } else if (service.id === "hmr") {
-          [currentVal, additionalVal] = service.calc(serviceState.currentVol || 0, serviceState.thirdPartyPercent || 0);
-        } else if (service.id === "adalimumab" || service.id === "etanercept") {
-          [currentVal, additionalVal] = service.calc(serviceState.originator || 0, serviceState.biosimilar || 0, serviceState.program || 0);
-        } else if (service.id === "qum") {
-           [currentVal, additionalVal] = service.calc(serviceState.beds || 0, serviceState.beds || 0, 0, 0, service.fundedRate, service.timeFactor);
-        } else {
-          [currentVal, additionalVal] = service.calc(
-            serviceState.currentVol || 0,
-            serviceState.potentialVol || 0,
-            serviceState.patientFeeCurrent || 0,
-            serviceState.patientFeePotential || 0,
-            service.fundedRate,
-            service.timeFactor
-          );
-        }
-
-        if (additionalVal > 0) {
-          analysisData.push({
-            id: service.id,
-            name: service.name,
-            currentValue: Math.round(currentVal),
-            potentialValue: Math.round(currentVal + additionalVal),
-            additionalValue: Math.round(additionalVal),
-            growthPercentage: (serviceState.currentVol || 0) > 0 ? 
-              Math.round(((serviceState.potentialVol - serviceState.currentVol) / serviceState.currentVol) * 100) : 100,
-          });
-        }
-      }
-    });
-
-  return analysisData;
+  return (hash >>> 0).toString(16).padStart(8, "0");
 }
 
 /**
@@ -265,18 +98,13 @@ export function generatePayload(userPreferences = {}, rawDataOverride = null) {
   const rawData = rawDataOverride || collectCurrentAnalysisData();
   if (!rawData.length) return null;
 
-  // ... (rest of the generatePayload logic remains mostly the same but uses state-derived data)
-  // Re-using original logic but ensuring it uses state consistently.
-  
   let totalCurrentMonthly = 0;
-  let totalMonthlyDelta = 0;
 
   const processedData = rawData.map((service) => {
     const annualDelta = service.additionalValue;
     const monthlyDelta = annualDelta / 12;
 
     totalCurrentMonthly += service.currentValue / 12;
-    totalMonthlyDelta += monthlyDelta;
 
     return {
       id: service.id,
@@ -285,7 +113,6 @@ export function generatePayload(userPreferences = {}, rawDataOverride = null) {
       potentialValue: service.potentialValue,
       monthlyRevenueImpact: monthlyDelta,
       annualRevenueImpact: Math.round(monthlyDelta * 12),
-      growthPercentage: service.growthPercentage,
       assumptions: `Based on standard pharmacy implementation for ${service.name}`,
     };
   });
@@ -304,7 +131,7 @@ export function generatePayload(userPreferences = {}, rawDataOverride = null) {
 
   const payload = {
     metadata: {
-      calculatorVersion: "1.3.1",
+      calculatorVersion: "2.0.0",
       generatedAt: new Date().toISOString(),
       currency: "AUD",
       timeUnit: "month",
@@ -372,5 +199,6 @@ export function generatePayload(userPreferences = {}, rawDataOverride = null) {
     }
   };
 
+  payload.metadata.checksum = fnv1a32(JSON.stringify(payload.topDrivers));
   return payload;
 }

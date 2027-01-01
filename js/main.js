@@ -1,92 +1,64 @@
 // Main Application Entry Point
 // This file initializes the application and sets up global functions
 
-import { initializeState } from "./state.js";
+import { state, loadState } from "./state.js";
 import {
-  generateTables,
+  renderServices,
+  renderResults,
   setupEventListeners,
   displayProvenance,
   copyDebugInfo,
 } from "./ui.js";
-import { calculateAll } from "./calculations.js";
 import { copyPrompt, previewPlan, closePreview } from "./prompt.js";
 import { appendDisclaimerTo } from "./disclaimer.js";
 import { setupInputValidation } from "./validation.js";
+
+/** Reading window.localStorage throws when the browser blocks storage. */
+function browserStorage() {
+  try {
+    return window.localStorage;
+  } catch {
+    return { getItem: () => null, setItem() {}, removeItem() {} };
+  }
+}
 
 /**
  * Initialize accordion functionality for parts
  */
 function initializePartsAccordion() {
-  const buttons = document.querySelectorAll('[data-accordion-target]');
-  
-  buttons.forEach(button => {
-    button.addEventListener('click', function(e) {
+  document.querySelectorAll("[data-accordion-target]").forEach((button) => {
+    button.addEventListener("click", (e) => {
       e.preventDefault();
-      
-      const targetSelector = this.getAttribute('data-accordion-target');
-      const targetElement = document.querySelector(targetSelector);
-      const isExpanded = this.getAttribute('aria-expanded') === 'true';
-      
-      if (targetElement) {
-        // Toggle the target element
-        if (isExpanded) {
-          targetElement.classList.add('hidden');
-          this.setAttribute('aria-expanded', 'false');
-        } else {
-          targetElement.classList.remove('hidden');
-          this.setAttribute('aria-expanded', 'true');
-        }
-        
-        // Rotate the icon
-        const icon = this.querySelector('[data-accordion-icon]');
-        if (icon) {
-          if (isExpanded) {
-            icon.style.transform = 'rotate(0deg)';
-          } else {
-            icon.style.transform = 'rotate(180deg)';
-          }
-        }
-      }
+      const target = document.querySelector(button.getAttribute("data-accordion-target"));
+      if (!target) return;
+
+      const isExpanded = button.getAttribute("aria-expanded") === "true";
+      target.classList.toggle("hidden", isExpanded);
+      button.setAttribute("aria-expanded", String(!isExpanded));
+
+      const icon = button.querySelector("[data-accordion-icon]");
+      if (icon) icon.style.transform = isExpanded ? "rotate(0deg)" : "rotate(180deg)";
     });
   });
 }
 
-/**
- * Initialize the application when DOM is ready
- */
-async function initializeApp() {
-  console.log("Initializing Pharmacy Calculator...");
+function initializeApp() {
+  const storage = browserStorage();
+  Object.assign(state, loadState(storage));
 
-  // Initialize central state
-  initializeState();
-
-  // Generate all service tables
-  generateTables();
-
-  // Display provenance information
+  renderServices(state);
   displayProvenance();
-
-  // Render disclaimer
   appendDisclaimerTo("#disclaimer");
 
-  // Perform initial calculations
-  calculateAll();
-
-  // Setup event listeners for input changes
-  setupEventListeners();
-
-  // Setup input validation
+  for (const input of document.querySelectorAll("[data-setting]")) {
+    input.value = state[input.dataset.setting] || "";
+  }
+  renderResults(state);
+  setupEventListeners(state, storage);
   setupInputValidation();
-
-  // Initialize accordion functionality
   initializePartsAccordion();
 
-  // Initialize Flowbite components (accordions)
-  if (typeof window.Flowbite !== "undefined" && window.Flowbite.init) {
-    window.Flowbite.init();
-  }
-
-  console.log("Pharmacy Calculator initialized successfully!");
+  document.getElementById("copy-debug")?.addEventListener("click", () => copyDebugInfo(state));
 }
 
 // Initialize when DOM is ready
@@ -96,4 +68,3 @@ document.addEventListener("DOMContentLoaded", initializeApp);
 window.previewPlan = previewPlan;
 window.closePreview = closePreview;
 window.copyPrompt = copyPrompt;
-window.copyDebugInfo = copyDebugInfo;

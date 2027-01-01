@@ -141,13 +141,14 @@ Used between dispensing tasks, on desktop or mobile.
 
 #### Layout
 
-One public page with no sidebar or top bar: a centred column up to 1280px. Order: header, value summary, the four service parts, plan builder, plan result, FAQ, disclaimer. Dense inside tables, clear separation between sections.
+One public page with no sidebar or top bar: a centred column up to 1280px. Order: header, value summary, goal and next best actions, the six service parts, forecast, national comparison, rates and sources, plan builder, FAQ, disclaimer. Dense inside tables, clear separation between sections.
 
 #### App components
 
 - **Value summary:** current, additional and total yearly value. Current and additional are neutral cards (no amber); the total is the headline figure.
 - **Service accordion:** Government-Funded Programs; Vaccinations; Pharmacy Programs & Services; Biologics Dispensary Opportunity. Chevron shows open state; headers carry `aria-expanded` and `aria-controls`.
-- **Calculator table:** one row per service with funded value, patient fees, current and potential volume, and yearly estimates. Up to 1199px (phones, tablets and narrow windows) each row stacks as a labelled block.
+- **Service rows:** one hairline-separated row per service with name, yearly current and extra value, dated rate with source link, labelled inputs and notes. Inputs wrap into as many columns as fit.
+- **Data tables** (forecast, comparison, rates): up to 1199px each row stacks as a labelled block.
 - **Plan builder:** plan preferences, data preview, copy prompt, quick and full plan generation, loading state.
 - **Plan result:** generated plan and download.
 - **FAQ accordion** and **disclaimer**.
