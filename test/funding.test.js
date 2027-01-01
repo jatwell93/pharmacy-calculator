@@ -87,7 +87,12 @@ test("payload metadata carries a checksum and uses typed values", () => {
 test("rates change on the right day", () => {
   assert.strictEqual(rateOn("nipvip", "2026-06-30").amount, 19.32);
   assert.strictEqual(rateOn("nipvip", "2026-07-01").amount, 20.55);
-  assert.strictEqual(rateOn("covid", "2026-09-30").amount, 28.35);
+  assert.strictEqual(rateOn("covid", "2026-06-30").amount, 28.35);
+  assert.strictEqual(rateOn("covid", "2026-07-01").amount, 20.55);
+  assert.strictEqual(rateOn("covid", "2026-09-30").amount, 20.55);
+  // No current document shows the superseded amounts.
+  assert.strictEqual(rateOn("covid", "2026-06-30").status, "unconfirmed");
+  assert.strictEqual(rateOn("nipvip", "2026-06-30").status, "unconfirmed");
   assert.strictEqual(rateOn("covid", "2026-10-01"), null);
   assert.strictEqual(rateOn("nipvip-u5-1", "2026-12-31"), null);
   assert.strictEqual(rateOn("nipvip-u5-1", "2027-01-01").amount, 20.55);
@@ -106,6 +111,12 @@ test("every rate has an amount or is unconfirmed, a source, and a checked date",
         assert.match(SOURCES[rate.source].url ?? "", /^https:\/\//, id);
       }
     }
+  }
+});
+
+test("no rate cites the program index, which shows no amounts", () => {
+  for (const [id, rate] of Object.entries(RATES)) {
+    assert.ok(!/ppaonline\.com\.au\/programs\/?$/.test(SOURCES[rate.source].url ?? ""), id);
   }
 });
 

@@ -18,7 +18,8 @@ export function createState() {
 
 /** Store one input value, ignoring unknown inputs and clamping numbers. */
 export function setValue(state, serviceId, key, value) {
-  const input = serviceById[serviceId]?.inputs.find((i) => i.key === key);
+  if (!Object.hasOwn(serviceById, serviceId)) return;
+  const input = serviceById[serviceId].inputs.find((i) => i.key === key);
   if (!input) return;
 
   let next;

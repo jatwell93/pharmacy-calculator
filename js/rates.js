@@ -8,7 +8,16 @@ export const CHECKED = "2027-01-01";
 const PPA = "https://www.ppaonline.com.au";
 
 export const SOURCES = {
-  ppa: { label: "PPA programs", url: `${PPA}/programs` },
+  daa: { label: "PPA dose administration aids", url: `${PPA}/programs/medication-adherence-programs-2/dose-administration-aids` },
+  idaa: { label: "PPA Indigenous dose administration aids", url: `${PPA}/programs/medication-adherence-programs-2/indigenous-dose-administration-aids` },
+  staged: { label: "PPA Staged Supply", url: `${PPA}/programs/medication-adherence-programs-2/staged-supply` },
+  odt: { label: "PPA opioid dependence treatment", url: `${PPA}/programs/medication-adherence-programs-2/odt` },
+  medscheck: { label: "PPA MedsCheck", url: `${PPA}/programs/medication-management-programs/medscheck-and-diabetes-medscheck` },
+  hmr: { label: "PPA Home Medicines Review", url: `${PPA}/programs/medication-management-programs/home-medicines-review` },
+  rmmr: {
+    label: "PPA RMMR and QUM",
+    url: `${PPA}/programs/medication-management-programs/residential-medication-management-review-and-quality-use-of-medicines`,
+  },
   ppaChanges: {
     label: "PPA 1 July 2026 payment changes",
     url: "https://ppaonline.com.au/wp-content/uploads/2026/06/1-July-2026-TCs-and-payment-changes.pdf",
@@ -38,6 +47,8 @@ export const SOURCES = {
 };
 
 const confirmed = (amount, from = null, to = null) => ({ amount, from, to, status: "confirmed" });
+// A past amount carried from an earlier version, with no current document.
+const superseded = (amount, to) => ({ amount, from: null, to, status: "unconfirmed" });
 const rate = (label, source, ...periods) => ({ label, source, checked: CHECKED, periods });
 const flat = (label, source, amount) => rate(label, source, confirmed(amount));
 
@@ -64,27 +75,32 @@ const acop = Object.fromEntries(
 );
 
 export const RATES = {
-  daa: flat("Dose administration aid (per patient per week)", "ppa", 6.17),
-  idaa: flat("Indigenous dose administration aid (per week)", "ppa", 11.6),
-  "staged-first": flat("Staged supply, first pickup in a week", "ppa", 8.12),
-  "staged-extra": flat("Staged supply, each extra pickup", "ppa", 4.12),
-  medscheck: flat("MedsCheck", "ppa", 66.53),
-  "diabetes-medscheck": flat("Diabetes MedsCheck", "ppa", 99.79),
-  hmr: flat("Home Medicines Review", "ppa", 222.77),
-  "hmr-f1": flat("HMR first follow-up", "ppa", 111.39),
-  "hmr-f2": flat("HMR second follow-up", "ppa", 55.7),
-  rmmr: flat("Residential Medication Management Review", "ppa", 112.65),
-  "rmmr-f1": flat("RMMR first follow-up", "ppa", 56.33),
-  "rmmr-f2": flat("RMMR second follow-up", "ppa", 28.16),
-  "qum-base": flat("Quality Use of Medicines base (per quarter)", "ppa", 125),
-  "qum-bed": flat("Quality Use of Medicines per bed (per quarter)", "ppa", 12.5),
-  "odt-day": flat("Opioid dependence treatment dosing (per day)", "ppa", 5.66),
-  "odt-injection": flat("Opioid dependence treatment injection", "ppa", 22.15),
-  covid: rate("COVID-19 vaccination", "covid", confirmed(28.35, null, "2026-09-30")),
+  daa: flat("Dose administration aid (per patient per week)", "daa", 6.17),
+  idaa: flat("Indigenous dose administration aid (per week)", "idaa", 11.6),
+  "staged-first": flat("Staged supply, first pickup in a week", "staged", 8.12),
+  "staged-extra": flat("Staged supply, each extra pickup", "staged", 4.12),
+  medscheck: flat("MedsCheck", "medscheck", 66.53),
+  "diabetes-medscheck": flat("Diabetes MedsCheck", "medscheck", 99.79),
+  hmr: flat("Home Medicines Review", "hmr", 222.77),
+  "hmr-f1": flat("HMR first follow-up", "hmr", 111.39),
+  "hmr-f2": flat("HMR second follow-up", "hmr", 55.7),
+  rmmr: flat("Residential Medication Management Review", "rmmr", 112.65),
+  "rmmr-f1": flat("RMMR first follow-up", "rmmr", 56.33),
+  "rmmr-f2": flat("RMMR second follow-up", "rmmr", 28.16),
+  "qum-base": flat("Quality Use of Medicines base (per quarter)", "rmmr", 125),
+  "qum-bed": flat("Quality Use of Medicines per bed (per quarter)", "rmmr", 12.5),
+  "odt-day": flat("Opioid dependence treatment dosing (per day)", "odt", 5.66),
+  "odt-injection": flat("Opioid dependence treatment injection", "odt", 22.15),
+  covid: rate(
+    "COVID-19 vaccination",
+    "ppaChanges",
+    superseded(28.35, "2026-06-30"),
+    confirmed(20.55, "2026-07-01", "2026-09-30"),
+  ),
   nipvip: rate(
     "NIPVIP vaccine, age 5 and over",
     "ppaChanges",
-    confirmed(19.32, null, "2026-06-30"),
+    superseded(19.32, "2026-06-30"),
     confirmed(20.55, "2026-07-01"),
   ),
   "nipvip-u5-1": rate("NIPVIP under 5, one vaccine", "nipvipExpansion", confirmed(20.55, "2027-01-01")),
@@ -136,6 +152,23 @@ export const RATES = {
   "pp-symbicort": flat("Symbicort or Rilast patient SMS", "pharmaPrograms", 25),
   "pp-respiratory": flat("Respiratory program enrolment", "pharmaPrograms", 10),
   "pp-novogro": flat("NovoGro enrolment", "pharmaPrograms", 25),
+  "pp-prolia": flat("Prolia enrolment", "pharmaPrograms", 5),
+  "pp-corora": flat("Corora enrolment", "pharmaPrograms", 10),
+  "pp-nurofen-plus": flat("Nurofen Plus dispensing", "pharmaPrograms", 7),
+  "pp-nurofen-cf": flat("Nurofen Cold and Flu dispensing", "pharmaPrograms", 7),
+  "pp-genetic-620": flat("Genetic screening referral (620+ conditions)", "pharmaPrograms", 35),
+  "pp-genetic-1240": flat("Genetic screening referral (1240+ conditions)", "pharmaPrograms", 50),
+  "pp-leqvio-repeat": flat("Leqvio later PBS dispensing support", "pharmaPrograms", 7),
+  "pp-leqvio-private": flat("Leqvio private dispensing support", "pharmaPrograms", 30),
+  "pp-medmate": flat("Medmate telehealth referral", "pharmaPrograms", 10),
+  "pp-cml": flat("CML patient screening", "pharmaPrograms", 15),
+  "pp-ms": flat("MS patient screening", "pharmaPrograms", 15),
+  "pp-xolair-screen": flat("Xolair patient screening", "pharmaPrograms", 10),
+  "pp-xolair-qum": flat("Xolair screening and QUM support", "pharmaPrograms", 20),
+  "pp-liracare": flat("LiraCare liraglutide dispensing", "pharmaPrograms", 25),
+  "pp-csu-readiness": flat("CSU readiness and training", "pharmaPrograms", 50),
+  "pp-csu-screen": flat("CSU patient screening", "pharmaPrograms", 10),
+  "pp-covid-telehealth": flat("COVID-19 telehealth referral", "pharmaPrograms", 10),
   rpma: rate("Regional Pharmacy Maintenance Allowance", "rpma", confirmed(RPMA_MATRIX, "2026-07-01")),
   ...acop,
 };
