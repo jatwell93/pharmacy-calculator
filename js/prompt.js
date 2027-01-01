@@ -55,10 +55,14 @@ function copyWithTextArea(text) {
   textArea.setAttribute("readonly", "");
   textArea.style.position = "fixed";
   textArea.style.left = "-9999px";
-  document.body.appendChild(textArea);
+  // Outside an open modal dialog the page is inert and nothing can be selected.
+  const host = document.querySelector("dialog[open]") ?? document.body;
+  const focused = document.activeElement;
+  host.appendChild(textArea);
   textArea.select();
   const copied = document.execCommand("copy");
-  document.body.removeChild(textArea);
+  host.removeChild(textArea);
+  focused?.focus();
   return copied;
 }
 
@@ -97,9 +101,16 @@ export function previewPlan() {
   if (!preview || !modal) return;
 
   preview.textContent = buildPrompt(payload);
-  modal.classList.remove("hidden");
+  // Not every browser focuses a clicked button, so name the opener.
+  modal.addEventListener(
+    "close",
+    () => document.getElementById("preview-plan-btn")?.focus(),
+    { once: true },
+  );
+  modal.showModal();
+  preview.scrollTop = 0;
 }
 
 export function closePreview() {
-  document.getElementById("plan-preview")?.classList.add("hidden");
+  document.getElementById("plan-preview")?.close();
 }

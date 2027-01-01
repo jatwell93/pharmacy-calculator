@@ -92,13 +92,13 @@
         </div>
 
         <main class="max-w-screen-xl mx-auto">
+            <p id="totals-status" class="sr-only" role="status"></p>
+            <p id="field-status" class="sr-only" role="status"></p>
 
             <!-- Totals Section -->
             <section
                 id="projected-opportunity"
                 class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12"
-                aria-live="polite"
-                aria-atomic="true"
             >
                 <div class="total-card p-6 rounded-md bg-white border border-light">
                     <h2 class="text-sm font-semibold text-secondary uppercase tracking-wider">
@@ -290,21 +290,19 @@
                     <button id="copy-prompt-btn" onclick="copyPrompt()" class="btn btn--primary gap-2">Copy Prompt for Claude or ChatGPT</button>
                 </div>
 
-                <div id="plan-preview" role="dialog" aria-modal="true" aria-labelledby="plan-preview-title" class="hidden fixed inset-0 bg-overlay flex items-center justify-center z-50">
-                    <div class="bg-white rounded-lg max-w-4xl w-full mx-4 max-h-[80vh] overflow-y-auto shadow-lg">
-                        <div class="p-8">
-                            <div class="flex justify-between items-center mb-6">
-                                <h2 id="plan-preview-title" class="text-2xl font-bold font-heading text-brand-navy">Prompt Preview</h2>
-                                <button onclick="closePreview()" aria-label="Close" class="inline-flex items-center justify-center min-w-[44px] min-h-[36px] text-muted hover-text-secondary"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-                            </div>
-                            <pre id="prompt-preview" class="mb-8 bg-surface-alt p-4 rounded-md text-sm font-mono whitespace-pre-wrap max-h-[50vh] overflow-y-auto border border-light text-secondary"></pre>
-                            <div class="flex justify-end gap-3">
-                                <button onclick="closePreview()" class="btn btn--ghost">Close</button>
-                                <button onclick="copyPrompt()" class="btn btn--primary">Copy Prompt</button>
-                            </div>
+                <dialog id="plan-preview" aria-labelledby="plan-preview-title" class="prompt-dialog m-auto p-0 w-[calc(100%-32px)] max-w-4xl max-h-[80vh] overflow-y-auto bg-white text-primary rounded-lg shadow-lg">
+                    <div class="p-4 sm:p-8">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 id="plan-preview-title" class="text-2xl font-bold font-heading text-brand-navy">Prompt Preview</h2>
+                            <button onclick="closePreview()" aria-label="Close" class="inline-flex items-center justify-center min-w-[44px] min-h-[36px] text-muted hover-text-secondary"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                        </div>
+                        <pre id="prompt-preview" tabindex="0" aria-label="Prompt text" class="break-words mb-8 bg-surface-alt p-4 rounded-md text-sm font-mono whitespace-pre-wrap max-h-[50vh] overflow-y-auto border border-light text-secondary"></pre>
+                        <div class="flex flex-wrap justify-end gap-3">
+                            <button onclick="closePreview()" class="btn btn--ghost">Close</button>
+                            <button onclick="copyPrompt()" class="btn btn--primary">Copy Prompt</button>
                         </div>
                     </div>
-                </div>
+                </dialog>
 
             </div>
 

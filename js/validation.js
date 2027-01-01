@@ -47,6 +47,23 @@ export function validateNumericInput(value, options = {}) {
 }
 
 /**
+ * What to tell the user when the stored number is not what their field holds.
+ * @param {string} raw - The field's value as typed
+ * @param {number} stored - The number the calculator is using
+ * @returns {string|null} A message, or null when the two agree
+ */
+export function clampNotice(raw, stored, { badInput = false } = {}) {
+  const typed = raw === "" ? 0 : Number(raw);
+  if (!badInput && typed === stored) return null;
+
+  const used = stored.toLocaleString("en-AU");
+  if (badInput) return `Not a number, so ${used} is used.`;
+  if (raw === "") return `Left empty, so ${used} is used.`;
+  const limit = typed < stored ? "Lowest" : "Highest";
+  return `${limit} allowed is ${used}, so ${used} is used.`;
+}
+
+/**
  * Validate a percentage value (0-100)
  * @param {any} value - Raw input value
  * @returns {number} Validated percentage

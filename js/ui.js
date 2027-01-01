@@ -4,9 +4,10 @@
 import { SERVICES, PARTS, serviceById } from "./services.js";
 import { RATES, SOURCES, CHECKED, rateOn } from "./rates.js";
 import { evaluateAll, formatCurrency, today } from "./calculations.js";
-import { forecast, rankOpportunities, compareBenchmarks, targets } from "./planning.js";
+import { forecast, rankOpportunities, compareBenchmarks, targets, totalsAnnouncement } from "./planning.js";
 import { BENCHMARK_LABEL } from "./benchmarks.js";
 import { setValue, setSetting, saveState, clearState } from "./state.js";
+import { clampNotice } from "./validation.js";
 
 /** Simple HTML escaping for text placed in markup and attributes. */
 function escapeHTML(value) {
@@ -208,8 +209,63 @@ export function renderResults(state) {
   renderBenchmarks(result);
 }
 
+/** Announce the totals once typing pauses, and only if they changed. */
+function totalsAnnouncer(state) {
+  let spoken = totalsAnnouncement(evaluateAll(state));
+  let timer;
+  return () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const next = totalsAnnouncement(evaluateAll(state));
+      if (next === spoken) return;
+      spoken = next;
+      setText("totals-status", next);
+    }, 1000);
+  };
+}
+
+/**
+ * Say so when the number in use differs from the one in the field. While the
+ * user types only the note appears; on commit the field is corrected too.
+ */
+function showClamp(state, input, commit) {
+  const { service, key, setting } = input.dataset;
+  if (input.type !== "number" || !(service || setting)) return;
+  const stored = service ? state.services[service][key] : state[setting];
+  const { value: raw, validity } = input;
+  const noteId = `${input.id}-note`;
+  let note = byId(noteId);
+
+  // An empty field may just be mid-edit, so it is only reported on commit.
+  const message =
+    raw === "" && !commit ? null : clampNotice(raw, stored, { badInput: validity.badInput });
+
+  if (!message) {
+    // A corrected field keeps its note until the user edits it again.
+    if (commit) return;
+    note?.remove();
+    input.removeAttribute("aria-describedby");
+    setText("field-status", "");
+    return;
+  }
+
+  if (commit) input.value = stored;
+  if (!note) {
+    note = document.createElement("p");
+    note.id = noteId;
+    note.className = "field-note";
+    input.after(note);
+    input.setAttribute("aria-describedby", noteId);
+  }
+  if (note.textContent === message) return;
+  note.textContent = message;
+  const serviceName = service ? `${serviceById[service].name}, ` : "";
+  setText("field-status", `${serviceName}${input.labels[0]?.textContent}: ${message}`);
+}
+
 /** Update state as the user types, remember it, and refresh the results. */
 export function setupEventListeners(state, storage) {
+  const announceTotals = totalsAnnouncer(state);
   const onEdit = ({ target }) => {
     const { service, key, setting } = target.dataset;
     const value = target.type === "checkbox" ? target.checked : target.value;
@@ -218,9 +274,15 @@ export function setupEventListeners(state, storage) {
     else return;
     saveState(state, storage);
     renderResults(state);
+    showClamp(state, target, false);
+    announceTotals();
   };
   // "input" covers number, select and checkbox edits; "change" would repeat the work.
   document.addEventListener("input", onEdit);
+  // Enter fires "change"; "focusout" also catches unreadable input, which does not.
+  const onCommit = ({ target }) => showClamp(state, target, true);
+  document.addEventListener("change", onCommit);
+  document.addEventListener("focusout", onCommit);
 
   byId("clear-data")?.addEventListener("click", () => {
     if (!window.confirm("Clear the entries saved in this browser?")) return;

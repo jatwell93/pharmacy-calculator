@@ -1,7 +1,7 @@
 // Forecast, opportunities, benchmarks and targets. Pure functions.
 
 import { SERVICES, QSPP_DATE, QSPP_FROM } from "./services.js";
-import { evaluateService } from "./calculations.js";
+import { evaluateService, formatCurrency } from "./calculations.js";
 import { BENCHMARKS } from "./benchmarks.js";
 
 const JULY_2027 =
@@ -39,6 +39,12 @@ export function forecast(state, { year = 2027 } = {}) {
     };
   });
   return { months, total: months.reduce((sum, m) => sum + m.value, 0) };
+}
+
+/** The totals as one sentence, for screen readers. */
+export function totalsAnnouncement({ totalCurrent, totalAdditional }) {
+  const total = formatCurrency(totalCurrent + totalAdditional);
+  return `Estimated total value ${total} a year, including ${formatCurrency(totalAdditional)} additional.`;
 }
 
 /** Services with room to grow, biggest first. Caps are already applied. */
