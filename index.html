@@ -9,23 +9,23 @@
         <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-        <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
 
         <!-- DNS prefetch for external resources -->
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
         <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
-        <link rel="dns-prefetch" href="https://www.gstatic.com" />
 
         <!-- External Libraries -->
         <script src="https://cdn.tailwindcss.com"></script>
         <link
             href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css"
+            integrity="sha384-10DoVN9MSqT44GmgiaFAkwxLVlZYPyf5Rm3ES/g+kaIo9cjawEBSMh/yo4L5UHsN"
+            crossorigin="anonymous"
             rel="stylesheet"
             media="print"
             onload="this.media='all'"
         />
         <noscript>
-            <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+            <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" integrity="sha384-10DoVN9MSqT44GmgiaFAkwxLVlZYPyf5Rm3ES/g+kaIo9cjawEBSMh/yo4L5UHsN" crossorigin="anonymous" rel="stylesheet" />
         </noscript>
 
         <!-- PharmIQ brand kit: fonts, then tokens -->
@@ -61,8 +61,6 @@
             };
         </script>
 
-        <!-- Load environment configuration (deferred) -->
-        <script src="/env-config.js" defer></script>
     </head>
 
     <body class="p-4 md:p-8 bg-surface font-sans text-primary">
@@ -301,7 +299,7 @@
             <!-- Definitions Section -->
             <section id="definitions" class="mt-8 p-6 bg-white rounded-md border border-light"></section>
 
-            <!-- AI Implementation Plan Section -->
+            <!-- Action Plan Section -->
             <div class="mt-12 pt-8 border-t border-light">
                 <div class="flex items-center gap-3 mb-6">
                     <div class="text-brand-navy">
@@ -309,8 +307,12 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                         </svg>
                     </div>
-                    <h2 class="text-2xl font-bold font-heading text-brand-navy">AI-Powered Implementation Plan</h2>
+                    <h2 class="text-2xl font-bold font-heading text-brand-navy">Build Your Action Plan</h2>
                 </div>
+
+                <p class="text-secondary mb-6 max-w-2xl">
+                    Copy a ready-made prompt containing your figures, then paste it into Claude, ChatGPT or your preferred AI assistant.
+                </p>
 
                 <div class="mb-8 p-6 bg-white rounded-lg border border-light">
                     <h3 class="font-bold mb-4 text-brand-navy font-heading uppercase text-xs tracking-widest">Plan Preferences</h3>
@@ -333,53 +335,31 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                    <button id="preview-plan-btn" onclick="previewPlan()" class="btn btn--ghost gap-2">Review Plan Data</button>
-                    <button id="copy-payload-btn" onclick="copyPayloadForChatGPT()" class="btn btn--ghost gap-2">Copy Data for ChatGPT</button>
-                </div>
-
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <button id="generate-quick-plan-btn" onclick="generatePlan('quick')" class="btn btn--ghost gap-2">Quick Plan — Top 6 Opportunities</button>
-                    <button id="generate-full-plan-btn" onclick="generatePlan('detailed')" class="btn btn--primary gap-2">Full Plan — All Opportunities</button>
+                    <button id="preview-plan-btn" onclick="previewPlan()" class="btn btn--ghost gap-2">Review Prompt</button>
+                    <button id="copy-payload-btn" onclick="copyPrompt()" class="btn btn--primary gap-2">Copy Prompt for Claude or ChatGPT</button>
                 </div>
 
                 <div id="plan-preview" role="dialog" aria-modal="true" aria-labelledby="plan-preview-title" class="hidden fixed inset-0 bg-overlay flex items-center justify-center z-50">
                     <div class="bg-white rounded-lg max-w-4xl w-full mx-4 max-h-[80vh] overflow-y-auto shadow-lg">
                         <div class="p-8">
                             <div class="flex justify-between items-center mb-6">
-                                <h2 id="plan-preview-title" class="text-2xl font-bold font-heading text-brand-navy">Plan Data Preview</h2>
+                                <h2 id="plan-preview-title" class="text-2xl font-bold font-heading text-brand-navy">Prompt Preview</h2>
                                 <button onclick="closePreview()" aria-label="Close" class="inline-flex items-center justify-center min-w-[44px] min-h-[36px] text-muted hover-text-secondary"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
                             </div>
-                            <div class="mb-6">
-                                <h3 class="font-bold mb-3 text-label uppercase text-xs tracking-widest">Top Drivers Summary:</h3>
-                                <div id="drivers-preview" class="bg-surface-alt p-4 rounded-md text-sm font-mono max-h-60 overflow-y-auto border border-light text-secondary"></div>
-                            </div>
-                            <div class="mb-8">
-                                <h3 class="font-bold mb-3 text-label uppercase text-xs tracking-widest">User Preferences:</h3>
-                                <div id="preferences-preview" class="bg-surface-alt p-4 rounded-md text-sm border border-light text-secondary"></div>
-                            </div>
+                            <pre id="prompt-preview" class="mb-8 bg-surface-alt p-4 rounded-md text-sm font-mono whitespace-pre-wrap max-h-[50vh] overflow-y-auto border border-light text-secondary"></pre>
                             <div class="flex justify-end gap-3">
-                                <button onclick="closePreview()" class="btn btn--ghost">Cancel</button>
-                                <button onclick="proceedWithGeneration()" class="btn btn--primary">Generate Plan</button>
+                                <button onclick="closePreview()" class="btn btn--ghost">Close</button>
+                                <button onclick="copyPrompt()" class="btn btn--primary">Copy Prompt</button>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div id="plan-loading" class="hidden text-center py-12 mt-6 bg-white rounded-lg border border-light" role="status" aria-live="polite">
-                    <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-brand-teal mb-4"></div>
-                    <p class="text-brand-teal font-bold text-lg">Building your action plan…</p>
-                    <p class="text-muted text-sm mt-2">This takes about 15–30 seconds. We're analysing your data and generating tailored recommendations.</p>
-                </div>
             </div>
 
-        <!-- AI Plan Display Section -->
+        <!-- FAQ and disclaimer -->
         <section id="ai-plan-section" class="mt-12">
-            <div id="plan-result" class="hidden" role="region" aria-live="polite" aria-label="AI-generated pharmacy action plan"></div>
-            <div class="flex gap-4 mt-8 flex-wrap">
-                <button id="download-plan-btn" class="hidden btn btn--ghost gap-2" onclick="downloadPlan()">Download Plan as HTML</button>
-            </div>
-
             <div class="mt-16">
                 <h2 class="text-3xl font-bold mb-8 font-heading text-brand-navy text-center tracking-tight">Frequently Asked Questions</h2>
                 <div id="faq-accordion" data-accordion="collapse" data-active-classes="bg-white text-brand-navy" data-inactive-classes="text-secondary" class="w-full max-w-4xl mx-auto space-y-4">
@@ -431,6 +411,6 @@
 
         <!-- JavaScript Modules -->
         <script type="module" src="js/main.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js" integrity="sha384-sDs+8++trWbG/uXXC/F5Np3aMvmI/TYHN2wGN/xLWVsmhso7QSuJsa0Bym8izV32" crossorigin="anonymous"></script>
     </body>
 </html>

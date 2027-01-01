@@ -259,7 +259,7 @@ export function collectCurrentAnalysisData() {
 }
 
 /**
- * Generate compressed structured payload for AI processing
+ * Generate compressed structured payload for the copyable prompt
  */
 export function generatePayload(userPreferences = {}, rawDataOverride = null) {
   const rawData = rawDataOverride || collectCurrentAnalysisData();
@@ -297,8 +297,7 @@ export function generatePayload(userPreferences = {}, rawDataOverride = null) {
   const topDrivers = rankedByImpact.slice(0, Math.min(8, rankedByImpact.length));
   const includedMonthlyDelta = topDrivers.filter((d) => d.included).reduce((sum, d) => sum + d.monthlyRevenueImpact, 0);
 
-  // "Other items" = everything not surfaced in topDrivers (ranked 9+). The server
-  // validates otherItemsSummary.count, so this block must always be present.
+  // "Other items" = everything not surfaced in topDrivers (ranked 9+).
   const topDriverIds = new Set(topDrivers.map((d) => d.id));
   const otherItems = processedData.filter((d) => !topDriverIds.has(d.id));
   const otherMonthlyImpact = otherItems.reduce((sum, d) => sum + d.monthlyRevenueImpact, 0);
@@ -317,8 +316,7 @@ export function generatePayload(userPreferences = {}, rawDataOverride = null) {
       currentMonthlyRevenue: Math.round(totalCurrentMonthly),
       projectedMonthlyRevenue: Math.round(totalCurrentMonthly + includedMonthlyDelta),
       monthlyRevenueDelta: Math.round(includedMonthlyDelta),
-      // Server-required alias for the delta from selected drivers; downstream
-      // rendering (aiIntegration.js) also reads summaryMetrics.selectedMonthlyRevenueDelta.
+      // Delta from selected drivers only.
       selectedMonthlyRevenueDelta: Math.round(includedMonthlyDelta),
       estimatedAnnualDelta: Math.round(includedMonthlyDelta * 12),
       itemCount: processedData.length,
@@ -330,7 +328,7 @@ export function generatePayload(userPreferences = {}, rawDataOverride = null) {
       name: driver.name,
       currentValue: driver.currentValue,
       targetValue: driver.potentialValue,
-      unit: "patients/month",
+      unit: "AUD/year",
       monthlyRevenueImpact: Math.round(driver.monthlyRevenueImpact),
       annualRevenueImpact: Math.round(driver.annualRevenueImpact),
       included: driver.included,

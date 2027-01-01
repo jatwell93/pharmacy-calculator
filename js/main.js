@@ -1,6 +1,3 @@
-// Debug log to confirm main.js execution
-console.log("DEBUG: main.js loaded successfully");
-
 // Main Application Entry Point
 // This file initializes the application and sets up global functions
 
@@ -8,28 +5,13 @@ import { initializeState } from "./state.js";
 import {
   generateTables,
   setupEventListeners,
-  downloadPlan,
   displayProvenance,
   copyDebugInfo,
 } from "./ui.js";
 import { calculateAll } from "./calculations.js";
-import {
-  testWithSampleData,
-  testWithRealData,
-  previewPlan,
-  closePreview,
-  proceedWithGeneration,
-  copyPayloadForChatGPT,
-  generatePlan,
-} from "./aiIntegration.js";
-import {
-  downloadPlanHTML,
-  downloadPlanPDF,
-  downloadPlanCSV,
-} from "./downloadPlan.js";
+import { copyPrompt, previewPlan, closePreview } from "./prompt.js";
 import { appendDisclaimerTo } from "./disclaimer.js";
 import { setupInputValidation } from "./validation.js";
-import { setupNetworkListeners } from "./network.js";
 
 /**
  * Initialize accordion functionality for parts
@@ -78,10 +60,6 @@ async function initializeApp() {
   // Initialize central state
   initializeState();
 
-  // Note: the browser no longer initializes Firebase. All database access happens
-  // server-side via the Netlify functions (Firebase Admin SDK); the client only
-  // calls /api endpoints, so no client-side Firebase auth is needed.
-
   // Generate all service tables
   generateTables();
 
@@ -100,9 +78,6 @@ async function initializeApp() {
   // Setup input validation
   setupInputValidation();
 
-  // Setup network listeners for offline detection
-  setupNetworkListeners();
-
   // Initialize accordion functionality
   initializePartsAccordion();
 
@@ -118,15 +93,7 @@ async function initializeApp() {
 document.addEventListener("DOMContentLoaded", initializeApp);
 
 // Expose functions to global scope for inline event handlers
-window.testWithSampleData = testWithSampleData;
-window.testWithRealData = testWithRealData;
 window.previewPlan = previewPlan;
 window.closePreview = closePreview;
-window.proceedWithGeneration = proceedWithGeneration;
-window.copyPayloadForChatGPT = copyPayloadForChatGPT;
-window.generatePlan = generatePlan;
-window.downloadPlan = downloadPlan;
-window.downloadPlanHTML = downloadPlanHTML;
-window.downloadPlanPDF = downloadPlanPDF;
-window.downloadPlanCSV = downloadPlanCSV;
+window.copyPrompt = copyPrompt;
 window.copyDebugInfo = copyDebugInfo;

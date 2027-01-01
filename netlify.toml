@@ -1,37 +1,17 @@
 [build]
-  publish = "."
+  # Only the files build.js copies into dist/ are published.
+  publish = "dist"
   command = "npm run build"
 
 [build.environment]
-  NODE_VERSION = "18"
-  SECRETS_SCAN_OMIT_PATHS = "env-config.js"
+  NODE_VERSION = "22"
 
-# Functions configuration
-[functions]
-  directory = "netlify/functions"
-  # Use esbuild for faster builds and better compatibility
-  node_bundler = "esbuild"
-  # Ensure environment variables are available to functions
-  included_files = ["dev/**"]
-
-# Template replacement for Firebase config
-[[redirects]]
-  from = "/env-config.js"
-  to = "/.netlify/env-config.js"
-  status = 200
-
-# SPA fallback for client-side routing
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-
-# Environment variables that need to be set in Netlify dashboard:
-# FIREBASE_API_KEY, FIREBASE_AUTH_DOMAIN, FIREBASE_DATABASE_URL, FIREBASE_PROJECT_ID
-# FIREBASE_STORAGE_BUCKET, FIREBASE_MESSAGING_SENDER_ID, FIREBASE_APP_ID
-# OPENROUTER_API_KEY
-#
-# Note: Environment variables set in the Netlify dashboard are automatically
-# available to functions via process.env at runtime. The functions have been
-# updated to initialize Firebase inside the handler (not at module load time)
-# to ensure environment variables are properly available.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # 'unsafe-inline' is needed for the inline Tailwind config and onclick handlers.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
