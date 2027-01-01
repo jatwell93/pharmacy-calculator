@@ -188,9 +188,9 @@
                     <label for="ramp-input">Months to reach your target volumes (1 to 12)</label>
                     <input type="number" id="ramp-input" data-setting="rampMonths" class="input" min="1" max="12" inputmode="numeric">
                 </div>
-                <table class="data-table">
-                    <thead><tr><th>Month</th><th>Estimated value</th><th><span class="sr-only">Relative size</span></th></tr></thead>
-                    <tbody id="forecast-rows"></tbody>
+                <table class="data-table" role="table">
+                    <thead role="rowgroup"><tr role="row"><th role="columnheader">Month</th><th role="columnheader">Estimated value</th><th role="columnheader"><span class="sr-only">Relative size</span></th></tr></thead>
+                    <tbody id="forecast-rows" role="rowgroup"></tbody>
                 </table>
                 <p class="font-semibold text-brand-navy mt-4">2027 total: <span id="forecast-total" class="tabular-nums"></span></p>
                 <p class="service-meta">An estimate from the volumes you entered, not a promise of income.</p>
@@ -199,9 +199,9 @@
             <section id="benchmarks" class="mt-8 p-6 bg-white rounded-md border border-light">
                 <h2 class="text-xl font-bold mb-4 font-heading text-brand-navy">Compare with national averages</h2>
                 <p id="benchmark-label" class="service-meta"></p>
-                <table class="data-table">
-                    <thead><tr><th>Program</th><th>Your store a month</th><th>November 2026</th><th>12-month average</th></tr></thead>
-                    <tbody id="benchmark-rows"></tbody>
+                <table class="data-table" role="table">
+                    <thead role="rowgroup"><tr role="row"><th role="columnheader">Program</th><th role="columnheader">Your store a month</th><th role="columnheader">November 2026</th><th role="columnheader">12-month average</th></tr></thead>
+                    <tbody id="benchmark-rows" role="rowgroup"></tbody>
                 </table>
             </section>
 
@@ -209,7 +209,7 @@
             <section id="definitions" class="mt-8 p-6 bg-white rounded-md border border-light"></section>
 
             <!-- Action Plan Section -->
-            <div class="mt-12 pt-8 border-t border-light">
+            <div class="mt-12 pt-8 border-t border-light print:hidden">
                 <div class="flex items-center gap-3 mb-6">
                     <div class="text-brand-navy">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">

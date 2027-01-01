@@ -171,11 +171,11 @@ function renderForecast(state) {
   const peak = Math.max(...months.map((m) => m.value), 1);
   body.innerHTML = months
     .map(
-      (m) => `<tr>
-        <td data-label="Month">${m.label}</td>
-        <td data-label="Estimated value" class="tabular-nums">${formatCurrency(m.value)}</td>
-        <td><progress class="bar" max="${peak}" value="${m.value}" aria-hidden="true"></progress></td>
-      </tr>${m.marker ? `<tr><td colspan="3" class="marker-cell">${escapeHTML(m.marker)}</td></tr>` : ""}`,
+      (m) => `<tr role="row">
+        <td role="cell" data-label="Month">${m.label}</td>
+        <td role="cell" data-label="Estimated value" class="tabular-nums">${formatCurrency(m.value)}</td>
+        <td role="cell"><progress class="bar" max="${peak}" value="${m.value}" aria-hidden="true"></progress></td>
+      </tr>${m.marker ? `<tr role="row"><td role="cell" colspan="3" class="marker-cell">${escapeHTML(m.marker)}</td></tr>` : ""}`,
     )
     .join("");
   setText("forecast-total", formatCurrency(total));
@@ -187,11 +187,11 @@ function renderBenchmarks(result) {
   setText("benchmark-label", `${BENCHMARK_LABEL}. Program funding only, without patient fees.`);
   body.innerHTML = compareBenchmarks(result)
     .map(
-      (b) => `<tr>
-        <td data-label="Program">${b.name}</td>
-        <td data-label="Your store a month" class="tabular-nums font-bold">${formatCurrency(b.store)}</td>
-        <td data-label="November 2026" class="tabular-nums">${formatCurrency(b.month)} (${b.services} services)</td>
-        <td data-label="12-month average" class="tabular-nums">${formatCurrency(b.year)}</td>
+      (b) => `<tr role="row">
+        <td role="cell" data-label="Program">${b.name}</td>
+        <td role="cell" data-label="Your store a month" class="tabular-nums font-bold">${formatCurrency(b.store)}</td>
+        <td role="cell" data-label="November 2026" class="tabular-nums">${formatCurrency(b.month)} (${b.services} services)</td>
+        <td role="cell" data-label="12-month average" class="tabular-nums">${formatCurrency(b.year)}</td>
       </tr>`,
     )
     .join("");
@@ -339,12 +339,12 @@ export function displayProvenance() {
         if (Array.isArray(period.amount)) amount = "By prescription volume and category";
         else if (period.amount === null) amount = "Not published";
         else amount = formatCurrency(period.amount);
-        return `<tr>
-          <td data-label="Rate">${escapeHTML(rate.label)}</td>
-          <td data-label="Amount" class="tabular-nums">${amount}</td>
-          <td data-label="Applies">${applies(period)}</td>
-          <td data-label="Status">${STATUS[period.status]}</td>
-          <td data-label="Source">${sourceLink(rate.source)}</td>
+        return `<tr role="row">
+          <td role="cell" data-label="Rate">${escapeHTML(rate.label)}</td>
+          <td role="cell" data-label="Amount" class="tabular-nums">${amount}</td>
+          <td role="cell" data-label="Applies">${applies(period)}</td>
+          <td role="cell" data-label="Status">${STATUS[period.status]}</td>
+          <td role="cell" data-label="Source">${sourceLink(rate.source)}</td>
         </tr>`;
       }),
     )
@@ -354,9 +354,9 @@ export function displayProvenance() {
     <details>
       <summary class="text-xl font-bold font-heading text-brand-navy">Rates and sources</summary>
       <p class="service-meta">Checked ${longDate(CHECKED)}. Amounts are ex GST where the source says so.</p>
-      <table class="data-table">
-        <thead><tr><th>Rate</th><th>Amount</th><th>Applies</th><th>Status</th><th>Source</th></tr></thead>
-        <tbody>${rows}</tbody>
+      <table class="data-table" role="table">
+        <thead role="rowgroup"><tr role="row">${["Rate", "Amount", "Applies", "Status", "Source"].map((h) => `<th role="columnheader">${h}</th>`).join("")}</tr></thead>
+        <tbody role="rowgroup">${rows}</tbody>
       </table>
       <button type="button" id="copy-debug" class="btn btn--ghost">Copy Debug Information</button>
     </details>`;

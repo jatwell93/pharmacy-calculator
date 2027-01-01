@@ -247,7 +247,7 @@ input::placeholder {
 .service-meta, .service-flag { font-size: var(--text-body-sm); color: var(--ink-muted); margin-top: var(--space-2); max-width: 80ch; }
 .service-flag { color: var(--color-warning-text); }
 .source-link { color: var(--color-teal-text); text-decoration: underline; }
-.service-inputs { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-2) var(--space-4); margin-top: var(--space-2); align-items: end; }
+.service-inputs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(180px, calc(50% - var(--space-2))), 1fr)); gap: var(--space-2) var(--space-4); margin-top: var(--space-2); align-items: end; }
 .field { display: flex; flex-direction: column; gap: 4px; }
 .field .calc-input, .field .input { width: 100%; max-width: 220px; font-size: 16px; }
 .field-note { font-size: var(--text-body-sm); color: var(--color-warning-text); max-width: 220px; }
@@ -351,11 +351,32 @@ body {
   }
 }
 
-/* Stacked tables: phones and tablets */
-@media (max-width: 1199px) {
-  /* Hide traditional table headers */
+/* Narrow phones: two fields a row. */
+@media (max-width: 479px) {
+  /* Shared rows keep neighbouring inputs in line: label, control, note. */
+  .service-inputs .field:not(.field--check) {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+  }
+  .service-inputs .field label { align-self: end; }
+  /* Selects, checkboxes and the cost price take a whole row, so now and
+     target stay side by side. */
+  .service-inputs .field:has(select, [data-key="cost"]),
+  .service-inputs .field--check { grid-column: 1 / -1; }
+  .service-inputs .field:has([data-key="potPatients"]) { grid-column-start: 1; }
+}
+
+/* Stacked tables: phones and tablets. Screen only, so paper gets real tables. */
+@media screen and (max-width: 1199px) {
+  /* Headings leave the layout but stay in the accessibility tree */
   thead {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   /* Make table behave like a block container */
@@ -406,9 +427,11 @@ body {
     gap: 4px;
   }
 
-  /* Add labels before values using data attributes */
+  /* Add labels before values using data attributes. The empty alternative
+     text stops them being read twice: the column heading already names them. */
   td::before {
     content: attr(data-label);
+    content: attr(data-label) / "";
     font-weight: var(--weight-semibold);
     color: var(--ink-muted);
     font-size: var(--text-label);
@@ -645,16 +668,45 @@ body {
   }
 
   /* Hide interactive elements */
-  button,
+  button:not([data-accordion-target]),
+  [data-accordion-icon],
   #plan-preview,
   #plan-loading {
     display: none !important;
   }
 
-  /* Show all accordion sections */
-  #parts-accordion > div {
-    break-inside: avoid;
+  /* Show every part and answer; the toggles read as plain headings */
+  #parts-accordion .hidden,
+  #faq-accordion .hidden {
+    display: block !important;
   }
+
+  #parts-accordion button[data-accordion-target],
+  #faq-accordion button[data-accordion-target] {
+    display: block;
+    padding: 12px 16px;
+    color: var(--ink);
+  }
+
+  #definitions summary { list-style: none; }
+
+  .input::placeholder { color: transparent; }
+
+  /* Containment and skipped rendering stop long sections flowing onto new pages */
+  table,
+  #ai-plan-section,
+  #definitions,
+  #disclaimer {
+    contain: none;
+    content-visibility: visible;
+  }
+
+  h2,
+  h3,
+  .service-head { break-after: avoid; }
+
+  .service-row,
+  tr { break-inside: avoid; }
 
   /* Ensure tables print properly */
   table {
@@ -680,7 +732,8 @@ body {
     print-color-adjust: exact;
   }
 
-  .bg-brand-teal {
+  .bg-brand-teal,
+  .bar {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }

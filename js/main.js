@@ -51,6 +51,22 @@ function initializePartsAccordion() {
   });
 }
 
+/** Print the closed disclosures too, then put them back as they were. */
+function openDisclosuresForPrint() {
+  window.addEventListener("beforeprint", () => {
+    document.querySelectorAll("details:not([open])").forEach((details) => {
+      details.open = true;
+      details.dataset.printOpened = "";
+    });
+  });
+  window.addEventListener("afterprint", () => {
+    document.querySelectorAll("details[data-print-opened]").forEach((details) => {
+      details.open = false;
+      delete details.dataset.printOpened;
+    });
+  });
+}
+
 function initializeApp() {
   const storage = browserStorage();
   Object.assign(state, loadState(storage));
@@ -66,6 +82,7 @@ function initializeApp() {
   setupEventListeners(state, storage);
   setupInputValidation();
   initializePartsAccordion();
+  openDisclosuresForPrint();
 
   document.getElementById("copy-debug")?.addEventListener("click", () => copyDebugInfo(state));
 
