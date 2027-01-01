@@ -1,5 +1,7 @@
 # Quick Start: Using Firebase in Your App
 
+> **Outdated:** the client-side modules described here (`js/firebaseInit.js`, `js/firebaseDatabase.js`) have been removed. The browser does not access the database; the Netlify functions do, via the Firebase Admin SDK.
+
 ## Files Added
 
 Three new files have been added to your project:
