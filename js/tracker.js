@@ -9,9 +9,9 @@ export const TEXT_LIMIT = 80;
 
 /** Calendar-month weights, January first. Round, generic shapes. */
 export const SHAPES = {
-  flu: { label: "Flu season (March to June)", weights: [0, 0, 15, 35, 35, 15, 0, 0, 0, 0, 0, 0] },
-  autumn: { label: "All year, autumn peak", weights: [1, 1, 2, 5, 5, 2, 1, 1, 1, 1, 1, 1] },
-  even: { label: "Even across the year", weights: Array(12).fill(1) },
+  flu: { label: "Flu: Mar to Jun", weights: [0, 0, 15, 35, 35, 15, 0, 0, 0, 0, 0, 0] },
+  autumn: { label: "Autumn peak", weights: [1, 1, 2, 5, 5, 2, 1, 1, 1, 1, 1, 1] },
+  even: { label: "Evenly", weights: Array(12).fill(1) },
 };
 
 // Beds are not monthly activity, and trial claims are a part of other numbers.

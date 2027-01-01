@@ -96,7 +96,7 @@ function selectField(goal, field, label, options) {
 
 function textField(goal, field, label, placeholder) {
   const id = domId(goal.id, field);
-  return `<div class="field field--wide"><label for="${id}">${label}</label>
+  return `<div class="field${field === "action" ? " field--wide" : ""}"><label for="${id}">${label}</label>
     <input type="text" class="input" id="${id}" maxlength="${TEXT_LIMIT}" data-goal="${goal.id}" data-field="${field}"
       value="${escapeHTML(goal[field])}" placeholder="e.g. ${escapeHTML(placeholder)}"></div>`;
 }
@@ -192,16 +192,21 @@ function syncTwins(state, edited) {
   const { service, key } = edited.dataset;
   const value = state.services[service][key];
   for (const input of document.querySelectorAll(`input[type="number"][data-service="${service}"][data-key="${key}"]`)) {
-    if (input !== edited && input !== document.activeElement) input.value = value;
+    if (input !== edited) input.value = value;
   }
 }
 
-function startOptions(state) {
-  const current = today().slice(0, 7);
-  const months = [...sheetMonths(current), ...sheetMonths(sheetMonths(nextMonth(`${current}-01`))[10].key)];
-  const chosen = startMonth(state);
+/** This month and the 23 after it, plus a saved start that falls outside them. */
+export function startChoices(date, chosen) {
+  const first = sheetMonths(date.slice(0, 7));
+  const months = [...first, ...sheetMonths(nextMonth(`${first[11].key}-01`))];
   if (!months.some((m) => m.key === chosen)) months.unshift(sheetMonths(chosen)[0]);
-  return months
+  return months;
+}
+
+function startOptions(state) {
+  const chosen = startMonth(state);
+  return startChoices(today(), chosen)
     .map((m) => `<option value="${m.key}" ${m.key === chosen ? "selected" : ""}>${m.label}</option>`)
     .join("");
 }
@@ -230,12 +235,6 @@ export function setupTracker(state, storage) {
     } else if (target.id === "tracker-start") {
       setTrackerStart(state, target.value);
       saveState(state, storage);
-    } else if (target.id === "tracker-add") {
-      if (addGoal(state, target.value)) {
-        status.textContent = `${measureById[target.value].name} added.`;
-        redraw();
-      }
-      return;
     } else if (service) {
       syncTwins(state, target);
     } else {
@@ -251,6 +250,17 @@ export function setupTracker(state, storage) {
     status.textContent = `${measureById[id].name} removed.`;
     redraw();
     byId("tracker-add").focus();
+  });
+
+  // A button, not the select's own change: arrow keys change a closed select.
+  byId("tracker-add-button").addEventListener("click", () => {
+    const id = byId("tracker-add").value;
+    if (!addGoal(state, id)) {
+      status.textContent = "Choose a goal first.";
+      return;
+    }
+    status.textContent = `${measureById[id].name} added.`;
+    redraw();
   });
 
   byId("tracker-suggest").addEventListener("click", () => {
