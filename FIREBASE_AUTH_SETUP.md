@@ -1,5 +1,7 @@
 # Firebase Authentication Integration
 
+> **Outdated:** the client-side modules described here (`js/firebaseInit.js`, `js/firebaseDatabase.js`) have been removed. The browser does not access the database; the Netlify functions do, via the Firebase Admin SDK.
+
 ## Overview
 
 Your Pharmacy Calculator now includes Firebase authentication and database integration. The application uses **anonymous authentication** which allows users to save and load their business plans securely without requiring manual login.
