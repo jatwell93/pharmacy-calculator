@@ -24,7 +24,7 @@ import {
   setGoal,
   setTrackerStart,
 } from "../js/state.js";
-import { sheetHTML } from "../js/tracker-ui.js";
+import { sheetHTML, startChoices } from "../js/tracker-ui.js";
 
 function memoryStorage() {
   const data = new Map();
@@ -295,4 +295,15 @@ test("the sheet escapes what the user typed and leaves blanks to write on", () =
   assert.ok(!html.includes("<b>Sam</b>"));
   assert.ok(!html.includes("e.g."));
   assert.match(html, /sheet-blank/);
+});
+
+test("start months run for two years with no repeats", () => {
+  const keys = startChoices("2027-01-02", "2027-02").map((m) => m.key);
+  assert.strictEqual(keys.length, 24);
+  assert.strictEqual(new Set(keys).size, 24);
+  assert.deepStrictEqual([keys[0], keys[23]], ["2027-01", "2028-12"]);
+});
+
+test("a saved start month outside that range stays on the list", () => {
+  assert.strictEqual(startChoices("2027-01-02", "2026-11")[0].key, "2026-11");
 });
