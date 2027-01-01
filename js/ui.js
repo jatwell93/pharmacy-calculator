@@ -106,7 +106,7 @@ function renderServiceResults(result) {
     setText(`additional-val-${item.id}`, formatCurrency(item.additional));
 
     const messages = item.excluded.map((id) =>
-      RATES[id].periods[0].status === "estimate"
+      rateOn(id, today())?.status === "estimate"
         ? `${RATES[id].label} is left out until you choose to include your estimate.`
         : `${RATES[id].label} is not confirmed, so it is not counted.`,
     );
@@ -138,11 +138,14 @@ function renderGoal(state, result) {
     summary.textContent = "Enter a yearly goal to see monthly and weekly targets.";
     return;
   }
-  const reach = !t.gap
-    ? "Your current entries already meet this goal."
-    : result.totalAdditional >= t.gap
-      ? `The opportunities listed here would cover the ${formatCurrency(t.gap)} gap if you reach your target volumes.`
-      : `${formatCurrency(t.gap)} to go. The opportunities listed here cover ${formatCurrency(result.totalAdditional)} of it.`;
+  let reach;
+  if (!t.gap) {
+    reach = "Your current entries already meet this goal.";
+  } else if (result.totalAdditional >= t.gap) {
+    reach = `The opportunities listed here would cover the ${formatCurrency(t.gap)} gap if you reach your target volumes.`;
+  } else {
+    reach = `${formatCurrency(t.gap)} to go. The opportunities listed here cover ${formatCurrency(result.totalAdditional)} of it.`;
+  }
   summary.textContent = `${percent}% of your goal. That is ${formatCurrency(t.monthly)} a month, or ${formatCurrency(t.weekly)} a week. ${reach}`;
 }
 
@@ -216,8 +219,8 @@ export function setupEventListeners(state, storage) {
     saveState(state, storage);
     renderResults(state);
   };
+  // "input" covers number, select and checkbox edits; "change" would repeat the work.
   document.addEventListener("input", onEdit);
-  document.addEventListener("change", onEdit);
 
   byId("clear-data")?.addEventListener("click", () => {
     if (!window.confirm("Clear the entries saved in this browser?")) return;
@@ -270,11 +273,10 @@ export function displayProvenance() {
   const rows = Object.values(RATES)
     .flatMap((rate) =>
       rate.periods.map((period) => {
-        const amount = Array.isArray(period.amount)
-          ? "By prescription volume and category"
-          : period.amount === null
-            ? "Not published"
-            : formatCurrency(period.amount);
+        let amount;
+        if (Array.isArray(period.amount)) amount = "By prescription volume and category";
+        else if (period.amount === null) amount = "Not published";
+        else amount = formatCurrency(period.amount);
         return `<tr>
           <td data-label="Rate">${escapeHTML(rate.label)}</td>
           <td data-label="Amount" class="tabular-nums">${amount}</td>

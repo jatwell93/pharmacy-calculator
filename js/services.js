@@ -26,7 +26,14 @@ const pair = (curKey, potKey, label, cur = 0, pot = 0) => [
   num(potKey, `${label}: target`, pot, { from: curKey }),
 ];
 
-const QSPP = "QSPP accreditation is required from 1 July 2027.";
+export const QSPP_DATE = "2027-07-01";
+export const QSPP_FROM = new Intl.DateTimeFormat("en-AU", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+}).format(new Date(`${QSPP_DATE}T00:00:00Z`));
+const QSPP = `QSPP accreditation is required from ${QSPP_FROM}.`;
 const VIC_NOTE = "Victoria only. Pharmacies must not charge the patient.";
 
 /** A count of services or patients, with an optional funded rate and patient fee. */

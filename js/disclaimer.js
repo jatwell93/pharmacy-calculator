@@ -23,7 +23,7 @@ function renderDisclaimer() {
       </p>
       <div class="pt-4 border-t border-hairline">
         <p class="font-medium text-ink-muted italic">
-          <span class="text-brand-navy not-italic font-bold">Data Privacy:</span> Your entries are saved in this browser only, so you can come back to them. They are not sent to us. Use "Clear saved entries" to remove them, and do not enter patient details.
+          <span class="text-brand-navy not-italic font-bold">Data Privacy:</span> Your entries are saved in this browser only (when the browser allows saving), so you can come back to them. They are not sent to us. Use "Clear saved entries" to remove them, and do not enter patient details.
         </p>
       </div>
     </div>

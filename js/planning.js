@@ -1,11 +1,11 @@
 // Forecast, opportunities, benchmarks and targets. Pure functions.
 
-import { SERVICES } from "./services.js";
+import { SERVICES, QSPP_DATE, QSPP_FROM } from "./services.js";
 import { evaluateService } from "./calculations.js";
 import { BENCHMARKS } from "./benchmarks.js";
 
 const JULY_2027 =
-  "1 July 2027: QSPP accreditation required for DAA, Staged Supply and MedsCheck. Rates may change with indexation; current rates are carried forward.";
+  `${QSPP_FROM}: QSPP accreditation required for DAA, Staged Supply and MedsCheck. Rates may change with indexation; current rates are carried forward.`;
 
 const monthName = new Intl.DateTimeFormat("en-AU", { month: "long", timeZone: "UTC" });
 
@@ -35,7 +35,7 @@ export function forecast(state, { year = 2027 } = {}) {
       date,
       label: monthName.format(new Date(`${date}T00:00:00Z`)),
       value,
-      marker: date === "2027-07-01" ? JULY_2027 : "",
+      marker: date === QSPP_DATE ? JULY_2027 : "",
     };
   });
   return { months, total: months.reduce((sum, m) => sum + m.value, 0) };
