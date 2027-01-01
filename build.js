@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Copies only the files the website needs into dist/, which is what Netlify
-// publishes. Anything not listed here is never served.
+// publishes, then compiles Tailwind into it. Anything not listed here is never
+// served.
 
+const { execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 
@@ -25,5 +27,11 @@ for (const file of SITE_FILES) {
     filter: (source) => !source.endsWith(".tsx"),
   });
 }
+
+execFileSync(
+  process.execPath,
+  [require.resolve("tailwindcss/lib/cli.js"), "--config", "tailwind.config.js", "--output", "dist/css/tailwind.css", "--minify"],
+  { cwd: __dirname, stdio: "inherit" },
+);
 
 console.log(`Built site into ${outDir}`);

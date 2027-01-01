@@ -21,7 +21,8 @@ pharmacy-calculator/
 │   ├── ui.js                # DOM rendering
 │   └── prompt.js            # Copyable action-plan prompt
 ├── brand-identity/          # Logos, fonts and design tokens
-├── build.js                 # Copies the site files into dist/
+├── tailwind.config.js       # Tailwind theme and class sources
+├── build.js                 # Copies the site files into dist/ and compiles Tailwind
 ├── dev/local-server.js      # Local static server
 ├── test/                    # Calculation tests
 └── netlify.toml             # Deployment and security headers
@@ -99,7 +100,7 @@ All styles are in `css/styles.css`:
 - Result display formatting
 - Animation keyframes
 
-Uses **Tailwind CSS** via CDN for utility classes.
+Utility classes come from **Tailwind CSS** 3.4, compiled into `dist/css/tailwind.css` by `npm run build`. The theme is in `tailwind.config.js`. Only class names written out in `index.html` or `js/` are generated.
 
 ## How to Use
 

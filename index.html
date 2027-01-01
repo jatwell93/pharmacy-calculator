@@ -5,28 +5,10 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>PharmIQ | Opportunity Analysis Calculator</title>
 
-        <!-- Preconnect to external domains for faster DNS resolution -->
+        <!-- Preconnect for the brand fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-
-        <!-- DNS prefetch for external resources -->
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-        <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
-
-        <!-- External Libraries -->
-        <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-        <link
-            href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css"
-            integrity="sha384-10DoVN9MSqT44GmgiaFAkwxLVlZYPyf5Rm3ES/g+kaIo9cjawEBSMh/yo4L5UHsN"
-            crossorigin="anonymous"
-            rel="stylesheet"
-            media="print"
-            onload="this.media='all'"
-        />
-        <noscript>
-            <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" integrity="sha384-10DoVN9MSqT44GmgiaFAkwxLVlZYPyf5Rm3ES/g+kaIo9cjawEBSMh/yo4L5UHsN" crossorigin="anonymous" rel="stylesheet" />
-        </noscript>
 
         <!-- PharmIQ brand kit: fonts, then tokens -->
         <link rel="icon" type="image/svg+xml" href="brand-identity/logo/pharmiq-icon.svg" />
@@ -36,31 +18,8 @@
         <!-- Custom Styles -->
         <link rel="stylesheet" href="css/styles.css" />
 
-        <script>
-            tailwind.config = {
-                theme: {
-                    extend: {
-                        // Values come from brand-identity/design-tokens.css
-                        colors: {
-                            brand: { teal: 'var(--color-teal)', amber: 'var(--color-amber)', navy: 'var(--ink)' },
-                            ink: { muted: 'var(--ink-muted)', meta: 'var(--ink-meta)', subtle: 'var(--ink-subtle)' },
-                            surface: { 2: 'var(--surface-2)', 3: 'var(--surface-3)' },
-                            hairline: 'var(--hairline-strong)',
-                            success: 'var(--color-success-strong)',
-                            critical: 'var(--color-critical)',
-                        },
-                        borderRadius: { md: 'var(--radius-md)', lg: 'var(--radius-lg)' },
-                        fontFamily: {
-                            sans: ['var(--font-body)'],
-                            display: ['var(--font-display)'],
-                            heading: ['var(--font-heading)'],
-                            mono: ['var(--font-mono)'],
-                        },
-                    },
-                },
-            };
-        </script>
-
+        <!-- Tailwind, compiled by build.js. Keep it last: it wins ties with the sheets above. -->
+        <link rel="stylesheet" href="css/tailwind.css" />
     </head>
 
     <body class="p-4 md:p-8 bg-surface font-sans text-primary">
@@ -154,7 +113,7 @@
                     <h2 id="part1-heading">
                         <button type="button" class="flex items-center justify-between w-full p-6 text-lg font-semibold text-brand-navy bg-white hover-bg-surface-alt gap-3 font-heading text-left" data-accordion-target="#part1-body" aria-expanded="true" aria-controls="part1-body">
                             Part 1: Government-funded programs
-                            <svg data-accordion-icon class="w-5 h-5 shrink-0 text-brand-teal" style="transform: rotate(180deg)" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m18 15-6-6-6 6" /></svg>
+                            <svg data-accordion-icon class="w-5 h-5 shrink-0 text-brand-teal rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m18 15-6-6-6 6" /></svg>
                         </button>
                     </h2>
                     <div id="part1-body" class="px-4 md:px-6 border-t border-light" aria-labelledby="part1-heading">
@@ -286,20 +245,20 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <button id="preview-plan-btn" onclick="previewPlan()" class="btn btn--ghost gap-2">Review Prompt</button>
-                    <button id="copy-prompt-btn" onclick="copyPrompt()" class="btn btn--primary gap-2">Copy Prompt for Claude or ChatGPT</button>
+                    <button id="preview-plan-btn" data-action="preview" class="btn btn--ghost gap-2">Review Prompt</button>
+                    <button id="copy-prompt-btn" data-action="copy" class="btn btn--primary gap-2">Copy Prompt for Claude or ChatGPT</button>
                 </div>
 
                 <dialog id="plan-preview" aria-labelledby="plan-preview-title" class="prompt-dialog m-auto p-0 w-[calc(100%-32px)] max-w-4xl max-h-[80vh] overflow-y-auto bg-white text-primary rounded-lg shadow-lg">
                     <div class="p-4 sm:p-8">
                         <div class="flex justify-between items-center mb-6">
                             <h2 id="plan-preview-title" class="text-2xl font-bold font-heading text-brand-navy">Prompt Preview</h2>
-                            <button onclick="closePreview()" aria-label="Close" class="inline-flex items-center justify-center min-w-[44px] min-h-[36px] text-muted hover-text-secondary"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                            <button data-action="close" aria-label="Close" class="inline-flex items-center justify-center min-w-[44px] min-h-[36px] text-muted hover-text-secondary"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
                         </div>
                         <pre id="prompt-preview" tabindex="0" aria-label="Prompt text" class="break-words mb-8 bg-surface-alt p-4 rounded-md text-sm font-mono whitespace-pre-wrap max-h-[50vh] overflow-y-auto border border-light text-secondary"></pre>
                         <div class="flex flex-wrap justify-end gap-3">
-                            <button onclick="closePreview()" class="btn btn--ghost">Close</button>
-                            <button onclick="copyPrompt()" class="btn btn--primary">Copy Prompt</button>
+                            <button data-action="close" class="btn btn--ghost">Close</button>
+                            <button data-action="copy" class="btn btn--primary">Copy Prompt</button>
                         </div>
                     </div>
                 </dialog>
@@ -310,7 +269,7 @@
         <section id="ai-plan-section" class="mt-12">
             <div class="mt-16">
                 <h2 class="text-3xl font-bold mb-8 font-heading text-brand-navy text-center tracking-tight">Frequently Asked Questions</h2>
-                <div id="faq-accordion" data-accordion="collapse" data-active-classes="bg-white text-brand-navy" data-inactive-classes="text-secondary" class="w-full max-w-4xl mx-auto space-y-4">
+                <div id="faq-accordion" data-accordion="collapse" class="w-full max-w-4xl mx-auto space-y-4">
                     <div class="bg-white border border-light rounded-md overflow-hidden transition-all hover-border-teal">
                         <h2 id="faq-heading-1">
                             <button type="button" class="flex items-center justify-between w-full p-6 font-semibold text-secondary bg-white hover-bg-surface-alt gap-3 text-left transition-all font-heading" data-accordion-target="#faq-body-1" aria-expanded="false" aria-controls="faq-body-1">
@@ -359,6 +318,5 @@
 
         <!-- JavaScript Modules -->
         <script type="module" src="js/main.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js" integrity="sha384-sDs+8++trWbG/uXXC/F5Np3aMvmI/TYHN2wGN/xLWVsmhso7QSuJsa0Bym8izV32" crossorigin="anonymous"></script>
     </body>
 </html>
