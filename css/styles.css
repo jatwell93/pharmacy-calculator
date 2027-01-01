@@ -125,10 +125,6 @@ select.input {
     .field--check input { appearance: auto; }
 }
 
-input[type="number"]:not(.input) {
-    width: 70px;
-}
-
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
     -webkit-appearance: none;
