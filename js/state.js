@@ -2,6 +2,7 @@
 
 import { SERVICES, serviceById } from "./services.js";
 import { validateNumericInput } from "./validation.js";
+import { measureById, SHAPES, MAX_GOALS, TEXT_LIMIT } from "./tracker.js";
 
 const STORAGE_KEY = "pharmiq:store:v1";
 
@@ -13,6 +14,8 @@ export function createState() {
     services: Object.fromEntries(SERVICES.map((s) => [s.id, defaults(s)])),
     goal: 0,
     rampMonths: 6,
+    // start "" means "next month"; goals are { id, months, shape, owner, action }.
+    tracker: { start: "", goals: [] },
   };
 }
 
@@ -37,6 +40,45 @@ export function setValue(state, serviceId, key, value) {
 export function setSetting(state, key, value) {
   if (key === "goal") state.goal = validateNumericInput(value, { max: 100000000 });
   if (key === "rampMonths") state.rampMonths = validateNumericInput(value, { min: 1, max: 12 }) || 1;
+}
+
+const findGoal = (state, id) => state.tracker.goals.find((g) => g.id === id);
+
+/** Track one more measure. False if it is unknown, tracked already or one too many. */
+export function addGoal(state, id) {
+  const { goals } = state.tracker;
+  if (!Object.hasOwn(measureById, id) || findGoal(state, id) || goals.length >= MAX_GOALS) return false;
+  goals.push({ id, months: 12, shape: measureById[id].shape, owner: "", action: "" });
+  return true;
+}
+
+export function removeGoal(state, id) {
+  state.tracker.goals = state.tracker.goals.filter((g) => g.id !== id);
+}
+
+export function setGoal(state, id, key, value) {
+  const goal = findGoal(state, id);
+  if (!goal) return;
+  if (key === "months") goal.months = Math.round(validateNumericInput(value, { min: 1, max: 12 })) || 1;
+  if (key === "shape" && Object.hasOwn(SHAPES, value)) goal.shape = value;
+  if ((key === "owner" || key === "action") && typeof value === "string") {
+    goal[key] = value.slice(0, TEXT_LIMIT);
+  }
+}
+
+export function setTrackerStart(state, value) {
+  if (value === "" || /^\d{4}-(0[1-9]|1[0-2])$/.test(value)) state.tracker.start = value;
+}
+
+function loadTracker(state, saved) {
+  if (typeof saved?.start === "string") setTrackerStart(state, saved.start);
+  if (!Array.isArray(saved?.goals)) return;
+  for (const goal of saved.goals) {
+    if (!addGoal(state, goal?.id)) continue;
+    for (const key of ["months", "shape", "owner", "action"]) {
+      if (goal[key] !== undefined) setGoal(state, goal.id, key, goal[key]);
+    }
+  }
 }
 
 /** Saving is best effort: storage can be full or blocked by the browser. */
@@ -66,6 +108,7 @@ export function loadState(storage) {
   }
   if (saved.goal !== undefined) setSetting(state, "goal", saved.goal);
   if (saved.rampMonths !== undefined) setSetting(state, "rampMonths", saved.rampMonths);
+  loadTracker(state, saved.tracker);
   return state;
 }
 

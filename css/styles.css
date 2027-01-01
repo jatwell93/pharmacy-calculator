@@ -200,6 +200,24 @@ input::placeholder {
 .marker-cell { background: var(--surface-3); }
 #definitions summary { cursor: pointer; }
 
+/* Goal tracker picker. The printed sheet's rules are at the end of this file. */
+.goal-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr)); gap: var(--space-2) var(--space-4); align-items: end; }
+.goal-fields .field--wide { grid-column: span 2; }
+.goal-fields .field--wide .input { max-width: none; }
+.goal-card { border-top: 1px solid var(--hairline); padding: var(--space-4) 0; margin-top: var(--space-4); }
+.goal-card__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); margin-bottom: var(--space-2); }
+.goal-card__head h3 { font-weight: var(--weight-semibold); color: var(--ink); }
+.goal-card__head h3 span { font-weight: 400; font-size: var(--text-body-sm); color: var(--ink-muted); }
+.goal-count { font-size: 16px; padding: var(--space-2) 0; }
+.goal-months { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: var(--space-2); margin-top: var(--space-4); font-size: var(--text-body-sm); font-variant-numeric: tabular-nums; }
+.goal-months li { display: flex; flex-direction: column; align-items: center; background: var(--surface-3); border-radius: var(--radius-md); padding: var(--space-2) 0; }
+.goal-months span { color: var(--ink-muted); }
+#tracker-sheet { display: none; }
+
+@media (max-width: 479px) {
+  .goal-fields .field--wide { grid-column: 1 / -1; }
+}
+
 
 /* Table Cell Text Overflow Prevention */
 td.font-bold {
@@ -521,3 +539,47 @@ body {
 .hover-bg-surface-alt:hover { background-color: var(--surface-3); }
 .hover-text-secondary:hover { color: var(--ink-muted); }
 .hover-border-teal:hover { border-color: var(--color-teal); }
+
+/* ========================================
+   GOAL TRACKER SHEET
+   "Print tracker" sets body.print-tracker: one A4 landscape page, black and white.
+   ======================================== */
+@page tracker {
+  size: A4 landscape;
+  margin: 8mm;
+}
+
+@media print {
+  body.print-tracker { margin: 0; padding: 0 !important; color: #000; font-size: 9pt; }
+  body.print-tracker > :not(#tracker-sheet) { display: none !important; }
+  body.print-tracker #tracker-sheet { display: block; page: tracker; }
+
+  .sheet-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8mm; margin-bottom: 3mm; }
+  .sheet-head h1 { font-size: 16pt; font-weight: 700; }
+  .sheet-head p:nth-child(2) { flex: 1; }
+  .sheet-head .sheet-blank { display: inline-block; width: 70mm; }
+
+  #tracker-sheet table { table-layout: fixed; width: 100%; contain: none; }
+  #tracker-sheet th,
+  #tracker-sheet td { padding: 1mm; vertical-align: top; overflow-wrap: anywhere; }
+  #tracker-sheet thead th { font-size: 8pt; text-align: center; }
+  #tracker-sheet thead th:first-child { width: 26%; text-align: left; }
+  #tracker-sheet tbody tr { height: 29mm; }
+  #tracker-sheet tbody th { text-align: left; font-weight: 400; font-size: 8pt; line-height: 1.25; }
+  .sheet-goal strong { display: block; font-size: 9pt; }
+  .sheet-goal > span { display: block; }
+
+  #tracker-sheet td { text-align: center; font-size: 8pt; }
+  .sheet-target,
+  .sheet-total,
+  .sheet-actual { display: block; }
+  .sheet-target strong { display: block; font-size: 13pt; }
+  .sheet-total { font-size: 7pt; }
+  .sheet-actual { border-top: 1px dashed #000; margin-top: 1mm; padding-bottom: 7mm; font-size: 7pt; color: #444; }
+
+  /* A line to write on */
+  .sheet-blank { display: block; height: 4.5mm; border-bottom: 1px solid #000; }
+
+  .sheet-review { border: 1px solid #000; height: 14mm; margin-top: 3mm; padding: 1mm 2mm; }
+  .sheet-footer { margin-top: 2mm; font-size: 7pt; text-align: right; color: #444; }
+}

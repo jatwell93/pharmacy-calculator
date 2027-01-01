@@ -101,7 +101,7 @@ test("fractions round up", () => {
 });
 
 test("floating point error does not push a whole number up", () => {
-  // 1 + 6 * 7 / 12 is 4.5, and 0 + 10 * 3 / 10 style steps must stay exact.
+  // A step that lands exactly on a whole number must stay there.
   assert.strictEqual(rampTargets(0, 3, 10)[9], 3);
   assert.strictEqual(rampTargets(0, 7, 7)[2], 3);
 });

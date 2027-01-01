@@ -315,7 +315,14 @@ function getDebugInfo(state) {
   return {
     version: "2.0",
     timestamp: new Date().toISOString(),
-    state,
+    // Owner and action are free text, so they stay out of support reports.
+    state: {
+      ...state,
+      tracker: {
+        ...state.tracker,
+        goals: state.tracker.goals.map(({ id, months, shape }) => ({ id, months, shape })),
+      },
+    },
     userAgent: navigator.userAgent,
   };
 }
