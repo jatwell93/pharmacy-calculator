@@ -4,37 +4,23 @@ A comprehensive web-based calculator for Australian pharmacies to analyze financ
 
 ## Project Structure
 
+A static site: no backend, database or API keys.
+
 ```
 pharmacy-calculator/
-├── index.html              # Main HTML structure (clean, no inline scripts/styles)
-├── original_calc.html      # Original calculator version (archived)
-├── README.md              # This file
-├── DEBUG_GUIDE.md         # Debugging and development guide
-├── DOWNLOAD_FEATURE.md    # Download feature implementation guide
-├── package.json           # Node.js dependencies and scripts
-├── .gitignore             # Git ignore rules
-├── eslint.config.mjs      # ESLint configuration
-├── netlify.toml           # Netlify deployment configuration
-├── css/
-│   └── styles.css         # All custom CSS styles
+├── index.html               # Page markup
+├── css/styles.css           # Custom styles
 ├── js/
-│   ├── main.js           # Application entry point and initialization
-│   ├── serviceData.js    # Service definitions and data structures
-│   ├── calculations.js   # Calculation logic and utilities
-│   ├── ui.js             # DOM manipulation and table generation
-│   ├── aiIntegration.js  # AI-powered action plan generation
-│   └── downloadPlan.js   # Plan export functionality
-├── dev/
-│   ├── local-server.js    # Local development server
-│   └── localDatabase.js   # File-backed database for local testing
-├── test/
-│   └── calculations.test.js # Unit tests for calculations
-├── netlify/
-│   └── functions/         # Serverless API functions
-│       ├── generate-plan.js
-│       ├── generate-plan-background.js
-│       └── check-plan-status.js
-└── .netlify/              # Netlify build output (auto-generated)
+│   ├── main.js              # Entry point and initialisation
+│   ├── serviceData.js       # Service definitions
+│   ├── calculations.js      # Calculation logic
+│   ├── ui.js                # Table generation and DOM updates
+│   └── prompt.js            # Copyable action-plan prompt
+├── brand-identity/          # Logos, fonts and design tokens
+├── build.js                 # Copies the site files into dist/
+├── dev/local-server.js      # Local static server
+├── test/                    # Calculation tests
+└── netlify.toml             # Deployment and security headers
 ```
 
 ## Features
@@ -87,74 +73,13 @@ pharmacy-calculator/
    npm run dev
    ```
 
-4. Navigate to `http://localhost:8888` in your browser (or the URL shown in the console)
+4. Open `http://localhost:8888`. The server serves the built `dist/` folder, so restart it after editing.
 
 ### Deployment
 
-This project is configured for deployment on Netlify:
+Netlify runs `npm run build` and publishes `dist/`, as set in `netlify.toml`. No environment variables are needed.
 
-1. Connect your repository to Netlify
-2. Build settings are handled automatically via `netlify.toml`
-3. Deploy!
-
-#### Environment Variables
-
-**Required for AI Features:**
-- `OPENROUTER_API_KEY`: Your OpenRouter API key (required for AI plan generation). Obtain from [openrouter.ai](https://openrouter.ai/)
-
-**Required for Production Database (Firebase):**
-- `FIREBASE_API_KEY`
-- `FIREBASE_AUTH_DOMAIN`
-- `FIREBASE_DATABASE_URL`
-- `FIREBASE_PROJECT_ID`
-- `FIREBASE_STORAGE_BUCKET`
-- `FIREBASE_MESSAGING_SENDER_ID`
-- `FIREBASE_APP_ID`
-
-##### Setting Up Firebase (Required for Production)
-
-1. **Create a Firebase Project:**
-   - Go to [Firebase Console](https://console.firebase.google.com/)
-   - Click "Create a project" and follow the setup wizard
-   - Choose your Google account and project name
-
-2. **Enable Realtime Database:**
-   - In your Firebase project dashboard, go to "Realtime Database"
-   - Click "Create Database"
-   - Choose your region (e.g., `us-central`)
-   - Start in **test mode** (you can secure it later)
-   - Copy your database URL (will be your `FIREBASE_DATABASE_URL`)
-
-3. **Get Configuration Values:**
-   - Go to Project Settings (gear icon)
-   - Scroll down to "Your apps" section
-   - Click "Add app" → Web app
-   - Register with a nickname (e.g., "pharmacy-calculator")
-   - Copy all the config values - these are your Firebase environment variables
-
-4. **Set Environment Variables in Netlify:**
-   - Go to your Netlify site dashboard
-   - Navigate to Site settings → Environment variables
-   - Add each Firebase variable from step 3
-   - Also add `OPENROUTER_API_KEY` for AI features
-
-##### Build Process
-
-The application uses a build process to inject environment variables:
-
-1. **Local Development:**
-   ```bash
-   npm install
-   npm run build  # Creates env-config.js with local variables
-   npm run dev    # Starts local development server
-   ```
-
-2. **Production Deployment:**
-   - Netlify automatically runs `npm run build` during deployment
-   - The build process creates `env-config.js` with production environment variables
-   - This file is served at `/env-config.js` and loaded by the application
-
-**Note:** If Firebase environment variables are not set in production, the application will throw an error to prevent file system access issues. This ensures production deployments use proper cloud database storage.
+A new file that the site needs must be added to `SITE_FILES` in `build.js`, unless it is inside `js/`, `css/` or `brand-identity/logo/`.
 
 ## Code Organization
 
@@ -171,28 +96,16 @@ Contains all service definitions organized by category (part1-4). Each service i
 Core calculation logic:
 - `formatCurrency()` - Australian dollar formatting
 - `calculateAll()` - Recalculates all service values
-- `collectCurrentAnalysisData()` - Gathers data for AI analysis
+- `collectCurrentAnalysisData()` - Gathers data for the prompt
 
 ### `js/ui.js`
 User interface management:
 - `generateTables()` - Dynamically creates service tables
 - `setupEventListeners()` - Attaches input change handlers
-- `displayPlan()` - Renders AI-generated action plans
-- Loading state management
 
-### `js/aiIntegration.js`
-AI-powered features:
-- `testWithSampleData()` - Test AI with predefined data
-- `testWithRealData()` - Generate plans from current calculator data
-- API integration for plan generation
-
-### `js/downloadPlan.js`
-Plan export functionality:
-- `collectCalculatorData()` - Snapshots current calculator state
-- `generatePlanHTML()` - Creates HTML document
-- `downloadPlanHTML()` - Initiates HTML download
-- `downloadPlanPDF()` - Opens print-to-PDF dialog
-- `downloadPlanCSV()` - Exports spreadsheet data
+### `js/prompt.js`
+- `previewPlan()` - Shows the prompt before copying
+- `copyPrompt()` - Copies the prompt to the clipboard
 
 ### `js/main.js`
 Application initialization:
@@ -221,23 +134,9 @@ Uses **Tailwind CSS** via CDN for utility classes.
    - Estimated Additional Value (Yearly)
    - Estimated Total Value (Yearly)
 
-## 🤖 AI Integration
+## Action Plan
 
-The calculator includes AI-powered action plan generation:
-
-1. Enter your current and potential volumes
-2. Click "Test AI with Real Calculator Data"
-3. Receive a customized implementation plan with:
-   - Financial projections and ROI
-   - Timeline with milestones
-   - Staffing and training recommendations
-   - Marketing strategies
-
-### Export Options
-Once a plan is generated, you can download it in multiple formats:
-- **HTML**: Interactive document with full styling
-- **PDF**: Print-optimized version (via browser print dialog)
-- **CSV**: Raw data for spreadsheet analysis
+Click **Copy Prompt for Claude or ChatGPT** and paste the result into your preferred AI assistant. The calculator itself sends your figures nowhere.
 
 ## Customisation
 
@@ -265,11 +164,6 @@ Once a plan is generated, you can download it in multiple formats:
 ### Modifying Calculations
 
 Edit the calculation functions in `js/calculations.js` or create custom calc functions in `js/serviceData.js` for specific services.
-
-## Known Limitations
-
-- **PDF Export**: Currently relies on the browser's print dialog. You will need to select "Save as PDF" as the destination.
-- **Mobile Downloads**: CSV downloading may behave differently on some mobile browsers (opening in-app instead of saving).
 
 ## License
 
@@ -333,7 +227,7 @@ To help us resolve your issue faster, please use the template below when creatin
 <!-- Ex. All supervisors, Sally Supervisor, Level 1 CCs -->
 
 ## What is affected by this bug?
-<!-- Ex. AI response, editing services, wrong calculations -->
+<!-- Ex. Copied prompt, editing services, wrong calculations -->
 
 ## When does this occur?
 <!-- Ex. On form submission, after upgrade, intermittently -->

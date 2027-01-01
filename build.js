@@ -1,0 +1,27 @@
+#!/usr/bin/env node
+// Copies only the files the website needs into dist/, which is what Netlify
+// publishes. Anything not listed here is never served.
+
+const fs = require("fs");
+const path = require("path");
+
+const SITE_FILES = [
+  "index.html",
+  "css",
+  "js",
+  "brand-identity/fonts.css",
+  "brand-identity/design-tokens.css",
+  "brand-identity/logo",
+];
+
+const outDir = path.join(__dirname, "dist");
+fs.rmSync(outDir, { recursive: true, force: true });
+
+for (const file of SITE_FILES) {
+  fs.cpSync(path.join(__dirname, file), path.join(outDir, file), {
+    recursive: true,
+    filter: (source) => !source.endsWith(".tsx"),
+  });
+}
+
+console.log(`Built site into ${outDir}`);

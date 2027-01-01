@@ -14,11 +14,11 @@ Secondary: prospective PharmIQ users at the top of the funnel — this calculato
 
 ## Product Purpose
 
-The PharmIQ Opportunity Analysis Calculator lets a pharmacist quantify the untapped annual revenue available across government-funded and professional pharmacy programs, then receive a concrete, AI-generated action plan for capturing it. Success is a pharmacist who, in a single session, sees a credible dollar figure for their missed opportunity and leaves with prioritized next steps they trust enough to act on.
+The PharmIQ Opportunity Analysis Calculator lets a pharmacist quantify the untapped annual revenue available across government-funded and professional pharmacy programs, then copy a prompt that gets a concrete action plan from their own AI assistant. Success is a pharmacist who, in a single session, sees a credible dollar figure for their missed opportunity and leaves with prioritized next steps they trust enough to act on.
 
 ## Positioning
 
-Enterprise-grade opportunity analysis exists only for large pharmacy chains; independent pharmacies decide from gut instinct, paper logs, or slow monthly reports. This tool encodes the current Australian pharmacy remuneration landscape (program eligibility and fees across DAA, MedsChecks, HMRs/RMMRs, QUM, vaccinations, ODT, Take Home Naloxone, biologics, and more) into a self-serve calculator, then pairs the numbers with an AI action plan. The differentiator is the pairing: not just "here is your number," but "here is what to do about it," grounded in real program economics rather than generic advice.
+Enterprise-grade opportunity analysis exists only for large pharmacy chains; independent pharmacies decide from gut instinct, paper logs, or slow monthly reports. This tool encodes the current Australian pharmacy remuneration landscape (program eligibility and fees across DAA, MedsChecks, HMRs/RMMRs, QUM, vaccinations, ODT, Take Home Naloxone, biologics, and more) into a self-serve calculator, then pairs the numbers with a ready-made action-plan prompt. The differentiator is the pairing: not just "here is your number," but "here is what to do about it," grounded in real program economics rather than generic advice.
 
 ## Operating Context
 
@@ -28,13 +28,13 @@ Enterprise-grade opportunity analysis exists only for large pharmacy chains; ind
   3. Pharmacy Programs & Services (ODT oral supply and injectable admin, Take Home Naloxone, and related services)
   4. Biologics Dispensary Opportunity
 - The pharmacist enters current and/or potential volumes; the tool computes the revenue opportunity live and formats it as currency.
-- On request it generates an AI-powered action plan (executive summary plus prioritized growth steps) via serverless functions, with a fallback that copies a ready-to-run prompt to the clipboard for pasting into ChatGPT.
+- On request it copies a ready-to-run prompt, containing the calculated figures, for pasting into Claude, ChatGPT or another assistant.
 - An FAQ section supports first-time, unassisted visitors.
 
 ## Capabilities and Constraints
 
-- Confirmed capabilities: multi-category service input, live opportunity calculation and currency formatting, payload assembly for AI plan generation, primary/background serverless plan generation with automatic fallback, and a copy-prompt escape hatch.
-- Technical shape: static front end (HTML + vanilla JS modules: `calculations.js`, `serviceData.js`, `aiIntegration.js`, `main.js`) with Netlify serverless functions (`generate-plan`, `generate-plan-background`) for AI generation; deployed on Netlify.
+- Confirmed capabilities: multi-category service input, live opportunity calculation and currency formatting, prompt preview and copy.
+- Technical shape: static front end (HTML and vanilla JS modules) deployed on Netlify, with no backend. A built-in AI integration was removed deliberately, because users already have their own assistants.
 - Constraint: remuneration figures and program definitions in `serviceData.js` reflect the Australian pharmacy programs landscape at a point in time and must be kept current as fees and eligibility change — stale figures undermine the tool's core credibility.
 - Constraint: results are an estimate for opportunity-sizing, not financial or regulatory advice.
 
