@@ -41,7 +41,7 @@ Phase 6 (display) has no unit tests; it was checked in a browser.
 - `node --test --experimental-test-coverage`: 93.7% of lines. Calculation, planning, rate, service and state modules are 95–100%; `validation.js` is 49% (unused helpers and DOM listeners). `ui.js`, `main.js` and `prompt.js` are not loaded by the tests.
 - `npm run build`: built.
 - Headless Chrome at 1280px and 390px: input updates results, entries survive reload, clear works, no console errors, no sideways scrolling on mobile.
-- ESLint: 3 errors, all in `test/calculations.test.js`, in lines this work did not change.
+- ESLint (`js`, `test`, `build.js`): 7 errors, 3 in `test/calculations.test.js` and 4 in `build.js`, none in lines this work changed.
 
 ## Figures checked against sources
 
