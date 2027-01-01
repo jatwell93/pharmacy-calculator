@@ -153,5 +153,6 @@ dist
 # Development and test directories (not needed in production)
 dev/
 test/
+temp/
 
 # End of https://www.toptal.com/developers/gitignore/api/node,remix+netlify
