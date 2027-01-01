@@ -125,6 +125,9 @@ test("damaged or blocked storage falls back to defaults", () => {
   storage.setItem("pharmiq:store:v1", JSON.stringify({ services: { idaa: { cur: -4, extra: 1 } } }));
   assert.strictEqual(loadState(storage).services.idaa.cur, 0);
 
+  storage.setItem("pharmiq:store:v1", '{"services":{"constructor":{"cur":1},"__proto__":{"cur":1}}}');
+  assert.strictEqual(loadState(storage).services.idaa.cur, 2);
+
   const blocked = {
     getItem: () => { throw new Error("blocked"); },
     setItem: () => { throw new Error("full"); },

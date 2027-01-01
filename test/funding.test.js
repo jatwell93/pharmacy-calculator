@@ -210,6 +210,26 @@ test("sponsor programs sit in their own part", () => {
   near(run("sp-leqvio-injection", { cur: 1, pot: 3 }).additional, 23 * 2 * 12);
 });
 
+test("every sponsor payment on the sheet is listed", () => {
+  const listed = SERVICES.filter((s) => s.part === "sponsor")
+    .map((s) => rateOn(s.rates[0], DATE).amount)
+    .sort((a, b) => a - b);
+  const sheet = [
+    40, 10, // SteQeyma or Yuflyma, Omlyclo
+    5, 10, // Prolia, Corora
+    10, 7, 7, // Brintellix, Nurofen Plus, Nurofen Cold and Flu
+    20, 35, 50, // genetic screening, three sizes
+    15, 7, 30, 23, // Leqvio: PBS first, PBS later, private, injection
+    10, 17.5, 25, // Medmate, vaccination, Symbicort
+    15, 15, // CML, MS
+    10, 20, // Xolair
+    25, 25, // LiraCare, NovoGro
+    50, 10, // CSU
+    10, 10, // COVID-19 telehealth, respiratory
+  ].sort((a, b) => a - b);
+  assert.deepStrictEqual(listed, sheet);
+});
+
 test("totals are the sum of the items", () => {
   const all = evaluateAll(createState(), DATE);
   near(all.totalCurrent, all.items.reduce((s, i) => s + i.current, 0));
