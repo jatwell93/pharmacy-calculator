@@ -5,6 +5,11 @@ import { servicesData } from "./serviceData.js";
 import { state } from "./state.js";
 import { validateNumericInput } from "./validation.js";
 
+const audFormatter = new Intl.NumberFormat("en-AU", {
+  style: "currency",
+  currency: "AUD",
+});
+
 /**
  * Format a number as Australian currency
  * @param {number} value - The numeric value to format
@@ -26,10 +31,7 @@ export const formatCurrency = (value) => {
     return "$999,999,999.99+";
   }
   
-  return new Intl.NumberFormat("en-AU", {
-    style: "currency",
-    currency: "AUD",
-  }).format(value);
+  return audFormatter.format(value);
 };
 
 /**
@@ -289,8 +291,8 @@ export function generatePayload(userPreferences = {}, rawDataOverride = null) {
   });
 
   const rankedByImpact = [...processedData].sort((a, b) => b.monthlyRevenueImpact - a.monthlyRevenueImpact);
-  const top6Ids = rankedByImpact.slice(0, 6).map((d) => d.id);
-  processedData.forEach((item) => { item.included = top6Ids.includes(item.id); });
+  const top6Ids = new Set(rankedByImpact.slice(0, 6).map((d) => d.id));
+  processedData.forEach((item) => { item.included = top6Ids.has(item.id); });
 
   const topDrivers = rankedByImpact.slice(0, Math.min(8, rankedByImpact.length));
   const includedMonthlyDelta = topDrivers.filter((d) => d.included).reduce((sum, d) => sum + d.monthlyRevenueImpact, 0);

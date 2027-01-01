@@ -173,7 +173,7 @@ async function set(refObj, value) {
   // if null/undefined, initialize as {}
   const root = db || {};
   // When value is an object, clone to avoid accidental mutation
-  let toWrite = value; try { if (value && typeof value === 'object') toWrite = JSON.parse(JSON.stringify(value)); } catch (e) { console.error('localDatabase: deep-clone failed', e); }
+  let toWrite = value; try { if (value && typeof value === 'object') toWrite = structuredClone(value); } catch (e) { console.error('localDatabase: deep-clone failed', e); }
   const newRoot = setAtPath(root, refObj.path, toWrite);
   await writeDb(newRoot);
   return { success: true };
