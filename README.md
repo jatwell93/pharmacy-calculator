@@ -29,7 +29,7 @@ Entries are saved in your browser only. There is no account, backend or API key.
 ## How to Use
 
 1. **Enter what you do now** in the "now" fields. Leave a field blank if it does not apply.
-2. **Set targets** in the "target" fields, and patient fees where you charge them.
+2. **Set targets** in the "target" fields, and patient fees where you charge them. Some fee fields show a market guide (what a few providers advertised on the date shown). It is never counted: research and set your own fee.
 3. **Mark each part as done** as you go. A bar shows your progress and running totals.
 4. **Read the yearly totals:** current, additional and total value.
 5. **Plan:** set a goal, work through the next best actions, then print a tracker or copy the prompt.

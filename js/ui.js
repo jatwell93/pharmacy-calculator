@@ -6,6 +6,7 @@ import { RATES, SOURCES, CHECKED, rateOn } from "./rates.js";
 import { evaluateAll, formatCurrency, today } from "./calculations.js";
 import { forecast, rankOpportunities, compareBenchmarks, targets, totalsAnnouncement } from "./planning.js";
 import { BENCHMARK_LABEL } from "./benchmarks.js";
+import { FEE_GUIDES, GUIDE_SOURCES, GUIDES_CHECKED } from "./guides.js";
 import { setValue, setSetting, saveState, clearState } from "./state.js";
 import { clampNotice, readPreference } from "./validation.js";
 
@@ -59,18 +60,37 @@ function rateSummary(service) {
   return `${amounts} · ${sources.map(sourceLink).join(", ")} · checked ${longDate(CHECKED)}`;
 }
 
+const guideRange = ({ low, high }) => (low === high ? `${low}` : `${low}–${high}`);
+
+/** The market guide line for a service, or nothing if no price was found. */
+function guideText(service) {
+  const guide = FEE_GUIDES[service.id];
+  if (!guide) return "";
+  const range = guide.low === guide.high ? `about $${guide.low}` : `$${guide.low}–$${guide.high}`;
+  const links = guide.sources
+    .map((key) => {
+      const { label, url } = GUIDE_SOURCES[key];
+      return `<a class="source-link" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)}</a>`;
+    })
+    .join(", ");
+  const note = guide.note ? ` ${escapeHTML(guide.note)}` : "";
+  return `<p class="service-meta">Market guide: ${range} per ${escapeHTML(guide.per)} (${links}; checked ${longDate(GUIDES_CHECKED)}).${note} It is not counted: research and enter your own fee, as prices differ between pharmacies and areas.</p>`;
+}
+
 function field(service, input, value) {
   const id = `${service.id}-${input.key}`;
   const data = `id="${id}" data-service="${service.id}" data-key="${input.key}"`;
   if (input.type === "checkbox") {
     return `<label class="field field--check" for="${id}"><input type="checkbox" ${data} ${value ? "checked" : ""}> ${escapeHTML(input.label)}</label>`;
   }
+  const guide = input.key.startsWith("fee") ? FEE_GUIDES[service.id] : null;
+  const hint = guide ? `placeholder="e.g. ${guideRange(guide)}"` : "";
   const control =
     input.type === "select"
       ? `<select class="input" ${data}>${input.options
           .map(([option, label]) => `<option value="${option}" ${option === value ? "selected" : ""}>${escapeHTML(label)}</option>`)
           .join("")}</select>`
-      : `<input type="number" inputmode="decimal" class="calc-input" min="0" ${input.max ? `max="${input.max}"` : ""} ${data} value="${value || ""}">`;
+      : `<input type="number" inputmode="decimal" class="calc-input" min="0" ${input.max ? `max="${input.max}"` : ""} ${data} ${hint} value="${value || ""}">`;
   return `<div class="field"><label for="${id}">${escapeHTML(input.label)}</label>${control}</div>`;
 }
 
@@ -86,6 +106,7 @@ function serviceBlock(service, values) {
       </div>
       <p class="service-meta">${rateSummary(service)}</p>
       <div class="service-inputs">${service.inputs.map((i) => field(service, i, values[i.key])).join("")}</div>
+      ${guideText(service)}
       ${service.note ? `<p class="service-meta">${escapeHTML(service.note)}</p>` : ""}
       <p class="service-flag" id="flag-${service.id}" hidden></p>
     </article>`;
