@@ -70,7 +70,7 @@ function field(service, input, value) {
       ? `<select class="input" ${data}>${input.options
           .map(([option, label]) => `<option value="${option}" ${option === value ? "selected" : ""}>${escapeHTML(label)}</option>`)
           .join("")}</select>`
-      : `<input type="number" inputmode="decimal" class="calc-input" min="0" ${input.max ? `max="${input.max}"` : ""} ${data} value="${value}">`;
+      : `<input type="number" inputmode="decimal" class="calc-input" min="0" ${input.max ? `max="${input.max}"` : ""} ${data} value="${value || ""}">`;
   return `<div class="field"><label for="${id}">${escapeHTML(input.label)}</label>${control}</div>`;
 }
 
@@ -202,6 +202,9 @@ export function renderResults(state) {
   setText("total-current-value", formatCurrency(result.totalCurrent));
   setText("total-additional-value", formatCurrency(result.totalAdditional));
   setText("total-potential-value", formatCurrency(result.totalCurrent + result.totalAdditional));
+  setText("running-current", formatCurrency(result.totalCurrent));
+  setText("running-additional", formatCurrency(result.totalAdditional));
+  setText("running-total", formatCurrency(result.totalCurrent + result.totalAdditional));
   renderServiceResults(result);
   renderGoal(state, result);
   renderNextActions(result);

@@ -13,6 +13,7 @@ import { copyPrompt, previewPlan, closePreview } from "./prompt.js";
 import { appendDisclaimerTo } from "./disclaimer.js";
 import { setupInputValidation } from "./validation.js";
 import { setupTracker } from "./tracker-ui.js";
+import { setupProgress } from "./progress.js";
 
 /** Reading window.localStorage throws when the browser blocks storage. */
 function browserStorage() {
@@ -85,6 +86,7 @@ function initializeApp() {
   setupTracker(state, storage);
   setupInputValidation();
   initializePartsAccordion();
+  setupProgress(state, storage);
   openDisclosuresForPrint();
 
   document.getElementById("copy-debug")?.addEventListener("click", () => copyDebugInfo(state));

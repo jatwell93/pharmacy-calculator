@@ -8,7 +8,7 @@
     "start": "node build.js && node dev/local-server.js",
     "build": "node build.js",
     "lint": "eslint .",
-    "test": "node --test test/calculations.test.js test/funding.test.js test/planning.test.js test/hardening.test.js test/tracker.test.js"
+    "test": "node --test test/calculations.test.js test/funding.test.js test/planning.test.js test/hardening.test.js test/tracker.test.js test/progress.test.js"
   },
   "keywords": [
     "pharmacy",

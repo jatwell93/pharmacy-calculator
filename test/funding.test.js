@@ -208,7 +208,7 @@ test("rural allowance follows the 2026-27 matrix", () => {
 });
 
 test("biologics use sheet payments; margin counts only once confirmed", () => {
-  const base = { originator: 2, biosimilar: 5, program: 1 };
+  const base = { originator: 2, biosimilar: 5, program: 1, margin: 681.2 };
   near(run("adalimumab", base).additional, 4 * 60);
   near(run("etanercept", base).additional, 4 * 10);
   near(run("adalimumab", { ...base, useMargin: true }).additional, 4 * 60 + 2 * 681.2);

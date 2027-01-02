@@ -83,7 +83,7 @@ const domId = (measureId, field) => `tracker-${measureId.replace(":", "-")}-${fi
 function numberField(measure, key, label, value, field) {
   const id = domId(measure.id, field);
   return `<div class="field"><label for="${id}">${label}</label>
-    <input type="number" inputmode="decimal" class="calc-input" min="0" id="${id}" data-service="${measure.serviceId}" data-key="${key}" value="${value}"></div>`;
+    <input type="number" inputmode="decimal" class="calc-input" min="0" id="${id}" data-service="${measure.serviceId}" data-key="${key}" value="${value || ""}"></div>`;
 }
 
 function selectField(goal, field, label, options) {
@@ -192,7 +192,7 @@ function syncTwins(state, edited) {
   const { service, key } = edited.dataset;
   const value = state.services[service][key];
   for (const input of document.querySelectorAll(`input[type="number"][data-service="${service}"][data-key="${key}"]`)) {
-    if (input !== edited) input.value = value;
+    if (input !== edited) input.value = value || "";
   }
 }
 

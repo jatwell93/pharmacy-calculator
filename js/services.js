@@ -19,11 +19,12 @@ export const PARTS = {
   support: "Aged care and rural support",
 };
 
-const num = (key, label, def = 0, extra = {}) => ({ key, label, type: "number", def, ...extra });
+// Numbers start at 0 and show as blank: the calculator holds only what the user enters.
+const num = (key, label, extra = {}) => ({ key, label, type: "number", def: 0, ...extra });
 const select = (key, label, options, def) => ({ key, label, type: "select", options, def });
-const pair = (curKey, potKey, label, cur = 0, pot = 0) => [
-  num(curKey, `${label}: now`, cur),
-  num(potKey, `${label}: target`, pot, { from: curKey }),
+const pair = (curKey, potKey, label) => [
+  num(curKey, `${label}: now`),
+  num(potKey, `${label}: target`, { from: curKey }),
 ];
 
 export const QSPP_DATE = "2027-07-01";
@@ -37,12 +38,12 @@ const QSPP = `QSPP accreditation is required from ${QSPP_FROM}.`;
 const VIC_NOTE = "Victoria only. Pharmacies must not charge the patient.";
 
 /** A count of services or patients, with an optional funded rate and patient fee. */
-function std({ id, name, part, rate, unit, perYear = 1, cur = 0, pot = 0, fee, cap, note, bench }) {
-  const inputs = pair("cur", "pot", unit, cur, pot);
+function std({ id, name, part, rate, unit, perYear = 1, fee, cap, note, bench }) {
+  const inputs = pair("cur", "pot", unit);
   if (fee) {
     inputs.push(
-      num("feeCur", "Patient fee now ($)", fee[0]),
-      num("feePot", "Patient fee target ($)", fee[1]),
+      num("feeCur", "Patient fee now ($)"),
+      num("feePot", "Patient fee target ($)"),
     );
   }
   return {
@@ -66,11 +67,11 @@ function std({ id, name, part, rate, unit, perYear = 1, cur = 0, pot = 0, fee, c
   };
 }
 
-const vaccine = (id, name, fees, cur, pot) =>
-  std({ id, name, part: "part2", unit: "Vaccines a year", cur, pot, fee: fees });
+const vaccine = (id, name) =>
+  std({ id, name, part: "part2", unit: "Vaccines a year", fee: true });
 
-const privateService = (id, name, fees, cur, pot) =>
-  std({ id, name, part: "part3", unit: "Services a month", perYear: 12, cur, pot, fee: fees });
+const privateService = (id, name) =>
+  std({ id, name, part: "part3", unit: "Services a month", perYear: 12, fee: true });
 
 const sponsor = (id, name, unit, rate) =>
   std({
@@ -83,6 +84,7 @@ const sponsor = (id, name, unit, rate) =>
     note: "Company-funded. Needs enrolment and can change or end at any time.",
   });
 
+const NEW_PATIENT_PICKUPS = 3;
 const patientKeys = Array.from({ length: CAPS.stagedPatients }, (_, i) => `p${i + 1}`);
 
 const stagedSupply = {
@@ -91,9 +93,9 @@ const stagedSupply = {
   part: "part1",
   note: `Up to ${CAPS.stagedPatients} patients a month. Enter weekly pickups for each current patient. ${QSPP}`,
   inputs: [
-    ...patientKeys.map((key, i) => num(key, `Patient ${String.fromCharCode(65 + i)}: pickups a week`, 0, { max: 7 })),
-    num("potPatients", "Patients: target", 0, { max: CAPS.stagedPatients }),
-    num("potPickups", "Pickups a week for each new patient", 3, { max: 7 }),
+    ...patientKeys.map((key, i) => num(key, `Patient ${String.fromCharCode(65 + i)}: pickups a week`, { max: 7 })),
+    num("potPatients", "Patients: target", { max: CAPS.stagedPatients }),
+    num("potPickups", "Pickups a week for each new patient (3 if blank)", { max: 7 }),
   ],
   rates: ["staged-first", "staged-extra"],
   calc(v, r) {
@@ -104,7 +106,7 @@ const stagedSupply = {
     const extra = Math.max(0, Math.min(v.potPatients, CAPS.stagedPatients) - active.length);
     return {
       current,
-      additional: extra * weekly(v.potPickups) * 52,
+      additional: extra * weekly(v.potPickups || NEW_PATIENT_PICKUPS) * 52,
       funded: { staged: current },
     };
   },
@@ -120,8 +122,8 @@ const medschecks = {
   part: "part1",
   note: `Capped at ${CAPS.medschecksPerMonth} a month for both combined. ${QSPP}`,
   inputs: [
-    ...pair("mcCur", "mcPot", "MedsChecks a month", 5, 10),
-    ...pair("dmcCur", "dmcPot", "Diabetes MedsChecks a month", 1, 10),
+    ...pair("mcCur", "mcPot", "MedsChecks a month"),
+    ...pair("dmcCur", "dmcPot", "Diabetes MedsChecks a month"),
   ],
   rates: ["medscheck", "diabetes-medscheck"],
   calc(v, r) {
@@ -145,8 +147,8 @@ const hmr = {
   part: "part1",
   note: `Capped at ${CAPS.hmrPerMonth} a month. Enter the share paid to a third-party reviewer, if any.`,
   inputs: [
-    ...pair("cur", "pot", "Reviews a month", 1, 30),
-    num("share", "% paid to third party", 0, { max: 100 }),
+    ...pair("cur", "pot", "Reviews a month"),
+    num("share", "% paid to third party", { max: 100 }),
   ],
   rates: ["hmr"],
   calc(v, r) {
@@ -168,8 +170,8 @@ const qum = {
   },
 };
 
-const odt = (id, name, rate, perYear, unit, cur, pot) =>
-  std({ id, name, part: "part1", rate, unit, perYear, cur, pot });
+const odt = (id, name, rate, perYear, unit) =>
+  std({ id, name, part: "part1", rate, unit, perYear });
 
 const THN_PRODUCTS = [
   ["nyxoid-1", "Nyxoid, 1 pack"],
@@ -188,7 +190,7 @@ const thn = {
   inputs: [
     select("product", "Product", THN_PRODUCTS, "nyxoid-1"),
     num("cost", "Your cost price ($)"),
-    ...pair("cur", "pot", "Supplies a month", 0, 4),
+    ...pair("cur", "pot", "Supplies a month"),
   ],
   rates: THN_PRODUCTS.map(([key]) => `thn-${key}`),
   calc(v, r) {
@@ -203,7 +205,7 @@ const nipvip = {
   part: "part2",
   note: "COVID-19 vaccines are now claimed here, under NIPVIP eligibility rules. Under-5 payments are per patient per day, and state age rules apply.",
   inputs: [
-    ...pair("cur", "pot", "Age 5 and over, vaccines a year", 50, 300),
+    ...pair("cur", "pot", "Age 5 and over, vaccines a year"),
     ...pair("u1Cur", "u1Pot", "Under 5, one vaccine (visits a year)"),
     ...pair("u2Cur", "u2Pot", "Under 5, two vaccines (visits a year)"),
     ...pair("u3Cur", "u3Pot", "Under 5, three or more (visits a year)"),
@@ -230,8 +232,8 @@ const vicUtiOcp = {
   part: "part3",
   note: `${VIC_NOTE} Consultations you claim under the national women's health trial are taken out of the Victorian count. The trial fee is not yet confirmed, so it is not added.`,
   inputs: [
-    ...pair("utiCur", "utiPot", "UTI a month", 1, 4),
-    ...pair("ocpCur", "ocpPot", "Contraception a month", 1, 4),
+    ...pair("utiCur", "utiPot", "UTI a month"),
+    ...pair("ocpCur", "ocpPot", "Contraception a month"),
     ...pair("trialCur", "trialPot", "Of these, claimed under the national trial"),
   ],
   rates: ["vic-consult", "womens-trial"],
@@ -243,8 +245,8 @@ const vicUtiOcp = {
   },
 };
 
-const vicConsult = (id, name, cur, pot) =>
-  std({ id, name, part: "part3", rate: "vic-consult", unit: "Consultations a month", perYear: 12, cur, pot, note: VIC_NOTE });
+const vicConsult = (id, name) =>
+  std({ id, name, part: "part3", rate: "vic-consult", unit: "Consultations a month", perYear: 12, note: VIC_NOTE });
 
 const acop = {
   id: "acop",
@@ -292,7 +294,7 @@ const rpma = {
 };
 
 /** Biologic patients: program payments from the sheet, margin only if the user confirms it. */
-function biologic(id, name, brands, paymentRates, marginRate, defaultMargin) {
+function biologic(id, name, brands, paymentRates, marginRate) {
   return {
     id,
     name,
@@ -302,7 +304,7 @@ function biologic(id, name, brands, paymentRates, marginRate, defaultMargin) {
       num("originator", "Reference brand patients"),
       num("biosimilar", "Biosimilar patients"),
       num("program", "Enrolled in a program"),
-      num("margin", "Your margin estimate per patient ($)", defaultMargin),
+      num("margin", "Your margin estimate per patient ($)"),
       { key: "useMargin", label: "Include my margin estimate", type: "checkbox", def: false },
     ],
     rates: [...paymentRates, marginRate],
@@ -326,65 +328,65 @@ function biologic(id, name, brands, paymentRates, marginRate, defaultMargin) {
 export const SERVICES = [
   std({
     id: "daa-eligible", name: "DAA - eligible", part: "part1", rate: "daa", unit: "Patients each week",
-    perYear: 52, cur: 80, pot: 90, fee: [5, 7.7], cap: CAPS.daaPerWeek, bench: "daa",
+    perYear: 52, fee: true, cap: CAPS.daaPerWeek, bench: "daa",
     note: `Funding is capped at ${CAPS.daaPerWeek} a week (base). One visit per patient per week. ${QSPP}`,
   }),
   std({
     id: "daa-private", name: "DAA - private", part: "part1", unit: "Patients each week",
-    perYear: 52, cur: 10, pot: 20, fee: [5, 7.7],
+    perYear: 52, fee: true,
   }),
-  std({ id: "idaa", name: "IDAA", part: "part1", rate: "idaa", unit: "Patients each week", perYear: 52, cur: 2, pot: 20, bench: "idaa" }),
+  std({ id: "idaa", name: "IDAA", part: "part1", rate: "idaa", unit: "Patients each week", perYear: 52, bench: "idaa" }),
   stagedSupply,
   medschecks,
   hmr,
-  std({ id: "hmr-f1", name: "HMR first follow-up", part: "part1", rate: "hmr-f1", unit: "Reviews a month", perYear: 12, pot: 15 }),
-  std({ id: "hmr-f2", name: "HMR second follow-up", part: "part1", rate: "hmr-f2", unit: "Reviews a month", perYear: 12, pot: 7 }),
+  std({ id: "hmr-f1", name: "HMR first follow-up", part: "part1", rate: "hmr-f1", unit: "Reviews a month", perYear: 12 }),
+  std({ id: "hmr-f2", name: "HMR second follow-up", part: "part1", rate: "hmr-f2", unit: "Reviews a month", perYear: 12 }),
   std({ id: "rmmr", name: "RMMRs", part: "part1", rate: "rmmr", unit: "Reviews a year", note: "Only for Australian Government-funded aged care facilities." }),
   std({ id: "rmmr-f1", name: "RMMR first follow-up", part: "part1", rate: "rmmr-f1", unit: "Reviews a year" }),
   std({ id: "rmmr-f2", name: "RMMR second follow-up", part: "part1", rate: "rmmr-f2", unit: "Reviews a year" }),
   qum,
   // Oral dosing is 7 daily doses a week.
-  odt("odt-oral", "Opioid dependence supply (oral)", "odt-day", 7 * 52, "Patients dosed daily", 5, 10),
-  odt("odt-weekly", "Opioid dependence injection (weekly)", "odt-injection", 52, "Patients", 0, 1),
-  odt("odt-monthly", "Opioid dependence injection (monthly)", "odt-injection", 12, "Patients", 0, 1),
+  odt("odt-oral", "Opioid dependence supply (oral)", "odt-day", 7 * 52, "Patients dosed daily"),
+  odt("odt-weekly", "Opioid dependence injection (weekly)", "odt-injection", 52, "Patients"),
+  odt("odt-monthly", "Opioid dependence injection (monthly)", "odt-injection", 12, "Patients"),
   thn,
 
   nipvip,
-  vaccine("flu-comm", "Flu, community patients", [29, 29], 500, 700),
-  vaccine("flu-corp", "Flu, corporate program", [20, 20], 50, 70),
-  vaccine("mmr", "MMR", [20, 20], 0, 10),
-  vaccine("dtpa", "dTpa", [55, 55], 0, 50),
-  vaccine("dtpa-polio", "dTpa and poliovirus", [0, 55], 0, 10),
-  vaccine("polio", "Poliomyelitis", [0, 40], 0, 10),
-  vaccine("cholera", "Cholera", [0, 90], 0, 5),
-  vaccine("haemophilus", "Haemophilus influenzae type B", [0, 45], 0, 10),
-  vaccine("meningococcal", "Meningococcal", [20, 20], 0, 10),
-  vaccine("pneumococcal", "Pneumococcal", [20, 20], 0, 50),
-  vaccine("hepa", "Hepatitis A", [0, 70], 0, 10),
-  vaccine("shingles", "Shingles", [20, 220], 0, 20),
-  vaccine("hepb", "Hepatitis B", [20, 20], 0, 20),
-  vaccine("hpv", "HPV", [20, 20], 0, 100),
-  vaccine("varicella", "Varicella", [0, 65], 0, 10),
-  vaccine("rsv", "RSV", [0, 300], 0, 20),
+  vaccine("flu-comm", "Flu, community patients"),
+  vaccine("flu-corp", "Flu, corporate program"),
+  vaccine("mmr", "MMR"),
+  vaccine("dtpa", "dTpa"),
+  vaccine("dtpa-polio", "dTpa and poliovirus"),
+  vaccine("polio", "Poliomyelitis"),
+  vaccine("cholera", "Cholera"),
+  vaccine("haemophilus", "Haemophilus influenzae type B"),
+  vaccine("meningococcal", "Meningococcal"),
+  vaccine("pneumococcal", "Pneumococcal"),
+  vaccine("hepa", "Hepatitis A"),
+  vaccine("shingles", "Shingles"),
+  vaccine("hepb", "Hepatitis B"),
+  vaccine("hpv", "HPV"),
+  vaccine("varicella", "Varicella"),
+  vaccine("rsv", "RSV"),
 
-  std({ id: "app-enrol", name: "App enrolments", part: "part3", rate: "app-enrol", unit: "Active patients", cur: 100, pot: 150, note: "No source found for this payment, so it is not counted." }),
+  std({ id: "app-enrol", name: "App enrolments", part: "part3", rate: "app-enrol", unit: "Active patients", note: "No source found for this payment, so it is not counted." }),
   vicUtiOcp,
-  vicConsult("vic-skin", "Skin condition consultations (VIC)", 0, 10),
-  vicConsult("vic-other", "Other health-condition consultations, e.g. pain or reflux (VIC)", 0, 0),
+  vicConsult("vic-skin", "Skin condition consultations (VIC)"),
+  vicConsult("vic-other", "Other health-condition consultations, e.g. pain or reflux (VIC)"),
   std({
     id: "vic-travel", name: "Travel and other vaccination consultations (VIC)", part: "part3", rate: "vic-consult",
-    unit: "Consultations a month", perYear: 12, cur: 1, pot: 4, fee: [35, 35],
+    unit: "Consultations a month", perYear: 12, fee: true,
     note: "Victoria only. $20 for giving an approved vaccine; you may also charge a fee. Enter vaccine prices under Vaccinations.",
   }),
-  privateService("injection", "Administering medicines by injection", [25, 25], 1, 4),
-  privateService("absence-cert", "Absence from work certificates", [35, 35], 2, 10),
-  privateService("weight", "Weight management programs", [0, 50], 0, 5),
-  privateService("sleep", "Sleep studies", [0, 100], 0, 2),
-  privateService("woundcare", "Wound care", [25, 25], 0, 4),
-  privateService("delivery", "Home deliveries", [0, 10], 0, 20),
+  privateService("injection", "Administering medicines by injection"),
+  privateService("absence-cert", "Absence from work certificates"),
+  privateService("weight", "Weight management programs"),
+  privateService("sleep", "Sleep studies"),
+  privateService("woundcare", "Wound care"),
+  privateService("delivery", "Home deliveries"),
 
-  biologic("adalimumab", "Adalimumab", "Hadlima or Amgevita", ["pp-adalimumab-first", "pp-adalimumab-follow"], "margin-adalimumab", 681.2),
-  biologic("etanercept", "Etanercept", "Enbrel", ["pp-enbrel"], "margin-etanercept", 790.27),
+  biologic("adalimumab", "Adalimumab", "Hadlima or Amgevita", ["pp-adalimumab-first", "pp-adalimumab-follow"], "margin-adalimumab"),
+  biologic("etanercept", "Etanercept", "Enbrel", ["pp-enbrel"], "margin-etanercept"),
 
   sponsor("sp-celltrion", "SteQeyma or Yuflyma enrolment", "Patients a month", "pp-celltrion-first"),
   sponsor("sp-omlyclo", "Omlyclo enrolment", "Patients a month", "pp-omlyclo"),

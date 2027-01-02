@@ -4,6 +4,7 @@ import assert from "node:assert";
 import { createState, setValue, setSetting, saveState, loadState, clearState } from "../js/state.js";
 import { evaluateAll } from "../js/calculations.js";
 import { forecast, rankOpportunities, compareBenchmarks, targets } from "../js/planning.js";
+import { exampleState } from "./example-store.js";
 
 const near = (actual, expected, tolerance = 0.005) =>
   assert.ok(Math.abs(actual - expected) < tolerance, `expected ${expected}, got ${actual}`);
@@ -68,7 +69,7 @@ test("forecast marks July 2027 without assuming new rates", () => {
 // ---- Phase 5: opportunities and targets ----
 
 test("opportunities are ranked by capped dollar value", () => {
-  const ranked = rankOpportunities(evaluateAll(createState(), "2027-01-01"));
+  const ranked = rankOpportunities(evaluateAll(exampleState(), "2027-01-01"));
   assert.ok(ranked.length > 3);
   assert.ok(ranked.every((item) => item.additional > 0));
   for (let i = 1; i < ranked.length; i++) {
@@ -115,18 +116,18 @@ test("entries are remembered and can be cleared", () => {
   assert.strictEqual(loaded.goal, 250000);
 
   clearState(storage);
-  assert.strictEqual(loadState(storage).services.idaa.cur, 2);
+  assert.strictEqual(loadState(storage).services.idaa.cur, 0);
 });
 
 test("damaged or blocked storage falls back to defaults", () => {
   const storage = memoryStorage();
   storage.setItem("pharmiq:store:v1", "{not json");
-  assert.strictEqual(loadState(storage).services.idaa.cur, 2);
+  assert.strictEqual(loadState(storage).services.idaa.cur, 0);
   storage.setItem("pharmiq:store:v1", JSON.stringify({ services: { idaa: { cur: -4, extra: 1 } } }));
   assert.strictEqual(loadState(storage).services.idaa.cur, 0);
 
   storage.setItem("pharmiq:store:v1", '{"services":{"constructor":{"cur":1},"__proto__":{"cur":1}}}');
-  assert.strictEqual(loadState(storage).services.idaa.cur, 2);
+  assert.strictEqual(loadState(storage).services.idaa.cur, 0);
 
   const blocked = {
     getItem: () => { throw new Error("blocked"); },
@@ -135,5 +136,5 @@ test("damaged or blocked storage falls back to defaults", () => {
   };
   assert.doesNotThrow(() => saveState(createState(), blocked));
   assert.doesNotThrow(() => clearState(blocked));
-  assert.strictEqual(loadState(blocked).services.idaa.cur, 2);
+  assert.strictEqual(loadState(blocked).services.idaa.cur, 0);
 });
