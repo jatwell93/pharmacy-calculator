@@ -32,8 +32,8 @@ export const SOURCES = {
     url: "https://www.health.vic.gov.au/primary-care/community-pharmacist-program-resources-for-pharmacists",
   },
   trial: {
-    label: "Women's health trial announcement",
-    url: "https://www.health.gov.au/ministers/the-hon-mark-butler-mp/media/womens-health-trial-to-expand-access-to-cheaper-medicines",
+    label: "Pharmacy Guild: Women's Health Trial",
+    url: "https://www.guild.org.au/resources/health-services/womens-health",
   },
   pharmaPrograms: {
     label: "PharmaPrograms sheet, 1 July 2026",
@@ -115,7 +115,7 @@ export const RATES = {
   "vic-consult": rate("Victorian consultation payment", "vic", confirmed(20)),
   "womens-trial": rate("National women's health trial consultation", "trial", {
     amount: null,
-    from: "2027-01-01",
+    from: "2027-02-01",
     to: null,
     status: "unconfirmed",
   }),

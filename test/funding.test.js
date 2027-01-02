@@ -180,7 +180,7 @@ test("Victorian health-condition consultations pay $20 with no patient fee", () 
 test("trial consultations are not counted twice", () => {
   const r = run("vic-uti-ocp", {
     utiCur: 3, ocpCur: 2, utiPot: 3, ocpPot: 2, trialCur: 4, trialPot: 4,
-  });
+  }, "2027-02-01");
   near(r.current, 20 * 1 * 12);
   assert.deepStrictEqual(r.excluded, ["womens-trial"]);
   assert.strictEqual(run("vic-uti-ocp", { utiCur: 1, ocpCur: 0, trialCur: 9 }).current, 0);

@@ -301,7 +301,8 @@
                             </button>
                         </h2>
                         <div id="faq-body-1" class="hidden p-6 border-t border-light text-secondary leading-relaxed bg-surface-alt" aria-labelledby="faq-heading-1">
-                            <p>Enter what you do now in the <span class="font-semibold text-brand-navy">"now"</span> fields and what you are aiming for in the <span class="font-semibold text-brand-navy">"target"</span> fields. Leave a field blank if it does not apply. At the foot of each part, choose "Mark part as done" to track your progress.</p>
+                            <p>Enter what you do now in the <span class="font-semibold text-brand-navy">&quot;now&quot;</span> fields and what you are aiming for in the <span class="font-semibold text-brand-navy">&quot;target&quot;</span> fields. Leave a field blank if it does not apply. At the foot of each part, choose "Mark part as done" to track your progress.</p>
+                            <p class="mt-3">Totals are yearly. <span class="font-semibold text-brand-navy">Current</span> is what you earn now, <span class="font-semibold text-brand-navy">Additional</span> is the extra if you reach your targets, and <span class="font-semibold text-brand-navy">Total</span> is both together. You can also set a yearly goal and see a 2027 forecast, your next best actions and how you compare with national averages.</p>
                         </div>
                     </div>
                     <div class="bg-white border border-light rounded-md overflow-hidden transition-all hover-border-teal">
@@ -320,14 +321,85 @@
                     <div class="bg-white border border-light rounded-md overflow-hidden transition-all hover-border-teal">
                         <h2 id="faq-heading-3">
                             <button type="button" class="flex items-center justify-between w-full p-6 font-semibold text-secondary bg-white hover-bg-surface-alt gap-3 text-left transition-all font-heading" data-accordion-target="#faq-body-3" aria-expanded="false" aria-controls="faq-body-3">
-                                Is it suitable for pharmacies outside Australia?
+                                Where do the rates come from?
                                 <svg data-accordion-icon class="w-5 h-5 shrink-0 text-brand-teal" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m18 15-6-6-6 6" />
                                 </svg>
                             </button>
                         </h2>
                         <div id="faq-body-3" class="hidden p-6 border-t border-light text-secondary leading-relaxed bg-surface-alt" aria-labelledby="faq-heading-3">
-                            <p>The calculator uses Australian rates. State consultation services are <span class="font-semibold text-brand-navy">Victoria only</span>; other states are not yet covered.</p>
+                            <p>Open <span class="font-semibold text-brand-navy">Rates and sources</span> above to see each rate, the dates it applies, its status, its source and when it was last checked. Rates change, so confirm the current rules at the source before you act.</p>
+                            <p class="mt-3">National averages come from the 8CPA community pharmacy programs dataset (to November 2026). They average the pharmacies that claimed, not all pharmacies.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-light rounded-md overflow-hidden transition-all hover-border-teal">
+                        <h2 id="faq-heading-4">
+                            <button type="button" class="flex items-center justify-between w-full p-6 font-semibold text-secondary bg-white hover-bg-surface-alt gap-3 text-left transition-all font-heading" data-accordion-target="#faq-body-4" aria-expanded="false" aria-controls="faq-body-4">
+                                Why is something I entered not in the totals?
+                                <svg data-accordion-icon class="w-5 h-5 shrink-0 text-brand-teal" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m18 15-6-6-6 6" />
+                                </svg>
+                            </button>
+                        </h2>
+                        <div id="faq-body-4" class="hidden p-6 border-t border-light text-secondary leading-relaxed bg-surface-alt" aria-labelledby="faq-heading-4">
+                            <p>Funding caps apply: DAA 90 a week, MedsChecks and Diabetes MedsChecks 20 a month combined, Home Medicines Reviews 30 a month and Staged Supply 15 patients a month. Patient fees you enter for eligible DAAs still count above the DAA cap.</p>
+                            <p class="mt-3">Amounts without a confirmed rate, such as app enrolments and the national women's health trial, are left out. A biologic dispensing margin counts only if you enter your own estimate and tick the box to include it. The aged care on-site pharmacist payment is shown on its own, because it pays for a pharmacist's time.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-light rounded-md overflow-hidden transition-all hover-border-teal">
+                        <h2 id="faq-heading-5">
+                            <button type="button" class="flex items-center justify-between w-full p-6 font-semibold text-secondary bg-white hover-bg-surface-alt gap-3 text-left transition-all font-heading" data-accordion-target="#faq-body-5" aria-expanded="false" aria-controls="faq-body-5">
+                                What is changing in 2027?
+                                <svg data-accordion-icon class="w-5 h-5 shrink-0 text-brand-teal" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m18 15-6-6-6 6" />
+                                </svg>
+                            </button>
+                        </h2>
+                        <div id="faq-body-5" class="hidden p-6 border-t border-light text-secondary leading-relaxed bg-surface-alt" aria-labelledby="faq-heading-5">
+                            <p>From 1 January, NIPVIP covers children under 5. State and territory rules on which ages you may vaccinate still apply.</p>
+                            <p class="mt-3">From 1 February, a 12-month national women's health trial funds pharmacist consultations for urinary tract infections and contraception. The amount paid to pharmacies is not confirmed here, so it is not added.</p>
+                            <p class="mt-3">From 1 July, you need current Quality and Safety Pharmacy Program (QSPP) accreditation for 8CPA programs. Rates may also change with indexation; the forecast carries current rates forward.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-light rounded-md overflow-hidden transition-all hover-border-teal">
+                        <h2 id="faq-heading-6">
+                            <button type="button" class="flex items-center justify-between w-full p-6 font-semibold text-secondary bg-white hover-bg-surface-alt gap-3 text-left transition-all font-heading" data-accordion-target="#faq-body-6" aria-expanded="false" aria-controls="faq-body-6">
+                                What happens to the figures I enter?
+                                <svg data-accordion-icon class="w-5 h-5 shrink-0 text-brand-teal" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m18 15-6-6-6 6" />
+                                </svg>
+                            </button>
+                        </h2>
+                        <div id="faq-body-6" class="hidden p-6 border-t border-light text-secondary leading-relaxed bg-surface-alt" aria-labelledby="faq-heading-6">
+                            <p>They are saved in this browser only and are not sent to us. Choose <span class="font-semibold text-brand-navy">Clear saved entries</span> at the top of the page to remove them, for example on a shared computer. Do not enter patient details.</p>
+                            <p class="mt-3">The action plan prompt contains your figures. They leave your device only if you paste the prompt into an AI assistant, where that provider's privacy terms apply.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-light rounded-md overflow-hidden transition-all hover-border-teal">
+                        <h2 id="faq-heading-7">
+                            <button type="button" class="flex items-center justify-between w-full p-6 font-semibold text-secondary bg-white hover-bg-surface-alt gap-3 text-left transition-all font-heading" data-accordion-target="#faq-body-7" aria-expanded="false" aria-controls="faq-body-7">
+                                How do I get an action plan or track my goals?
+                                <svg data-accordion-icon class="w-5 h-5 shrink-0 text-brand-teal" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m18 15-6-6-6 6" />
+                                </svg>
+                            </button>
+                        </h2>
+                        <div id="faq-body-7" class="hidden p-6 border-t border-light text-secondary leading-relaxed bg-surface-alt" aria-labelledby="faq-heading-7">
+                            <p>Set targets above your current volumes, then choose <span class="font-semibold text-brand-navy">Copy Prompt for Claude or ChatGPT</span> and paste it into your preferred assistant. Check its advice before acting on it.</p>
+                            <p class="mt-3">For your team, use the <span class="font-semibold text-brand-navy">Goal tracker</span> to pick up to five numbers and print a one-page monthly sheet to pin up and fill in.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-light rounded-md overflow-hidden transition-all hover-border-teal">
+                        <h2 id="faq-heading-8">
+                            <button type="button" class="flex items-center justify-between w-full p-6 font-semibold text-secondary bg-white hover-bg-surface-alt gap-3 text-left transition-all font-heading" data-accordion-target="#faq-body-8" aria-expanded="false" aria-controls="faq-body-8">
+                                Is it suitable for pharmacies outside Australia or Victoria?
+                                <svg data-accordion-icon class="w-5 h-5 shrink-0 text-brand-teal" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m18 15-6-6-6 6" />
+                                </svg>
+                            </button>
+                        </h2>
+                        <div id="faq-body-8" class="hidden p-6 border-t border-light text-secondary leading-relaxed bg-surface-alt" aria-labelledby="faq-heading-8">
+                            <p>The calculator uses Australian rates, so it is not suited to pharmacies overseas. In other states and territories the national programs apply, but state consultation services are <span class="font-semibold text-brand-navy">Victoria only</span>.</p>
                         </div>
                     </div>
                 </div>

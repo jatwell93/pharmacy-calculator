@@ -230,7 +230,7 @@ const vicUtiOcp = {
   id: "vic-uti-ocp",
   name: "UTI and contraception consultations (VIC)",
   part: "part3",
-  note: `${VIC_NOTE} Consultations you claim under the national women's health trial are taken out of the Victorian count. The trial fee is not yet confirmed, so it is not added.`,
+  note: `${VIC_NOTE} Consultations you claim under the national women's health trial are taken out of the Victorian count. The trial starts on 1 February 2027. Its fee is not yet confirmed, so it is not added.`,
   inputs: [
     ...pair("utiCur", "utiPot", "UTI a month"),
     ...pair("ocpCur", "ocpPot", "Contraception a month"),
