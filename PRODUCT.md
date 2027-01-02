@@ -22,11 +22,13 @@ Enterprise-grade opportunity analysis exists only for large pharmacy chains; ind
 
 ## Operating Context
 
-- Single-page, four-part guided input flow, each part an accordion of related services:
-  1. Government-Funded Programs (DAA eligible/private, IDAA, Staged Supply, MedsChecks & Diabetes MedsChecks, HMRs and follow-ups, RMMRs and follow-ups, Quality Use of Medicines)
-  2. Vaccinations (COVID-19, NIPVIP, flu community and corporate, MMR, dTpa, polio, cholera, Hib, meningococcal, pneumococcal, and other travel/scheduled vaccines)
-  3. Pharmacy Programs & Services (ODT oral supply and injectable admin, Take Home Naloxone, and related services)
-  4. Biologics Dispensary Opportunity
+- Single-page, six-part guided input flow, each part an accordion of related services:
+  1. Government-funded programs (DAA eligible and private, IDAA, Staged Supply, MedsChecks and Diabetes MedsChecks, HMRs and RMMRs with follow-ups, Quality Use of Medicines, opioid dependence treatment, Take Home Naloxone)
+  2. Vaccinations (NIPVIP including COVID-19 and under 5s, community and corporate flu, and private, travel and scheduled vaccines)
+  3. Pharmacy programs and services (Victorian consultations, app enrolments and private services)
+  4. Biologics (adalimumab and etanercept)
+  5. Sponsor programs (company-funded)
+  6. Aged care and rural support (ACOP and the Regional Pharmacy Maintenance Allowance)
 - The pharmacist enters current and/or potential volumes; the tool computes the revenue opportunity live and formats it as currency.
 - On request it copies a ready-to-run prompt, containing the calculated figures, for pasting into Claude, ChatGPT or another assistant.
 - An FAQ section supports first-time, unassisted visitors.

@@ -18,7 +18,7 @@
     "business-planning"
   ],
   "author": "",
-  "license": "MIT",
+  "license": "MPL-2.0",
   "engines": {
     "node": ">=18"
   },
