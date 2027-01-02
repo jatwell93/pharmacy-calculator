@@ -20,18 +20,19 @@ export const GUIDE_SOURCES = {
   knox: source("Knox Council", "https://www.knox.vic.gov.au/flu-vaccinations-workplace"),
   crawfords: source("Crawfords Pharmacy", "https://www.crawfordspharmacy.com.au/services.html"),
   manlyWest: source("Manly West Pharmacy", "https://manlywestpharmacy.com.au/webster-packing-and-school-packs/"),
-  qoctor: source("Qoctor", "https://www.qoctor.com.au/pharmacy-medical-certificate/"),
+  priceline: source("Priceline Pharmacy", "https://www.priceline.com.au/pharmacy-services"),
 };
 
 const guide = (low, high, per, sources, note) => ({ low, high, per, sources, note });
 const dose = (low, high, sources, note) => guide(low, high, "dose", sources, note);
+const PRICELINE_DATE = "Priceline price as at January 2026.";
 const daa = guide(5, 5, "patient a week", ["crawfords", "manlyWest"]);
 
 export const FEE_GUIDES = {
   "daa-eligible": daa,
   "daa-private": daa,
-  "flu-comm": dose(21, 30, ["chemistWarehouse", "terryWhite", "blaxland"]),
-  "flu-corp": dose(22, 39, ["bendigo", "knox", "dandenong"], "Council and community health prices. Visit fees may be extra."),
+  "flu-comm": dose(21, 30, ["chemistWarehouse", "terryWhite", "blaxland", "priceline"], "Standard dose. Priceline, as at January 2026: $25.95 standard, $37.95 cell-based, $72.95 high dose."),
+  "flu-corp": dose(20.95, 39, ["priceline", "bendigo", "knox", "dandenong"], "Priceline price as at January 2026; the others are council and community health prices. Visit fees may be extra."),
   mmr: dose(50, 60, ["stanmore", "dandenong"]),
   dtpa: dose(55, 75, ["dandenong", "earlwood", "stanmore"]),
   "dtpa-polio": dose(60, 95, ["healthylife", "mooneeBeach"], "The lower figure may be for the vaccine only."),
@@ -46,5 +47,7 @@ export const FEE_GUIDES = {
   hpv: dose(235, 310, ["lifeConnect", "stanmore", "mediscreen"]),
   varicella: dose(85, 85, ["stanmore", "dandenong"]),
   rsv: dose(325, 370, ["dandenong", "mooneeBeach", "mediscreen"]),
-  "absence-cert": guide(20, 45, "certificate", ["qoctor"]),
+  "absence-cert": guide(29.95, 29.95, "certificate", ["priceline"], PRICELINE_DATE),
+  injection: guide(29.95, 29.95, "service", ["priceline"], `The medicine is charged on top. ${PRICELINE_DATE}`),
+  "vic-travel": guide(50, 50, "pre-travel consultation", ["priceline"], `Vaccines are extra, and stores may set their own fee. ${PRICELINE_DATE}`),
 };
