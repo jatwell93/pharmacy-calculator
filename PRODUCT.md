@@ -33,7 +33,7 @@ Enterprise-grade opportunity analysis exists only for large pharmacy chains; ind
 
 ## Capabilities and Constraints
 
-- Confirmed capabilities: multi-category service input, live opportunity calculation and currency formatting, prompt preview and copy.
+- Confirmed capabilities: multi-category service input, live opportunity calculation and currency formatting, prompt preview and copy, and a printable monthly tracker for up to five user-chosen goals (service numbers only, no dollar values).
 - Technical shape: static front end (HTML and vanilla JS modules) deployed on Netlify, with no backend. A built-in AI integration was removed deliberately, because users already have their own assistants.
 - Constraint: remuneration figures in `js/rates.js` and program definitions in `js/services.js` reflect the Australian pharmacy programs landscape at a point in time and must be kept current as fees and eligibility change — stale figures undermine the tool's core credibility.
 - Constraint: results are an estimate for opportunity-sizing, not financial or regulatory advice.

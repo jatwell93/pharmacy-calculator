@@ -3,7 +3,7 @@
 // rate(id) is the confirmed amount for the date, or 0. Amounts are yearly.
 // An input with `from` is a target that ramps up from that current value.
 
-const CAPS = {
+export const CAPS = {
   daaPerWeek: 90,
   medschecksPerMonth: 20,
   hmrPerMonth: 30,

@@ -19,6 +19,8 @@ pharmacy-calculator/
 │   ├── benchmarks.js        # National averages
 │   ├── state.js             # Entries, remembered in the browser
 │   ├── ui.js                # DOM rendering
+│   ├── tracker.js           # Goal tracker measures and monthly targets
+│   ├── tracker-ui.js        # Goal picker and printed sheet
 │   └── prompt.js            # Copyable action-plan prompt
 ├── brand-identity/          # Logos, fonts and design tokens
 ├── tailwind.config.js       # Tailwind theme and class sources
@@ -110,6 +112,10 @@ Utility classes come from **Tailwind CSS** 3.4, compiled into `dist/css/tailwind
    - Estimated Current Value (Yearly)
    - Estimated Additional Value (Yearly)
    - Estimated Total Value (Yearly)
+
+## Goal Tracker
+
+Pick up to five numbers (for example home deliveries or corporate flu), then print a one-page A4 landscape tracker with a monthly target and a box for the actual figure. Weekly and monthly numbers climb in a straight line over 1 to 12 months. Yearly numbers are spread by season; the season weights are in `js/tracker.js`.
 
 ## Action Plan
 

@@ -107,6 +107,28 @@
                 <ol id="next-actions" class="next-actions"></ol>
             </section>
 
+            <section id="tracker" class="mt-8 p-6 bg-white rounded-md border border-light print:hidden">
+                <h2 class="text-xl font-bold mb-2 font-heading text-brand-navy">Goal tracker</h2>
+                <p class="text-secondary max-w-2xl">Pick up to five numbers to work on, then print a monthly tracker to pin up and fill in.</p>
+                <p class="service-meta mb-6">Check that "now" and "target" are your own numbers. Do not enter patient details.</p>
+                <div class="goal-fields">
+                    <div class="field">
+                        <label for="tracker-start">Start month</label>
+                        <select id="tracker-start" class="input"></select>
+                    </div>
+                    <div class="field field--wide">
+                        <label for="tracker-add">Add a goal</label>
+                        <select id="tracker-add" class="input"></select>
+                    </div>
+                </div>
+                <button type="button" id="tracker-add-button" class="btn btn--secondary mt-3">Add goal</button>
+                <button type="button" id="tracker-suggest" class="btn btn--ghost mt-3">Add top opportunities</button>
+                <div id="tracker-cards"></div>
+                <p id="tracker-status" class="sr-only" role="status"></p>
+                <button type="button" id="tracker-print" class="btn btn--primary mt-6">Print tracker</button>
+                <p class="service-meta">Prints on one A4 page. Choose landscape if your browser does not.</p>
+            </section>
+
             <!-- Service Parts Accordion -->
             <div id="parts-accordion" class="space-y-4 mt-8">
                 <div class="bg-white border border-light rounded-md">
@@ -315,6 +337,9 @@
             <section id="disclaimer" class="disclaimer mt-12 text-muted text-sm italic"></section>
         </section>
         </main>
+
+        <!-- Filled by js/tracker-ui.js; shown only by "Print tracker". -->
+        <div id="tracker-sheet"></div>
 
         <!-- JavaScript Modules -->
         <script type="module" src="js/main.js"></script>

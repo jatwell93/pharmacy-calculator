@@ -12,6 +12,7 @@ import {
 import { copyPrompt, previewPlan, closePreview } from "./prompt.js";
 import { appendDisclaimerTo } from "./disclaimer.js";
 import { setupInputValidation } from "./validation.js";
+import { setupTracker } from "./tracker-ui.js";
 
 /** Reading window.localStorage throws when the browser blocks storage. */
 function browserStorage() {
@@ -80,6 +81,8 @@ function initializeApp() {
   }
   renderResults(state);
   setupEventListeners(state, storage);
+  // After the calculator's listeners: the tracker reads the state they update.
+  setupTracker(state, storage);
   setupInputValidation();
   initializePartsAccordion();
   openDisclosuresForPrint();
