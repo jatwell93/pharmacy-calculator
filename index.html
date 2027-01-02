@@ -54,83 +54,8 @@
             <p id="totals-status" class="sr-only" role="status"></p>
             <p id="field-status" class="sr-only" role="status"></p>
 
-            <!-- Totals Section -->
-            <section
-                id="projected-opportunity"
-                class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12"
-            >
-                <div class="total-card p-6 rounded-md bg-white border border-light">
-                    <h2 class="text-sm font-semibold text-secondary uppercase tracking-wider">
-                        Estimated Current Value (Yearly)
-                    </h2>
-                    <p
-                        id="total-current-value"
-                        class="text-4xl font-bold text-brand-navy mt-3 font-heading tabular-nums"
-                    >
-                        $0.00
-                    </p>
-                </div>
-                <div class="total-card p-6 rounded-md bg-white border border-light">
-                    <h2 class="text-sm font-semibold text-secondary uppercase tracking-wider">
-                        Estimated Additional Value (Yearly)
-                    </h2>
-                    <p
-                        id="total-additional-value"
-                        class="text-4xl font-bold text-brand-navy mt-3 font-heading tabular-nums"
-                    >
-                        $0.00
-                    </p>
-                </div>
-                <div class="total-card p-6 rounded-lg bg-brand-navy text-white">
-                    <h2 class="text-sm font-semibold text-on-dark-muted uppercase tracking-wider">
-                        Estimated Total Value (Yearly)
-                    </h2>
-                    <p
-                        id="total-potential-value"
-                        class="text-4xl font-bold text-white mt-3 font-heading tabular-nums"
-                    >
-                        $0.00
-                    </p>
-                </div>
-            </section>
-
-
-            <section id="goal" class="mt-8 p-6 bg-white rounded-md border border-light">
-                <h2 class="text-xl font-bold mb-4 font-heading text-brand-navy">Your goal and next best actions</h2>
-                <div class="field">
-                    <label for="goal-input">Yearly goal for funded and fee income from these services ($)</label>
-                    <input type="number" id="goal-input" data-setting="goal" class="input" min="0" inputmode="decimal" placeholder="e.g. 250000">
-                </div>
-                <progress id="goal-progress" class="bar bar--goal" max="100" value="0" aria-label="Progress towards your yearly goal"></progress>
-                <p id="goal-summary" class="text-secondary mb-6"></p>
-                <h3 class="font-semibold text-brand-navy mb-2">Next best actions</h3>
-                <ol id="next-actions" class="next-actions"></ol>
-            </section>
-
-            <section id="tracker" class="mt-8 p-6 bg-white rounded-md border border-light print:hidden">
-                <h2 class="text-xl font-bold mb-2 font-heading text-brand-navy">Goal tracker</h2>
-                <p class="text-secondary max-w-2xl">Pick up to five numbers to work on, then print a monthly tracker to pin up and fill in.</p>
-                <p class="service-meta mb-6">Check that "now" and "target" are your own numbers. Do not enter patient details.</p>
-                <div class="goal-fields">
-                    <div class="field">
-                        <label for="tracker-start">Start month</label>
-                        <select id="tracker-start" class="input"></select>
-                    </div>
-                    <div class="field field--wide">
-                        <label for="tracker-add">Add a goal</label>
-                        <select id="tracker-add" class="input"></select>
-                    </div>
-                </div>
-                <button type="button" id="tracker-add-button" class="btn btn--secondary mt-3">Add goal</button>
-                <button type="button" id="tracker-suggest" class="btn btn--ghost mt-3">Add top opportunities</button>
-                <div id="tracker-cards"></div>
-                <p id="tracker-status" class="sr-only" role="status"></p>
-                <button type="button" id="tracker-print" class="btn btn--primary mt-6">Print tracker</button>
-                <p class="service-meta">Prints on one A4 page. Choose landscape if your browser does not.</p>
-            </section>
-
             <!-- Service Parts Accordion -->
-            <div id="parts-accordion" class="space-y-4 mt-8">
+            <div id="parts-accordion" class="space-y-4">
                 <div class="bg-white border border-light rounded-md">
                     <h2 id="part1-heading">
                         <button type="button" class="flex items-center justify-between w-full p-6 text-lg font-semibold text-brand-navy bg-white hover-bg-surface-alt gap-3 font-heading text-left" data-accordion-target="#part1-body" aria-expanded="true" aria-controls="part1-body">
@@ -204,6 +129,58 @@
                 </div>
             </div>
 
+            <!-- Totals Section -->
+            <section
+                id="projected-opportunity"
+                class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8"
+            >
+                <div class="total-card p-6 rounded-md bg-white border border-light">
+                    <h2 class="text-sm font-semibold text-secondary uppercase tracking-wider">
+                        Estimated Current Value (Yearly)
+                    </h2>
+                    <p
+                        id="total-current-value"
+                        class="text-4xl font-bold text-brand-navy mt-3 font-heading tabular-nums"
+                    >
+                        $0.00
+                    </p>
+                </div>
+                <div class="total-card p-6 rounded-md bg-white border border-light">
+                    <h2 class="text-sm font-semibold text-secondary uppercase tracking-wider">
+                        Estimated Additional Value (Yearly)
+                    </h2>
+                    <p
+                        id="total-additional-value"
+                        class="text-4xl font-bold text-brand-navy mt-3 font-heading tabular-nums"
+                    >
+                        $0.00
+                    </p>
+                </div>
+                <div class="total-card p-6 rounded-lg bg-brand-navy text-white">
+                    <h2 class="text-sm font-semibold text-on-dark-muted uppercase tracking-wider">
+                        Estimated Total Value (Yearly)
+                    </h2>
+                    <p
+                        id="total-potential-value"
+                        class="text-4xl font-bold text-white mt-3 font-heading tabular-nums"
+                    >
+                        $0.00
+                    </p>
+                </div>
+            </section>
+
+            <section id="goal" class="mt-8 p-6 bg-white rounded-md border border-light">
+                <h2 class="text-xl font-bold mb-4 font-heading text-brand-navy">Your goal and next best actions</h2>
+                <div class="field">
+                    <label for="goal-input">Yearly goal for funded and fee income from these services ($)</label>
+                    <input type="number" id="goal-input" data-setting="goal" class="input" min="0" inputmode="decimal" placeholder="e.g. 250000">
+                </div>
+                <progress id="goal-progress" class="bar bar--goal" max="100" value="0" aria-label="Progress towards your yearly goal"></progress>
+                <p id="goal-summary" class="text-secondary mb-6"></p>
+                <h3 class="font-semibold text-brand-navy mb-2">Next best actions</h3>
+                <ol id="next-actions" class="next-actions"></ol>
+            </section>
+
             <section id="forecast" class="mt-8 p-6 bg-white rounded-md border border-light">
                 <h2 class="text-xl font-bold mb-4 font-heading text-brand-navy">2027 forecast</h2>
                 <div class="field">
@@ -227,8 +204,27 @@
                 </table>
             </section>
 
-            <!-- Rates and sources -->
-            <section id="definitions" class="mt-8 p-6 bg-white rounded-md border border-light"></section>
+            <section id="tracker" class="mt-8 p-6 bg-white rounded-md border border-light print:hidden">
+                <h2 class="text-xl font-bold mb-2 font-heading text-brand-navy">Goal tracker</h2>
+                <p class="text-secondary max-w-2xl">Pick up to five numbers to work on, then print a monthly tracker to pin up and fill in.</p>
+                <p class="service-meta mb-6">Check that "now" and "target" are your own numbers. Do not enter patient details.</p>
+                <div class="goal-fields">
+                    <div class="field">
+                        <label for="tracker-start">Start month</label>
+                        <select id="tracker-start" class="input"></select>
+                    </div>
+                    <div class="field field--wide">
+                        <label for="tracker-add">Add a goal</label>
+                        <select id="tracker-add" class="input"></select>
+                    </div>
+                </div>
+                <button type="button" id="tracker-add-button" class="btn btn--secondary mt-3">Add goal</button>
+                <button type="button" id="tracker-suggest" class="btn btn--ghost mt-3">Add top opportunities</button>
+                <div id="tracker-cards"></div>
+                <p id="tracker-status" class="sr-only" role="status"></p>
+                <button type="button" id="tracker-print" class="btn btn--primary mt-6">Print tracker</button>
+                <p class="service-meta">Prints on one A4 page. Choose landscape if your browser does not.</p>
+            </section>
 
             <!-- Action Plan Section -->
             <div class="mt-12 pt-8 border-t border-light print:hidden">
@@ -287,6 +283,9 @@
 
             </div>
 
+            <!-- Rates and sources -->
+            <section id="definitions" class="mt-8 p-6 bg-white rounded-md border border-light"></section>
+
         <!-- FAQ and disclaimer -->
         <section id="ai-plan-section" class="mt-12">
             <div class="mt-16">
@@ -302,7 +301,7 @@
                             </button>
                         </h2>
                         <div id="faq-body-1" class="hidden p-6 border-t border-light text-secondary leading-relaxed bg-surface-alt" aria-labelledby="faq-heading-1">
-                            <p>Enter what you do now in the <span class="font-semibold text-brand-navy">"now"</span> fields and what you are aiming for in the <span class="font-semibold text-brand-navy">"target"</span> fields. Starting numbers and patient fees are examples: replace them with your own.</p>
+                            <p>Enter what you do now in the <span class="font-semibold text-brand-navy">"now"</span> fields and what you are aiming for in the <span class="font-semibold text-brand-navy">"target"</span> fields. Leave a field blank if it does not apply. At the foot of each part, choose "Mark part as done" to track your progress.</p>
                         </div>
                     </div>
                     <div class="bg-white border border-light rounded-md overflow-hidden transition-all hover-border-teal">
@@ -337,6 +336,22 @@
             <section id="disclaimer" class="disclaimer mt-12 text-muted text-sm italic"></section>
         </section>
         </main>
+
+        <!-- Running totals and progress, shown by js/progress.js while the parts are being filled in. -->
+        <aside id="running-totals" class="running-totals print:hidden" aria-label="Running totals and progress" hidden>
+            <div class="running-totals__inner">
+                <div class="running-totals__progress">
+                    <span id="progress-count"></span>
+                    <progress id="progress-meter" class="bar" max="6" value="0" aria-hidden="true"></progress>
+                </div>
+                <dl class="running-totals__values">
+                    <div><dt>Current a year</dt><dd id="running-current" class="tabular-nums"></dd></div>
+                    <div><dt>Extra a year</dt><dd id="running-additional" class="tabular-nums"></dd></div>
+                    <div><dt>Total a year</dt><dd id="running-total" class="tabular-nums font-bold"></dd></div>
+                </dl>
+            </div>
+        </aside>
+        <p id="progress-status" class="sr-only" role="status"></p>
 
         <!-- Filled by js/tracker-ui.js; shown only by "Print tracker". -->
         <div id="tracker-sheet"></div>

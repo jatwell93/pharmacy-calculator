@@ -1,6 +1,6 @@
 // The store's entries: one flat object of input values per service.
 
-import { SERVICES, serviceById } from "./services.js";
+import { SERVICES, PARTS, serviceById } from "./services.js";
 import { validateNumericInput } from "./validation.js";
 import { measureById, SHAPES, MAX_GOALS, TEXT_LIMIT } from "./tracker.js";
 
@@ -14,6 +14,8 @@ export function createState() {
     services: Object.fromEntries(SERVICES.map((s) => [s.id, defaults(s)])),
     goal: 0,
     rampMonths: 6,
+    // Ids of the parts the user has marked as done.
+    done: [],
     // start "" means "next month"; goals are { id, months, shape, owner, action }.
     tracker: { start: "", goals: [] },
   };
@@ -40,6 +42,12 @@ export function setValue(state, serviceId, key, value) {
 export function setSetting(state, key, value) {
   if (key === "goal") state.goal = validateNumericInput(value, { max: 100000000 });
   if (key === "rampMonths") state.rampMonths = validateNumericInput(value, { min: 1, max: 12 }) || 1;
+}
+
+export function setPartDone(state, part, done) {
+  if (!Object.hasOwn(PARTS, part)) return;
+  const others = state.done.filter((p) => p !== part);
+  state.done = done ? [...others, part] : others;
 }
 
 const findGoal = (state, id) => state.tracker.goals.find((g) => g.id === id);
@@ -108,6 +116,7 @@ export function loadState(storage) {
   }
   if (saved.goal !== undefined) setSetting(state, "goal", saved.goal);
   if (saved.rampMonths !== undefined) setSetting(state, "rampMonths", saved.rampMonths);
+  if (Array.isArray(saved.done)) saved.done.forEach((part) => setPartDone(state, part, true));
   loadTracker(state, saved.tracker);
   return state;
 }

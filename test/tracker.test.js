@@ -25,6 +25,7 @@ import {
   setTrackerStart,
 } from "../js/state.js";
 import { sheetHTML, startChoices } from "../js/tracker-ui.js";
+import { exampleState } from "./example-store.js";
 
 function memoryStorage() {
   const data = new Map();
@@ -249,7 +250,7 @@ test("a goal whose target is not above now has no row", () => {
 });
 
 test("suggestions take each top opportunity's largest gap and skip the rest", () => {
-  const state = createState();
+  const state = exampleState();
   const ranked = ["adalimumab", "medschecks", "delivery", "flu-corp", "acop"].map((id) => ({ id }));
   assert.deepStrictEqual(suggestGoals(state, ranked), [
     "medschecks:dmcPot", "delivery:pot", "flu-corp:pot",
@@ -259,7 +260,7 @@ test("suggestions take each top opportunity's largest gap and skip the rest", ()
 });
 
 test("a target above a funding cap is noted", () => {
-  const state = createState();
+  const state = exampleState();
   assert.strictEqual(capNote(state, "daa-eligible:pot"), "");
   setValue(state, "daa-eligible", "pot", 120);
   assert.match(capNote(state, "daa-eligible:pot"), /90 a week/);
@@ -270,7 +271,7 @@ test("a target above a funding cap is noted", () => {
 // ---- Printed sheet ----
 
 function sheetState() {
-  const state = createState();
+  const state = exampleState();
   setValue(state, "delivery", "pot", 20);
   addGoal(state, "delivery:pot");
   addGoal(state, "flu-corp:pot");
