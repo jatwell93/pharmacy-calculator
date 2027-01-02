@@ -135,6 +135,8 @@ Add it to `SERVICES` in `js/services.js` with its part, inputs, rate ids and `ca
 
 `npm test`
 
+`npm run lint` checks the whole repo with ESLint.
+
 ## License
 
 Mozilla Public License Version 2.0
