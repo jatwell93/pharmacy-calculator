@@ -1,4 +1,3 @@
-/* global module */
 // Compiled into dist/css/tailwind.css by build.js.
 module.exports = {
   // Class names are found by scanning these files, so keep them whole in JS strings.

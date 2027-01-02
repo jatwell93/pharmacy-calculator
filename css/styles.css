@@ -546,6 +546,7 @@ body {
    ======================================== */
 @page tracker {
   size: A4 landscape;
+  /* eslint-disable-next-line css/no-invalid-at-rules -- margin is valid in @page; the rule does not know it */
   margin: 8mm;
 }
 

@@ -7,6 +7,7 @@
     "dev": "node build.js && node dev/local-server.js",
     "start": "node build.js && node dev/local-server.js",
     "build": "node build.js",
+    "lint": "eslint .",
     "test": "node --test test/calculations.test.js test/funding.test.js test/planning.test.js test/hardening.test.js test/tracker.test.js"
   },
   "keywords": [
@@ -26,7 +27,6 @@
     "@eslint/js": "^9.38.0",
     "@eslint/json": "^0.13.2",
     "eslint": "^9.38.0",
-    "eslint-plugin-react": "^7.37.5",
     "globals": "^16.4.0",
     "tailwindcss": "3.4.17"
   }
