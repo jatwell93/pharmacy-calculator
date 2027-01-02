@@ -70,7 +70,7 @@ ACOP pays for a pharmacist's time, so show it separately from margin and include
 
 **Compared with PPA and unchanged:** DAA $6.17, IDAA $11.60, Staged Supply $8.12 + $4.12, MedsCheck $66.53, Diabetes MedsCheck $99.79, HMR $222.77 / $111.39 / $55.70, RMMR $112.65 / $56.33 / $28.16, QUM $125 + $12.50 per bed, ODT $5.66 per day and $22.15 per injection.
 
-**Still to verify:** rural allowance amounts and eligibility, private vaccine prices, and every default patient fee.
+**Still to verify:** rural allowance amounts and eligibility. Patient fees now start blank. Private vaccine, DAA, absence certificate, injection and travel consultation fees show a market guide (`js/guides.js`, checked 2 January 2027); no guide was found for the other service fees.
 
 ## Biologics and sponsor programs
 
